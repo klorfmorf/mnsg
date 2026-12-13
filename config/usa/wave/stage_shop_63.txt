@@ -1,0 +1,4 @@
+// Wave 252 (0xFC)
+g_stage_shop_63_dl = 0x08002658; // type:dl
+g_stage_shop_63_planes = 0x080035A0; // type:planes
+g_stage_shop_63_tree = 0x08004130; // type:tree

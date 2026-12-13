@@ -1,0 +1,4 @@
+// Wave 224 (0xE0)
+g_stage_machi_15_dl = 0x08002408; // type:dl
+g_stage_machi_15_planes = 0x08003340; // type:planes
+g_stage_machi_15_tree = 0x080048E4; // type:tree

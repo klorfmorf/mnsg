@@ -48,4 +48,4 @@
 #include "sys/string_data.h"
 #include "sys/gfx_data.h"
 
-#endif // ALL_H
+#endif  // ALL_H

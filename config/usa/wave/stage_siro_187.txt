@@ -1,0 +1,10 @@
+// Wave 285 (0x11D)
+g_stage_siro_187_dl = 0x08001A90; // type:dl
+g_stage_siro_188_dl = 0x08003F50; // type:dl
+g_stage_siro_189_dl = 0x08005A20; // type:dl
+g_stage_siro_187_planes = 0x08006030; // type:planes
+g_stage_siro_187_tree = 0x08006CD8; // type:tree
+g_stage_siro_188_planes = 0x08008350; // type:planes
+g_stage_siro_188_tree = 0x08008EB8; // type:tree
+g_stage_siro_189_planes = 0x08009FF0; // type:planes
+g_stage_siro_189_tree = 0x0800A93C; // type:tree

@@ -1,0 +1,4 @@
+// Wave 222 (0xDE)
+g_stage_machi_13_dl = 0x080019C8; // type:dl
+g_stage_machi_13_planes = 0x08002480; // type:planes
+g_stage_machi_13_tree = 0x080033A8; // type:tree

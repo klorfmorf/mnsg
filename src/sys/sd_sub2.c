@@ -5,6 +5,8 @@
 #include "sys/sd_sub1.h"
 #include "unk.h"
 
+#include "prevent_bss_reordering.h"
+
 void func_8003B634(signed char *params);
 void func_8003BCFC(void);
 void func_8003C498(void);
@@ -331,7 +333,7 @@ DrumInstParam D_8006EF88[53] = {
 
 void func_8003B410(void)
 {
-    sptr->tmp  = *mptr++ << 8;
+    sptr->tmp = *mptr++ << 8;
     sptr->tmpc = 0;
 }
 
@@ -343,7 +345,7 @@ void func_8003B450(void)
     mptr++;
     sptr->tmpm = *mptr;
     mptr++;
-    diff        = (unsigned short) (sptr->tmpm << 8) - sptr->tmp;
+    diff = (unsigned short)(sptr->tmpm << 8) - sptr->tmp;
     sptr->tmpad = diff / sptr->tmpc;
 }
 
@@ -369,7 +371,7 @@ void func_8003B4EC(void)
 void func_8003B564(void)
 {
     unsigned int pan;
-    InstParam   *params;
+    InstParam *params;
 
     pan = sptr->code & 0x7F0000;
     if (pan != 0) {
@@ -389,27 +391,27 @@ void func_8003B564(void)
     } else {
         params = &D_8006EF80;
     }
-    func_8003B634((signed char *) params);
+    func_8003B634((signed char *)params);
 }
 
 void func_8003B634(signed char *params)
 {
-    ALBank       *bank;
+    ALBank *bank;
     ALInstrument *in;
-    ALSound      *snd;
+    ALSound *snd;
     unsigned char byte;
 
-    bank            = D_801729A8[sptr->bank]->bankArray[0];
-    in              = bank->instArray[sptr->snos];
-    snd             = in->soundArray[0];
+    bank = D_801729A8[sptr->bank]->bankArray[0];
+    in = bank->instArray[sptr->snos];
+    snd = in->soundArray[0];
     sptr->wavetable = snd->wavetable;
     sptr->tone_tune = *params++ << 8;
     sptr->tone_tune += *params++ << 2;
     sptr->ar = D_8006E800[127 - *params++];
-    byte     = *params++;
+    byte = *params++;
     sptr->dr = D_8006E800[61 - ((byte & 0xF0) >> 2)];
     sptr->sl = (byte & 0xF) << 2;
-    byte     = *params++;
+    byte = *params++;
     if (byte == 0) {
         sptr->sr = 0;
     } else {
@@ -428,7 +430,7 @@ void func_8003B79C(void)
 {
     signed char *d;
 
-    d          = (signed char *) &D_8006EF88[sptr->note - 72];
+    d = (signed char *)&D_8006EF88[sptr->note - 72];
     sptr->snos = *d++;
     func_8003B634(d);
 }
@@ -467,7 +469,7 @@ void func_8003B89C(void)
     mptr++;
     sptr->pvom = *mptr;
     mptr++;
-    diff        = (unsigned short) (sptr->pvom << 8) - sptr->pvod;
+    diff = (unsigned short)(sptr->pvom << 8) - sptr->pvod;
     sptr->pvoad = diff / sptr->pvoc;
 }
 
@@ -505,7 +507,7 @@ void func_8003B9B8(void)
 
 void func_8003BA40(void)
 {
-    int            sustain;
+    int sustain;
     unsigned short old;
 
     sustain = *mptr++;
@@ -515,7 +517,7 @@ void func_8003BA40(void)
             sptr->env_time = 0x7FFF;
         }
     } else {
-        old      = sptr->sr;
+        old = sptr->sr;
         sptr->sr = D_8006E800[0x7F - sustain] + 1;
         if (sptr->ngg == 0 && sptr->env_step == 2) {
             sptr->env_time = sptr->sr;
@@ -543,13 +545,13 @@ void func_8003BB70(void)
     if (sptr->fx_mix != 0) {
         alSynSetFXMix(D_8007A230, &D_801C0A68[D_801C09CC], 0);
     }
-    v    = *mptr++;
+    v = *mptr++;
     sp20 = v * 0x28;
     if (sp20 == 0) {
         sp20 = D_8006E2B0[3];
     }
     alSynSetFXParam(D_8007A230, D_801C7730[0], 3, &sp20);
-    v    = *mptr++;
+    v = *mptr++;
     sp20 = v << 7;
     if (sp20 == 0) {
         sp20 = D_8006E2B0[4];
@@ -565,7 +567,7 @@ void func_8003BCAC(void)
     int v;
 
     sptr->panc = 0;
-    v          = *mptr++;
+    v = *mptr++;
     sptr->pand = v << 8;
     func_8003BCFC();
 }
@@ -591,7 +593,7 @@ void func_8003BD68(void)
     sptr->panm = *mptr;
     mptr++;
     if (sptr->pand >= 0x8000 || !(sptr->flags & 4)) {
-        diff        = (unsigned short) (sptr->panm << 8) - (sptr->pand & 0x7FFF);
+        diff = (unsigned short)(sptr->panm << 8) - (sptr->pand & 0x7FFF);
         sptr->panad = diff / sptr->panc;
     }
 }
@@ -599,7 +601,7 @@ void func_8003BD68(void)
 void func_8003BE24(void)
 {
     unsigned short flag;
-    int            v;
+    int v;
 
     sptr->flags |= 1;
     flag = sptr->pand & 0x8000;
@@ -627,7 +629,7 @@ void func_8003BED4(void)
 
 void func_8003BF08(void)
 {
-    sptr->tund = *(signed char *) mptr++ * 4;
+    sptr->tund = *(signed char *)mptr++ * 4;
 }
 
 void func_8003BF3C(void)
@@ -645,21 +647,21 @@ void func_8003BF3C(void)
     if (v < 0x40) {
         if (v < 0x20) {
             sptr->vib_tc_ofst = 1;
-            v                 = v * 8;
+            v = v * 8;
         } else {
             sptr->vib_tc_ofst = 2;
-            v                 = v * 4;
+            v = v * 4;
         }
     } else if (v < 0x80) {
         sptr->vib_tc_ofst = 4;
-        v                 = v * 2;
+        v = v * 2;
     } else if (v == 0xFF) {
         sptr->vib_tc_ofst = 0x10;
     } else {
         sptr->vib_tc_ofst = 8;
     }
     sptr->vibcad = v;
-    sptr->vibdm  = *mptr << 8;
+    sptr->vibdm = *mptr << 8;
     mptr++;
     if (sptr->vibcs != 0) {
         sptr->vibad = sptr->vibdm / sptr->vibcs;
@@ -724,7 +726,7 @@ void func_8003C2B4(void)
 {
     unsigned char v;
 
-    v           = *mptr;
+    v = *mptr;
     sptr->vibcs = v;
     mptr++;
     if (v != 0) {
@@ -767,11 +769,11 @@ void func_8003C47C(void)
 void func_8003C498(void)
 {
     unsigned short ticks;
-    int            diff;
+    int diff;
 
-    ticks = (unsigned int) (sptr->swpc << 16) / sptr->tmp;
+    ticks = (unsigned int)(sptr->swpc << 16) / sptr->tmp;
     ticks++;
-    diff        = sptr->swpm - sptr->swpd;
+    diff = sptr->swpm - sptr->swpd;
     sptr->swpad = diff / ticks;
     if (sptr->swpad == 0) {
         if (diff < 0) {
@@ -788,12 +790,12 @@ void func_8003C540(void)
 
     if (*mptr++ == 0xE4) {
         if (sptr->swss == 0) {
-            sptr->swsk  = 0;
+            sptr->swsk = 0;
             sptr->swphc = *mptr++;
-            sptr->swpc  = *mptr++;
-            key         = *mptr++;
-            key         = (key - sptr->note) << 8;
-            sptr->swpm  = sptr->swpd + key;
+            sptr->swpc = *mptr++;
+            key = *mptr++;
+            key = (key - sptr->note) << 8;
+            sptr->swpm = sptr->swpd + key;
             func_8003C498();
         } else {
             mptr += 3;
@@ -835,12 +837,12 @@ void func_8003C6B8(void)
 
 void func_8003C720(void)
 {
-    sptr->swsk  = 0;
+    sptr->swsk = 0;
     sptr->swshc = *mptr;
     mptr++;
     sptr->swsc = *mptr;
     mptr++;
-    sptr->swss = *(signed char *) mptr << 8;
+    sptr->swss = *(signed char *)mptr << 8;
     mptr++;
 }
 
@@ -848,8 +850,8 @@ void func_8003C790(void)
 {
     if (sptr->swsk == 0) {
         sptr->swphc = sptr->swshc;
-        sptr->swpc  = sptr->swsc;
-        sptr->swpm  = sptr->swpd;
+        sptr->swpc = sptr->swsc;
+        sptr->swpm = sptr->swpd;
         sptr->swpd -= sptr->swss;
         func_8003C498();
         return;
@@ -898,9 +900,9 @@ void func_8003C860(void)
 
 void func_8003C934(void)
 {
-    sptr->lp1_cnt  = 0;
+    sptr->lp1_cnt = 0;
     sptr->lp1_addr = mptr;
-    sptr->lp1_vol  = 0;
+    sptr->lp1_vol = 0;
     sptr->lp1_freq = sptr->lp1_vol;
 }
 
@@ -910,8 +912,8 @@ void func_8003C970(void)
 
     sptr->lp1_cnt++;
     if (!count || count != sptr->lp1_cnt) {
-        sptr->lp1_vol += (signed char) *mptr++;
-        sptr->lp1_freq += (signed char) *mptr++ * 8;
+        sptr->lp1_vol += (signed char)*mptr++;
+        sptr->lp1_freq += (signed char)*mptr++ * 8;
         mptr = sptr->lp1_addr;
     } else {
         sptr->lp1_freq = sptr->lp1_vol = 0;
@@ -921,9 +923,9 @@ void func_8003C970(void)
 
 void func_8003CA30(void)
 {
-    sptr->lp2_cnt  = 0;
+    sptr->lp2_cnt = 0;
     sptr->lp2_addr = mptr;
-    sptr->lp2_vol  = 0;
+    sptr->lp2_vol = 0;
     sptr->lp2_freq = sptr->lp2_vol;
 }
 
@@ -932,10 +934,9 @@ void func_8003CA6C(void)
     unsigned char count = *mptr++;
 
     sptr->lp2_cnt += 1;
-    // fake
     if (!count || count != sptr->lp2_cnt) {
-        sptr->lp2_vol += (signed char) *mptr++;
-        sptr->lp2_freq += (signed char) *mptr++ * 8;
+        sptr->lp2_vol += (signed char)*mptr++;
+        sptr->lp2_freq += (signed char)*mptr++ * 8;
         mptr = sptr->lp2_addr;
     } else {
         sptr->lp2_freq = sptr->lp2_vol = 0;
@@ -955,7 +956,7 @@ void func_8003CB48(void)
 
 void func_8003CB64(void)
 {
-    sptr->kakfg   = 0;
+    sptr->kakfg = 0;
     sptr->kak1ptr = mptr;
 }
 
@@ -968,7 +969,7 @@ void func_8003CB8C(void)
         case 1:
             sptr->kakfg++;
             sptr->kak2ptr = mptr;
-            mptr          = sptr->kak1ptr;
+            mptr = sptr->kak1ptr;
             return;
         case 2:
             sptr->kakfg--;
@@ -1006,12 +1007,12 @@ void func_8003CCFC(void)
 
     flag = *mptr++ & 1;
     if (flag) {
-        if ((unsigned char) sptr->code < D_80172970) {
+        if ((unsigned char)sptr->code < D_80172970) {
             sptr->mute = 0;
         } else {
             sptr->mute = 1;
         }
-    } else if (D_80172970 != (unsigned char) sptr->code) {
+    } else if (D_80172970 != (unsigned char)sptr->code) {
         D_80172971 = 1;
     }
 }
@@ -1022,8 +1023,8 @@ void func_8003CD84(void)
         sptr->stop_cnt = 1;
         alSynSetVol(D_8007A230, &D_801C0A68[D_801C09CC], 0, 0x1388);
     }
-    sptr->ngc      = *mptr++;
-    sptr->ngg      = 1;
+    sptr->ngc = *mptr++;
+    sptr->ngg = 1;
     sptr->mpointer = mptr;
 }
 
@@ -1057,5 +1058,5 @@ void func_8003CF24(void)
         alSynSetVol(D_8007A230, &D_801C0A68[D_801C09CC], 0, 0x1388);
     }
     sptr->code = 0;
-    sptr->pri  = sptr->code;
+    sptr->pri = sptr->code;
 }

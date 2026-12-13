@@ -1,0 +1,4 @@
+// Wave 201 (0xC9)
+g_stage_douchu_39_dl = 0x08001240; // type:dl
+g_stage_douchu_39_planes = 0x080018F0; // type:planes
+g_stage_douchu_39_tree = 0x080030B0; // type:tree

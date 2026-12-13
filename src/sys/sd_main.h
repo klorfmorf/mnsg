@@ -18,4 +18,4 @@ void func_8003A2D0(unsigned short arg0);
 
 extern s32 D_8006E2B0[10];
 
-#endif // SD_MAIN_H
+#endif  // SD_MAIN_H

@@ -12,4 +12,4 @@ void func_8000D79C(Window *w);
 void func_8000DA94(Window *w);
 void func_8000DBC0(WindowEntry *entry, float scale);
 
-#endif // WINDOW_EFFECT_H
+#endif  // WINDOW_EFFECT_H

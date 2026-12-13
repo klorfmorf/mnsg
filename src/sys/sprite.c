@@ -72,19 +72,19 @@ void func_800086A8(ObjSprite *sprite, unsigned short index, ObjSpriteFrame *tabl
 {
     ObjSpriteFrame *entry;
 
-    entry         = &table[index];
+    entry = &table[index];
     sprite->parts = entry->parts;
 }
 
 void func_800086C4(ObjSprite *sprite, ObjSpritePart *frame, ObjSpriteTex *textures)
 {
-    sprite->parts               = frame;
-    sprite->textures            = textures;
+    sprite->parts = frame;
+    sprite->textures = textures;
     g_sys_real.sprite_tex_table = textures;
 }
 
 void func_800086D8(ObjSprite *sprite, ObjSpritePart *data)
 {
-    sprite->parts    = data;
+    sprite->parts = data;
     sprite->textures = g_sys_real.sprite_tex_table;
 }

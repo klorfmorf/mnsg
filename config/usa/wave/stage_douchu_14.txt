@@ -1,0 +1,4 @@
+// Wave 176 (0xB0)
+g_stage_douchu_14_dl = 0x08003A18; // type:dl
+g_stage_douchu_14_planes = 0x08004D90; // type:planes
+g_stage_douchu_14_tree = 0x080083B4; // type:tree

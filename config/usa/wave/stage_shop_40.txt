@@ -1,0 +1,4 @@
+// Wave 249 (0xF9)
+g_stage_shop_40_dl = 0x080018F8; // type:dl
+g_stage_shop_40_planes = 0x08002210; // type:planes
+g_stage_shop_40_tree = 0x0800314C; // type:tree

@@ -3,7 +3,7 @@
 #include "sys/main.h"
 
 unsigned char *func_80005900(unsigned char *p);
-void           func_80005984(void);
+void func_80005984(void);
 
 // clang-format off
 
@@ -20,19 +20,19 @@ unsigned short s_lzkn64_planes;
 
 unsigned char *func_80005220(unsigned char *src, unsigned char *dst)
 {
-    unsigned char *end = src + *(int *) src;
-    unsigned char  c;
+    unsigned char *end = src + *(int *)src;
+    unsigned char c;
     unsigned short n;
     unsigned short dist;
     unsigned char *from;
-    unsigned char  fill;
+    unsigned char fill;
 
     src += 4;
     while (src < end) {
         c = *src++;
         if (c < 0x80) {
             dist = ((c << 8) + *src++) & 0x3FF;
-            n    = (c >> 2) + 2;
+            n = (c >> 2) + 2;
             from = dst - dist;
             while (n--) {
                 *dst++ = *from++;
@@ -44,14 +44,14 @@ unsigned char *func_80005220(unsigned char *src, unsigned char *dst)
             }
         } else {
             if (c < 0xE0) {
-                n    = (c & 0x1F) + 2;
+                n = (c & 0x1F) + 2;
                 fill = *src++;
             } else if (c < 0xFF) {
                 fill = 0;
-                n    = (c & 0x1F) + 2;
+                n = (c & 0x1F) + 2;
             } else {
                 fill = 0;
-                n    = *src++ + 2;
+                n = *src++ + 2;
             }
             while (n--) {
                 *dst++ = fill;
@@ -64,12 +64,12 @@ unsigned char *func_80005220(unsigned char *src, unsigned char *dst)
 unsigned char *func_80005394(unsigned int rom, unsigned char *dst, int size)
 {
     unsigned char *in;
-    unsigned int   header;
-    unsigned int   end;
-    unsigned char  c;
+    unsigned int header;
+    unsigned int end;
+    unsigned char c;
     unsigned short n;
     unsigned short dist;
-    unsigned char  fill;
+    unsigned char fill;
     unsigned char *base;
     unsigned short passes;
     unsigned char *from;
@@ -81,22 +81,22 @@ unsigned char *func_80005394(unsigned int rom, unsigned char *dst, int size)
     func_80005984();
     while (s_lzkn64_left > 0) {
         header = *in << 24;
-        in     = func_80005900(in);
+        in = func_80005900(in);
         header += *in << 16;
         in = func_80005900(in);
         header += *in << 8;
         in = func_80005900(in);
         header += *in;
-        in  = func_80005900(in);
+        in = func_80005900(in);
         end = s_lzkn64_pos + header - 4;
         if (header & 0xF0000000) {
             while (s_lzkn64_pos < end) {
-                c  = *in;
+                c = *in;
                 in = func_80005900(in);
                 if (c < 0x80) {
                     dist = ((c << 8) + *in) & 0x3FF;
-                    in   = func_80005900(in);
-                    n    = (c >> 2) + 2;
+                    in = func_80005900(in);
+                    n = (c >> 2) + 2;
                     from = dst - dist;
                     while (n--) {
                         *dst++ = *from++;
@@ -105,20 +105,20 @@ unsigned char *func_80005394(unsigned int rom, unsigned char *dst, int size)
                     n = c & 0x1F;
                     while (n--) {
                         *dst++ = *in;
-                        in     = func_80005900(in);
+                        in = func_80005900(in);
                     }
                 } else {
                     if (c < 0xE0) {
-                        n    = (c & 0x1F) + 2;
+                        n = (c & 0x1F) + 2;
                         fill = *in;
-                        in   = func_80005900(in);
+                        in = func_80005900(in);
                     } else if (c < 0xFF) {
                         fill = 0;
-                        n    = (c & 0x1F) + 2;
+                        n = (c & 0x1F) + 2;
                     } else {
                         fill = 0;
-                        n    = *in + 2;
-                        in   = func_80005900(in);
+                        n = *in + 2;
+                        in = func_80005900(in);
                     }
                     while (n--) {
                         *dst++ = fill;
@@ -126,30 +126,30 @@ unsigned char *func_80005394(unsigned int rom, unsigned char *dst, int size)
                 }
             }
         } else {
-            s_lzkn64_plane  = 0;
-            passes          = (header & 0xF0000000) >> 28;
+            s_lzkn64_plane = 0;
+            passes = (header & 0xF0000000) >> 28;
             s_lzkn64_planes = passes + 1;
             for (base = dst; s_lzkn64_plane < s_lzkn64_planes; base++, s_lzkn64_plane++) {
                 if (s_lzkn64_plane != 0) {
                     header = *in << 24;
-                    in     = func_80005900(in);
+                    in = func_80005900(in);
                     header += *in << 16;
                     in = func_80005900(in);
                     header += *in << 8;
                     in = func_80005900(in);
                     header += *in;
-                    in  = func_80005900(in);
+                    in = func_80005900(in);
                     end = s_lzkn64_pos + header - 4;
                     dst = base;
                 }
                 header &= 0x0FFFFFFF;
                 while (s_lzkn64_pos < end) {
-                    c  = *in;
+                    c = *in;
                     in = func_80005900(in);
                     if (c < 0x80) {
                         dist = ((c << 8) + *in) & 0x3FF;
-                        n    = (c >> 2) + 2;
-                        in   = func_80005900(in);
+                        n = (c >> 2) + 2;
+                        in = func_80005900(in);
                         from = dst - dist * s_lzkn64_planes;
                         while (n--) {
                             *dst = *from;
@@ -165,16 +165,16 @@ unsigned char *func_80005394(unsigned int rom, unsigned char *dst, int size)
                         }
                     } else {
                         if (c < 0xE0) {
-                            n    = (c & 0x1F) + 2;
+                            n = (c & 0x1F) + 2;
                             fill = *in;
-                            in   = func_80005900(in);
+                            in = func_80005900(in);
                         } else if (c < 0xFF) {
                             fill = 0;
-                            n    = (c & 0x1F) + 2;
+                            n = (c & 0x1F) + 2;
                         } else {
                             fill = 0;
-                            n    = *in + 2;
-                            in   = func_80005900(in);
+                            n = *in + 2;
+                            in = func_80005900(in);
                         }
                         while (n--) {
                             *dst = fill;

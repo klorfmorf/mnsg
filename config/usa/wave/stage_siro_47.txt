@@ -1,0 +1,16 @@
+// Wave 141 (0x8D)
+g_stage_siro_47_dl = 0x08000CB0; // type:dl
+g_stage_siro_48_dl = 0x08006320; // type:dl
+g_stage_siro_49_dl = 0x08008F98; // type:dl
+g_stage_siro_50_dl = 0x0800A978; // type:dl
+g_stage_siro_51_dl = 0x0800D0D0; // type:dl
+g_stage_siro_47_planes = 0x0800DB80; // type:planes
+g_stage_siro_47_tree = 0x0800E24C; // type:tree
+g_stage_siro_48_planes = 0x0800ECA0; // type:planes
+g_stage_siro_48_tree = 0x080129E0; // type:tree
+g_stage_siro_49_planes = 0x08016FC0; // type:planes
+g_stage_siro_49_tree = 0x08017EFC; // type:tree
+g_stage_siro_50_planes = 0x08019350; // type:planes
+g_stage_siro_50_tree = 0x0801A048; // type:tree
+g_stage_siro_51_planes = 0x0801B4D0; // type:planes
+g_stage_siro_51_tree = 0x0801EB94; // type:tree

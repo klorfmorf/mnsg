@@ -6,4 +6,4 @@
 
 void func_800377F4(Vec3f *out, SplinePath *path, float t);
 
-#endif // SPLINE_H
+#endif  // SPLINE_H

@@ -1,0 +1,4 @@
+// Wave 183 (0xB7)
+g_stage_douchu_21_dl = 0x08002DA8; // type:dl
+g_stage_douchu_21_planes = 0x08003FB0; // type:planes
+g_stage_douchu_21_tree = 0x080068A0; // type:tree

@@ -6,4 +6,4 @@
 
 extern SoundData D_80075BD0[174];
 
-#endif // SE_TBL3_H
+#endif  // SE_TBL3_H

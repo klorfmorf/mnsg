@@ -1,0 +1,4 @@
+// Wave 245 (0xF5)
+g_stage_shop_17_dl = 0x08001FF0; // type:dl
+g_stage_shop_17_planes = 0x08002D10; // type:planes
+g_stage_shop_17_tree = 0x080033F0; // type:tree

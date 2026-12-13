@@ -6,4 +6,4 @@
 
 extern SoundData D_8007477C[256];
 
-#endif // SE_TBL2_H
+#endif  // SE_TBL2_H

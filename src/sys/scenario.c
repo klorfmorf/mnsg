@@ -1,6 +1,6 @@
+#include "prevent_bss_reordering.h"
 #include "sys/scenario.h"
-#include "douchu/587B50.h"
-#include "enemy/5D1B10.h"
+#include "douchu/pl_init.h"
 #include "sys/gfx_data.h"
 #include "sys/rom_trans.h"
 #include "sys/save_flags.h"
@@ -10,41 +10,42 @@
 #include "sys/vibration_pak.h"
 #include "sys/wave_uty.h"
 #include "sys/window.h"
+#include "unk.h"
 
-int          func_8003D9B8(int op, int a, int b);
-int          func_8003DF68(void);
-int          func_8003EACC(ChoiceEntry *item);
-int          func_8003D468(int, int);
-int         *func_8003DE48(int);
-char        *func_8003CFA0(int);
-short       *func_8003DF98(int, short *);
+int func_8003D9B8(int op, int a, int b);
+int func_8003DF68(void);
+int func_8003EACC(ChoiceEntry *item);
+int func_8003D468(int, int);
+int *func_8003DE48(int);
+char *func_8003CFA0(int);
+short *func_8003DF98(int, short *);
 unsigned int func_8003F038(int, int);
-void         func_8003CFD0(Task *task, Obj *obj);
-void         func_8003F18C(Task *task, Obj *obj);
-void         func_8003D0B0(void);
-void         func_8003E5EC(void);
-void         func_8003E620(void);
-void         func_8003E680(void);
-void         func_8003E9E8(ChoiceEntry *item);
-void         func_8003EB34(int window, short *text);
-int          func_8003D68C(void);
-int          func_8003EA14(void);
-int          func_8003E888(ChoiceEntry *item);
-void         func_8003EBAC(int, int);
-void         func_8003E234(void);
-void         func_8003E1A8(void);
-void         func_8003E548(void);
-void         func_8003E5B8(void);
-short       *func_8003DE80(int, short *);
-void         func_8003D17C(void);
-void         func_8003DBEC(void);
-int         *func_8003DB0C(int *);
-int         *func_8003E6C0(int *);
-void         func_8003E3EC(void);
-void         func_8003E4C0(void);
-void         func_8003E654(void);
-void         func_8003E81C(void);
-int          func_8003DDC4(int, int);
+void func_8003CFD0(Task *task, Obj *obj);
+void func_8003F18C(Task *task, Obj *obj);
+void func_8003D0B0(void);
+void func_8003E5EC(void);
+void func_8003E620(void);
+void func_8003E680(void);
+void func_8003E9E8(ChoiceEntry *item);
+void func_8003EB34(int window, short *text);
+int func_8003D68C(void);
+int func_8003EA14(void);
+int func_8003E888(ChoiceEntry *item);
+void func_8003EBAC(int, int);
+void func_8003E234(void);
+void func_8003E1A8(void);
+void func_8003E548(void);
+void func_8003E5B8(void);
+short *func_8003DE80(int, short *);
+void func_8003D17C(void);
+void func_8003DBEC(void);
+int *func_8003DB0C(int *);
+int *func_8003E6C0(int *);
+void func_8003E3EC(void);
+void func_8003E4C0(void);
+void func_8003E654(void);
+void func_8003E81C(void);
+int func_8003DDC4(int, int);
 
 extern void *D_800779A0[794];
 extern short D_80078608[794];
@@ -56,7 +57,6 @@ Gfx D_80076140[] = {
     gsSPEndDisplayList(),
 };
 
-// Cursor animation: 32x64 RGBA16, 8 frames of 16x16.
 unsigned short D_80076148[2048] = {
     0x0000, 0x1001, 0x1001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
@@ -192,7 +192,6 @@ Gfx D_80077148[] = {
     gsSPEndDisplayList(),
 };
 
-// "Press A" button animation: 32x16 RGBA16, two 16x16 frames (A button, A button pressed).
 unsigned short D_80077150[512] = {
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
@@ -228,7 +227,6 @@ unsigned short D_80077150[512] = {
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 };
 
-// Seems to correspond to files, up to file_122.
 void *D_80077550[123] = {
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
@@ -263,7 +261,6 @@ void *D_80077550[123] = {
     "StageDanshin", "StageGojou", "Stage313",
 };
 
-// Looks like message names but there isn't a clue as to how these would have been indexed.
 void *D_8007773C[45] = {
     "ShopDigestSelect", "m_agito", "m_ajito2", "m_aki",
     "m_akiyoshi", "m_bossname", "m_danshin", "m_doutyu",
@@ -335,7 +332,7 @@ int            D_801C77E0[2];
 ScriptWaitState D_801C77E8;
 ChoiceEntry   *D_801C7800;
 ChoiceEntry    D_801C7808[10];
-void         (*D_801C78D0)(Task *, Obj *);
+TaskFunc D_801C78D0;
 int            D_801C78D4;
 ScriptPageMark D_801C78D8;
 int            D_801C78E8;
@@ -374,13 +371,13 @@ void func_8003D01C(Task *task, Obj *obj)
 {
     D_80077860 = task;
     func_8003D428();
-    func_8003521C((void (*)(Task *, Obj *)) func_8003CFD0);
+    func_8003521C(func_8003CFD0);
     D_801C7930[0] = 5;
 }
 
 void func_8003D058(void)
 {
-    func_80034B24((void (*)(Task *, Obj *)) func_8003D01C, 0);
+    func_80034B24(func_8003D01C, 0);
 }
 
 void func_8003D080(void)
@@ -420,11 +417,15 @@ void func_8003D17C(void)
     } else if (D_801C7900 == 2) {
         D_801C7908 = g_sys->controller[1];
     } else if (D_801C7900 == 3) {
-        D_801C7908.status           = g_sys->controller[0].status | g_sys->controller[1].status;
-        D_801C7908.button_held_down = g_sys->controller[0].button_held_down | g_sys->controller[1].button_held_down;
-        D_801C7908.button_pressed   = g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed;
-        D_801C7908.stick_raw_x      = g_sys->controller[0].stick_raw_x + g_sys->controller[1].stick_raw_x;
-        D_801C7908.stick_raw_y      = g_sys->controller[0].stick_raw_y + g_sys->controller[1].stick_raw_y;
+        D_801C7908.status = g_sys->controller[0].status | g_sys->controller[1].status;
+        D_801C7908.button_held_down =
+            g_sys->controller[0].button_held_down | g_sys->controller[1].button_held_down;
+        D_801C7908.button_pressed =
+            g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed;
+        D_801C7908.stick_raw_x =
+            g_sys->controller[0].stick_raw_x + g_sys->controller[1].stick_raw_x;
+        D_801C7908.stick_raw_y =
+            g_sys->controller[0].stick_raw_y + g_sys->controller[1].stick_raw_y;
         if (D_801C7908.stick_raw_x >= 128) {
             D_801C7908.stick_raw_x = 128;
         }
@@ -448,8 +449,9 @@ int func_8003D310(int index)
     }
     D_801C7900 = 3;
     D_801C7904 = -1;
-    PRINTF(("scTalkStart started. MESSAGE:%d, Wave:%d, Addr:%08x\n", index, D_80078608[index], D_800779A0[index]));
-    return func_8003D468((int) D_800779A0[index], D_80078608[index]);
+    PRINTF(("scTalkStart started. MESSAGE:%d, Wave:%d, Addr:%08x\n", index, D_80078608[index],
+            D_800779A0[index]));
+    return func_8003D468((int)D_800779A0[index], D_80078608[index]);
 }
 
 int func_8003D388(int index, int controller)
@@ -459,12 +461,12 @@ int func_8003D388(int index, int controller)
         func_8000C838();
     }
     D_801C7900 = controller;
-    if (D_801FC600_5B8510[controller] != NULL) {
-        D_801C7904 = PLAYER_WORK(D_801FC600_5B8510[controller])->character;
+    if (g_pl_init_task_view[controller] != NULL) {
+        D_801C7904 = g_pl_init_task_view[controller]->Pcharacter;
     } else {
         D_801C7904 = -1;
     }
-    return func_8003D468((int) D_800779A0[index], D_80078608[index]);
+    return func_8003D468((int)D_800779A0[index], D_80078608[index]);
 }
 
 void func_8003D428(void)
@@ -495,9 +497,9 @@ int func_8003D468(int script, int id)
         if (D_801C77E8.file_addr == -1) {
             PRINTF(("scrunPrepare: fatal: undecoded wave: %d.\n", D_801C78E8));
             func_80013B14(D_801C78E8);
-            // "Enter the command on the next line."
             PRINTF(("次の行のコマンドを入力してください\n"));
-            PRINTF(("echo \"%d %%ene_vwave %s_sc\" | mail usr01630\n", D_801C78E8, func_8003CFA0(D_801C78E8)));
+            PRINTF(("echo \"%d %%ene_vwave %s_sc\" | mail usr01630\n", D_801C78E8,
+                    func_8003CFA0(D_801C78E8)));
             D_801C77E8.file_addr = func_800141C4(D_801C78E8);
         }
         D_801C77E8.file_addr &= ~WAVE_DATA_TLB;
@@ -506,53 +508,53 @@ int func_8003D468(int script, int id)
         D_80077858 = func_8003DE48(script);
     } else {
         D_801C77E8.file_addr = 0;
-        D_801C78EC           = 0;
-        D_801C78F0           = 0;
-        D_80077858           = NULL;
-        D_801C7900           = 3;
-        D_801C7904           = -1;
+        D_801C78EC = 0;
+        D_801C78F0 = 0;
+        D_80077858 = NULL;
+        D_801C7900 = 3;
+        D_801C7904 = -1;
     }
-    D_801C7740              = 0;
-    D_801C7744              = 0;
-    D_801C7748              = 0;
-    D_801C774C              = 0;
-    D_801C7750              = 0;
-    D_801C7754              = 0;
-    D_801C7758              = 24;
-    D_801C775C              = 24;
-    D_801C7760              = 24;
-    D_801C7764              = 24;
-    D_801C7768              = 0;
-    D_801C776C              = 0;
-    D_801C7770              = 0;
-    D_801C7774              = 0;
-    D_801C7798              = 1;
-    D_801C77A0[0]           = 0;
-    D_801C77D8              = 1;
-    D_801C77E0[0]           = 0;
-    D_801C77E8.text         = NULL;
-    D_801C77E8.last_char    = -1;
-    D_801C78D0              = NULL;
+    D_801C7740 = 0;
+    D_801C7744 = 0;
+    D_801C7748 = 0;
+    D_801C774C = 0;
+    D_801C7750 = 0;
+    D_801C7754 = 0;
+    D_801C7758 = 24;
+    D_801C775C = 24;
+    D_801C7760 = 24;
+    D_801C7764 = 24;
+    D_801C7768 = 0;
+    D_801C776C = 0;
+    D_801C7770 = 0;
+    D_801C7774 = 0;
+    D_801C7798 = 1;
+    D_801C77A0[0] = 0;
+    D_801C77D8 = 1;
+    D_801C77E0[0] = 0;
+    D_801C77E8.text = NULL;
+    D_801C77E8.last_char = -1;
+    D_801C78D0 = NULL;
     D_801C77E8.choice_state = 0;
-    D_801C78FC[0]           = 0;
-    D_801C77E8.hurry        = 0;
-    D_801C7920              = 0;
-    D_801C7924              = 0;
-    D_801C7928              = 0;
-    D_801C792C              = 0;
+    D_801C78FC[0] = 0;
+    D_801C77E8.hurry = 0;
+    D_801C7920 = 0;
+    D_801C7924 = 0;
+    D_801C7928 = 0;
+    D_801C792C = 0;
     func_80024088(0x82);
-    D_8007785C                               = SCRIPT_FACE_NONE;
-    SCRIPT_WORK(D_80077860)->cursor_blink    = 0;
+    D_8007785C = SCRIPT_FACE_NONE;
+    SCRIPT_WORK(D_80077860)->cursor_blink = 0;
     SCRIPT_WORK(D_80077860)->page_mark_blink = 0;
     return 1;
 }
 
 int func_8003D68C(void)
 {
-    int  cmd;
+    int cmd;
     int *var;
-    int  op;
-    int  word;
+    int op;
+    int word;
 
     if (D_80077858 == NULL) {
         return 0;
@@ -594,11 +596,11 @@ int func_8003D68C(void)
         cmd = *D_80077858++;
         switch (cmd) {
             case SCRIPT_OP_LET:
-                D_80077858 = func_8003DE48((int) func_8003DB0C(D_80077858));
+                D_80077858 = func_8003DE48((int)func_8003DB0C(D_80077858));
                 break;
             case SCRIPT_OP_IF:
-                var  = (int *) *D_80077858++;
-                op   = *D_80077858++;
+                var = (int *)*D_80077858++;
+                op = *D_80077858++;
                 word = *D_80077858++;
                 if (!func_8003D9B8(op, *var, word)) {
                     D_80077858++;
@@ -615,10 +617,10 @@ int func_8003D68C(void)
                 break;
             case SCRIPT_OP_CALL:
                 word = *D_80077858++;
-                ((void (*)(void)) word)();
+                ((void (*)(void))word)();
                 break;
             case SCRIPT_OP_TEXT:
-                D_801C77E8.text = (short *) func_8003DE48(*D_80077858);
+                D_801C77E8.text = (short *)func_8003DE48(*D_80077858);
                 func_8003DBEC();
                 if (D_80077858 == NULL) {
                     continue;
@@ -629,7 +631,7 @@ int func_8003D68C(void)
                 }
                 break;
             case SCRIPT_OP_MENU:
-                D_80077858 = func_8003DE48((int) func_8003E6C0(D_80077858));
+                D_80077858 = func_8003DE48((int)func_8003E6C0(D_80077858));
                 break;
             case SCRIPT_OP_FLAG_SET:
                 func_80024038(*D_80077858++);
@@ -681,7 +683,7 @@ int func_8003D9B8(int op, int a, int b)
             result = 1;
         }
     } else {
-        b = *(int *) b;
+        b = *(int *)b;
         if (op == SCRIPT_OP_EQ_VAR) {
             if (a == b) {
                 result = 1;
@@ -753,7 +755,7 @@ void func_8003DBEC(void)
         D_801C77E0[0] = 1;
         if (D_801C77E8.text == NULL) {
             D_801C77E8.text = NULL;
-            D_801C77E0[0]   = 0;
+            D_801C77E0[0] = 0;
             return;
         }
         if (D_801C7770 == 0) {
@@ -764,7 +766,7 @@ void func_8003DBEC(void)
                     return;
                 }
                 D_801C77E0[0] = 0;
-                D_80077858    = func_8003DE48(D_801C7774);
+                D_80077858 = func_8003DE48(D_801C7774);
             }
             if (D_801C77E8.hurry != 0) {
                 if (D_801C7908.button_held_down & A_BUTTON) {
@@ -787,13 +789,14 @@ void func_8003DBEC(void)
 int func_8003DDC4(int offset, int id)
 {
     unsigned int addr = func_800141C4(id);
-    int          slot;
+    int slot;
 
     if (addr == -1) {
         PRINTF(("scGetAddress: fatal: undecoded wave: %d.\n", D_801C78E8));
         func_80013B14(D_801C78E8);
-        PRINTF(("次の行のコマンドを入力してください\n")); // "Enter the command on the next line."
-        PRINTF(("echo \"%d %%ene_vwave %s_sc\" | mail usr01630\n", D_801C78E8, func_8003CFA0(D_801C78E8)));
+        PRINTF(("次の行のコマンドを入力してください\n"));
+        PRINTF(("echo \"%d %%ene_vwave %s_sc\" | mail usr01630\n", D_801C78E8,
+                func_8003CFA0(D_801C78E8)));
         addr = func_800141C4(D_801C78E8);
     }
     slot = func_80001E50(id);
@@ -804,17 +807,16 @@ int func_8003DDC4(int offset, int id)
 int *func_8003DE48(int word)
 {
     if (word < 0) {
-        return (int *) word;
+        return (int *)word;
     }
     if (D_801C78EC != -1) {
-        return (int *) (word + D_801C78F0);
+        return (int *)(word + D_801C78F0);
     }
-    return (int *) word;
+    return (int *)word;
 }
 
 short *func_8003DE80(int window, short *text)
 {
-    // Written with goto: a for or while loop gives the exits other blocks and registers.
 next:
     if (*text >= 0) {
         if (func_8003DF68()) {
@@ -841,14 +843,13 @@ next:
         int *length = &D_801C7798;
 
         D_801C77E8.last_char = -1;
-        text                 = func_8003DF98(window, text);
-        D_801C77A0[0]        = *length;
+        text = func_8003DF98(window, text);
+        D_801C77A0[0] = *length;
     }
 end:
     return text;
 }
 
-// Defined here, not with the other data: the face names follow func_8003DE80's debug print in .rodata.
 // clang-format off
 char *D_800778B4[15] = {
     "player",
@@ -868,7 +869,6 @@ char *D_800778B4[15] = {
     "ranko",
 };
 
-// Scenario wave ids.
 unsigned int D_800778F0[44] = {
     82, 83, 84, 85, 86, 87, 88, 89,
     90, 91, 92, 93, 94, 95, 96, 97,
@@ -878,7 +878,6 @@ unsigned int D_800778F0[44] = {
     122, 81, 0, 0,
 };
 
-// Scenario code entry points (overlay addresses), indexed by scenario.
 void *D_800779A0[794] = {
     (void *) 0x08000040, NULL, NULL, NULL,
     NULL, (void *) 0x0800005C, NULL, NULL,
@@ -1347,24 +1346,26 @@ short *func_8003DF98(int window, short *text)
 
 void func_8003E1A8(void)
 {
-    Window         *window = D_80167C48[D_801C7754];
-    ScriptPageMark *mark   = &D_801C78D8;
+    Window *window = D_80167C48[D_801C7754];
+    ScriptPageMark *mark = &D_801C78D8;
 
-    mark->x             = window->x + window->width - window->text_left - 14;
-    mark->y             = window->y + window->strip_height * window->strip_count - window->text_top - 12;
-    mark->texture       = D_80077150;
+    mark->x = window->x + window->width - window->text_left - 14;
+    mark->y = window->y + window->strip_height * window->strip_count - window->text_top - 12;
+    mark->texture = D_80077150;
     mark->blink_pattern = 0xFF00FF;
-    D_801C77E0[0]       = 3;
+    D_801C77E0[0] = 3;
 }
 
 void func_8003E234(void)
 {
     gSPDisplayList(g_sys_glistp++, D_800777F0);
-    gDPLoadTextureBlock(g_sys_glistp++, D_80077150, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 16, 0, G_TX_NOMIRROR | G_TX_WRAP,
-        G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-    gSPTextureRectangle(g_sys_glistp++, D_801C78D8.x << 2, D_801C78D8.y << 2, (D_801C78D8.x + 15) << 2,
-        (D_801C78D8.y + 15) << 2, G_TX_RENDERTILE, (SCRIPT_WORK(D_80077860)->page_mark_blink & 1) * 16 << 5, 0, 4 << 10,
-        1 << 10);
+    gDPLoadTextureBlock(g_sys_glistp++, D_80077150, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 16, 0,
+                        G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK,
+                        G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+    gSPTextureRectangle(g_sys_glistp++, D_801C78D8.x << 2, D_801C78D8.y << 2,
+                        (D_801C78D8.x + 15) << 2, (D_801C78D8.y + 15) << 2, G_TX_RENDERTILE,
+                        (SCRIPT_WORK(D_80077860)->page_mark_blink & 1) * 16 << 5, 0, 4 << 10,
+                        1 << 10);
 }
 
 void func_8003E3EC(void)
@@ -1405,7 +1406,8 @@ void func_8003E4C0(void)
 
 void func_8003E548(void)
 {
-    func_8000C260(D_801C7754, D_801C7758, D_801C775C, D_801C7760, D_801C7764, D_801C7768, D_801C776C);
+    func_8000C260(D_801C7754, D_801C7758, D_801C775C, D_801C7760, D_801C7764, D_801C7768,
+                  D_801C776C);
     D_801C77E0[0] = 5;
     func_8003E5EC();
 }
@@ -1435,7 +1437,7 @@ void func_8003E654(void)
 {
     D_801C77E8.wait_frames--;
     if (D_801C77E8.wait_frames <= 0) {
-        D_801C77E0[0]          = 0;
+        D_801C77E0[0] = 0;
         D_801C77E8.wait_frames = 0;
     }
 }
@@ -1451,7 +1453,7 @@ void func_8003E680(void)
 
 int *func_8003E6C0(int *pos)
 {
-    int     count;
+    int count;
     Window *window;
 
     if (D_801C78D0 != NULL) {
@@ -1460,16 +1462,16 @@ int *func_8003E6C0(int *pos)
     window = D_80167C48[D_801C7754];
     for (count = 0; *pos != SCRIPT_OP_MENU_END; count++) {
         pos++;
-        D_801C7808[count].x    = window->x + window->cursor_x + window->text_left;
-        D_801C7808[count].y    = window->y + window->cursor_y + window->text_top;
+        D_801C7808[count].x = window->x + window->cursor_x + window->text_left;
+        D_801C7808[count].y = window->y + window->cursor_y + window->text_top;
         D_801C7808[count].prev = &D_801C7808[count - 1];
         D_801C7808[count].next = &D_801C7808[count + 1];
-        func_8003EB34(D_801C7754, (short *) func_8003DE48(*pos));
+        func_8003EB34(D_801C7754, (short *)func_8003DE48(*pos));
         pos++;
         D_801C7808[count].script = pos;
         pos += 2;
     }
-    D_801C7808[0].prev         = NULL;
+    D_801C7808[0].prev = NULL;
     D_801C7808[count - 1].next = NULL;
     func_8003E9E8(D_801C7808);
     D_801C77E0[0] = 2;
@@ -1481,12 +1483,12 @@ void func_8003E81C(void)
     int result = func_8003E888(D_801C7808);
 
     if (result == 1) {
-        D_80077858    = D_801C7800->script;
+        D_80077858 = D_801C7800->script;
         D_801C77E0[0] = 0;
-        D_801C78D0    = NULL;
+        D_801C78D0 = NULL;
     } else if (result == -1) {
         D_801C77E0[0] = 0;
-        D_801C78D0    = NULL;
+        D_801C78D0 = NULL;
     }
 }
 
@@ -1520,7 +1522,7 @@ int func_8003E888(ChoiceEntry *item)
         if ((D_801C7908.button_pressed & B_BUTTON) && D_801C7770 == 0) {
             D_80077858++;
             D_801C77E8.choice_state = 0;
-            D_801C78D0              = NULL;
+            D_801C78D0 = NULL;
             return -1;
         }
     }
@@ -1529,24 +1531,24 @@ int func_8003E888(ChoiceEntry *item)
 
 void func_8003E9E8(ChoiceEntry *item)
 {
-    D_801C7800              = item;
+    D_801C7800 = item;
     D_801C77E8.choice_state = 1;
-    D_801C77E8.held_frames  = 0;
-    D_801C77E8.held_dir     = 0;
+    D_801C77E8.held_frames = 0;
+    D_801C77E8.held_dir = 0;
 }
 
-void func_8003EA0C(void)
-{
-}
+void func_8003EA0C(void) {}
 
 int func_8003EA14(void)
 {
     int dir = 0;
     int ret;
 
-    if (D_801C7908.stick_raw_y > 40 || D_801C7908.stick_raw_x < -40 || (D_801C7908.button_pressed & (U_JPAD | L_JPAD))) {
+    if (D_801C7908.stick_raw_y > 40 || D_801C7908.stick_raw_x < -40
+        || (D_801C7908.button_pressed & (U_JPAD | L_JPAD))) {
         dir = U_JPAD;
-    } else if (D_801C7908.stick_raw_y < -40 || D_801C7908.stick_raw_x > 40 || (D_801C7908.button_pressed & (D_JPAD | R_JPAD))) {
+    } else if (D_801C7908.stick_raw_y < -40 || D_801C7908.stick_raw_x > 40
+               || (D_801C7908.button_pressed & (D_JPAD | R_JPAD))) {
         dir = D_JPAD;
     }
     ret = dir;
@@ -1559,7 +1561,7 @@ int func_8003EA14(void)
             ret = 0;
         }
     } else {
-        D_801C77E8.held_dir    = dir;
+        D_801C77E8.held_dir = dir;
         D_801C77E8.held_frames = 0;
     }
     return ret;
@@ -1596,23 +1598,25 @@ void func_8003EB34(int window, short *text)
     }
 }
 
-void func_8003EBA4(void)
-{
-}
+void func_8003EBA4(void) {}
 
 void func_8003EBAC(int x, int y)
 {
     gSPDisplayList(g_sys_glistp++, D_800777F0);
-    gDPLoadTextureBlock(g_sys_glistp++, D_80076148, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP,
-        G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+    gDPLoadTextureBlock(g_sys_glistp++, D_80076148, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 64, 0,
+                        G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK,
+                        G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
     y -= 2;
     {
-        // Written out: gSPTextureRectangle combines s before t, which does not match.
         Gfx *rect = g_sys_glistp++;
 
-        rect->words.w0 = _SHIFTL(G_TEXRECT, 24, 8) | _SHIFTL((x + 15) << 2, 12, 12) | _SHIFTL((y + 15) << 2, 0, 12);
-        rect->words.w1 = _SHIFTL(G_TX_RENDERTILE, 24, 3) | _SHIFTL(x << 2, 12, 12) | _SHIFTL(y << 2, 0, 12);
-        gImmp1(g_sys_glistp++, G_RDPHALF_1, _SHIFTL((SCRIPT_WORK(D_80077860)->cursor_blink & 3) * 16 << 5, 0, 16) | _SHIFTL((SCRIPT_WORK(D_80077860)->cursor_blink & 4) * 4 << 5, 16, 16));
+        rect->words.w0 = _SHIFTL(G_TEXRECT, 24, 8) | _SHIFTL((x + 15) << 2, 12, 12)
+                       | _SHIFTL((y + 15) << 2, 0, 12);
+        rect->words.w1 =
+            _SHIFTL(G_TX_RENDERTILE, 24, 3) | _SHIFTL(x << 2, 12, 12) | _SHIFTL(y << 2, 0, 12);
+        gImmp1(g_sys_glistp++, G_RDPHALF_1,
+               _SHIFTL((SCRIPT_WORK(D_80077860)->cursor_blink & 3) * 16 << 5, 0, 16)
+                   | _SHIFTL((SCRIPT_WORK(D_80077860)->cursor_blink & 4) * 4 << 5, 16, 16));
         gImmp1(g_sys_glistp++, G_RDPHALF_2, _SHIFTL(4 << 10, 16, 16) | _SHIFTL(1 << 10, 0, 16));
     }
 }
@@ -1620,8 +1624,8 @@ void func_8003EBAC(int x, int y)
 void func_8003ED60(void)
 {
     Window *window;
-    int     x;
-    int     y;
+    int x;
+    int y;
 
     if (func_8003F038(D_8007785C, 0) == 0) {
         return;
@@ -1630,12 +1634,14 @@ void func_8003ED60(void)
     if (window != NULL && window->active != 0 && window->state == 4) {
         gSPDisplayList(g_sys_glistp++, D_800777F0);
         gDPSetTextureLUT(g_sys_glistp++, G_TT_NONE);
-        gDPLoadTextureBlock(g_sys_glistp++, func_8003F038(D_8007785C, 0), G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0,
-            G_TX_MIRROR | G_TX_WRAP, G_TX_MIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
+        gDPLoadTextureBlock(g_sys_glistp++, func_8003F038(D_8007785C, 0), G_IM_FMT_RGBA,
+                            G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
+                            G_TX_MIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
         x = D_801C7758 + 15;
         y = D_801C775C + 30;
-        gSPTextureRectangle(g_sys_glistp++, x << 2, y << 2, (x + 31) << 2, (y + 31) << 2, G_TX_RENDERTILE,
-            (D_8007785C & 1) ? 32 << 5 : 0, 32 << 5, 4 << 10, 1 << 10);
+        gSPTextureRectangle(g_sys_glistp++, x << 2, y << 2, (x + 31) << 2, (y + 31) << 2,
+                            G_TX_RENDERTILE, (D_8007785C & 1) ? 32 << 5 : 0, 32 << 5, 4 << 10,
+                            1 << 10);
     }
 }
 
@@ -1654,7 +1660,7 @@ void func_8003EFB0(void)
 
 unsigned int func_8003F038(int face, int unused)
 {
-    short        file;
+    short file;
     unsigned int addr;
 
     if (face == SCRIPT_FACE_NONE) {
@@ -1662,9 +1668,7 @@ unsigned int func_8003F038(int face, int unused)
     }
     file = D_80077894[face / 2];
     if (func_800141C4(file) == -1) {
-        // "The face wave is not loaded (%d). Register it to be loaded."
         PRINTF(("****顔ウェーブ未展開 (%d)。展開登録せよ*******\n", file));
-        // "Enter the command on the next line."
         PRINTF(("次の行のコマンドを入力してください\n"));
         PRINTF(("echo \"%d %%ene_wave sc_face_%s\" | mail usr01630\n", file, D_800778B4[face / 2]));
         func_80013B14(file);
@@ -1681,7 +1685,7 @@ unsigned int func_8003F038(int face, int unused)
 
 int func_8003F0FC(void)
 {
-    int          i;
+    int i;
     ChoiceEntry *choice;
     ChoiceEntry *selected;
 
@@ -1699,15 +1703,15 @@ int func_8003F0FC(void)
 
 void func_8003F14C(Task *task, Obj *obj)
 {
-    ENEMY_MGR->flags |= 1;
-    func_8003521C((void (*)(Task *, Obj *)) func_8003F18C);
+    D_8015CC30.flags |= 1;
+    func_8003521C(func_8003F18C);
 }
 
 void func_8003F18C(Task *task, Obj *obj)
 {
     if (D_80077858 == NULL) {
-        ENEMY_MGR->flags &= ~1;
-        func_8003521C(SCRIPT_HELD_WORK(task)->resume_exec);
+        D_8015CC30.flags &= ~1;
+        func_8003521C(task->Enext_exec);
     }
 }
 
@@ -1723,53 +1727,53 @@ short func_8003F1FC(int value)
 
 void func_8003F23C(void)
 {
-    D_801C78F4 = (int) D_80077858;
+    D_801C78F4 = (int)D_80077858;
     D_801C78F8 = D_801C78E8;
     D_801C78E8 = D_801C7744;
     PRINTF(("wavecall: %d\n", D_801C78E8));
     D_801C77E8.file_addr = func_800141C4(D_801C78E8);
-    D_801C78EC           = func_80001E50(D_801C78E8);
-    D_801C78F0           = func_8003DDC4(D_801C7740, D_801C78E8) - D_801C7740;
-    D_80077858           = func_8003DE48(D_801C7740);
+    D_801C78EC = func_80001E50(D_801C78E8);
+    D_801C78F0 = func_8003DDC4(D_801C7740, D_801C78E8) - D_801C7740;
+    D_80077858 = func_8003DE48(D_801C7740);
 }
 
 void func_8003F2D4(void)
 {
-    D_801C78E8           = D_801C78F8;
+    D_801C78E8 = D_801C78F8;
     D_801C77E8.file_addr = func_800141C4(D_801C78E8);
-    D_801C78EC           = func_80001E50(D_801C78E8);
-    D_801C78F0           = func_8003DDC4(D_801C78F4, D_801C78E8) - D_801C78F4;
-    D_80077858           = func_8003DE48(D_801C78F4);
+    D_801C78EC = func_80001E50(D_801C78E8);
+    D_801C78F0 = func_8003DDC4(D_801C78F4, D_801C78E8) - D_801C78F4;
+    D_80077858 = func_8003DE48(D_801C78F4);
 }
 
 void func_8003F350(void)
 {
-    D_801C7750 = (int) func_80034B24((void (*)(Task *, Obj *)) D_801C7740, 0);
+    D_801C7750 = (int)func_80034B24(D_801C7740, 0);
 }
 
 void func_8003F37C(void)
 {
     Task *task;
 
-    task = func_80035690(ENEMY_MGR->parents[0], (void (*)(Task *, Obj *)) D_801C7740, 0, (unsigned int) D_8006D920, 0.0f, 0.0f, 0.0f, 0, 0,
-        0, 0.1f, 0.1f, 0.1f, 0, 0, 0);
+    task = func_80035690(D_8015CC30.parents[0], D_801C7740, 0, D_8006D920, 0.0f, 0.0f, 0.0f, 0, 0,
+                         0, 0.1f, 0.1f, 0.1f, 0, 0, 0);
 
-    ENEMY_WORK(task)->id = ENEMY_MGR->next_id;
-    ENEMY_MGR->next_id++;
-    D_801C7750 = (int) task;
-    func_80035244(task, (void (*)(Task *, Obj *)) func_80218F30_5D4400);
-    func_80035214(task, (void (*)(Task *, Obj *)) func_8021925C_5D472C);
+    task->Eid = D_8015CC30.next_id;
+    D_8015CC30.next_id++;
+    D_801C7750 = (int)task;
+    func_80035244(task, func_80218F30_5D4400);
+    func_80035214(task, func_8021925C_5D472C);
 }
 
 void func_8003F43C(void)
 {
-    func_80034EF8((Task *) D_801C7740);
+    func_80034EF8((Task *)D_801C7740);
 }
 
 void func_8003F460(void)
 {
     D_801C77E8.wait_frames = D_801C7740;
-    D_801C77E0[0]          = 7;
+    D_801C77E0[0] = 7;
 }
 
 #pragma GLOBAL_ASM("asm/usa/nonmatchings/sys/scenario/func_8003F480.s")
@@ -1791,8 +1795,8 @@ void func_8003F564(void)
 
 void func_8003F594(void)
 {
-    if (D_801FC600_5B8510[1] != NULL) {
-        D_801C7750 = PLAYER_WORK(D_801FC600_5B8510[1])->character;
+    if (g_pl_init_task_view[1] != NULL) {
+        D_801C7750 = g_pl_init_task_view[1]->Pcharacter;
     } else {
         D_801C7750 = -1;
     }
@@ -1800,8 +1804,8 @@ void func_8003F594(void)
 
 void func_8003F5C8(void)
 {
-    if (D_801FC600_5B8510[2] != NULL) {
-        D_801C7750 = PLAYER_WORK(D_801FC600_5B8510[2])->character;
+    if (g_pl_init_task_view[2] != NULL) {
+        D_801C7750 = g_pl_init_task_view[2]->Pcharacter;
     } else {
         D_801C7750 = -1;
     }
@@ -1842,6 +1846,4 @@ void func_8003F6E8(void)
     func_80037C20(0, 2, 0);
 }
 
-void func_8003F710(void)
-{
-}
+void func_8003F710(void) {}

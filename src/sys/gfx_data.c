@@ -601,6 +601,4 @@ Gfx D_8006E1C8[] = {
 
 // clang-format on
 
-void func_80037DB0(void)
-{
-}
+void func_80037DB0(void) {}

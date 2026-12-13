@@ -1,0 +1,4 @@
+// Wave 229 (0xE5)
+g_stage_machi_20_dl = 0x08001978; // type:dl
+g_stage_machi_20_planes = 0x080024C0; // type:planes
+g_stage_machi_20_tree = 0x0800303C; // type:tree

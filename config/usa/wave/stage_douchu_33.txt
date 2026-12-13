@@ -1,0 +1,4 @@
+// Wave 195 (0xC3)
+g_stage_douchu_33_dl = 0x08003010; // type:dl
+g_stage_douchu_33_planes = 0x08003E80; // type:planes
+g_stage_douchu_33_tree = 0x080072EC; // type:tree

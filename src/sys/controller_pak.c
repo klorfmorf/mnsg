@@ -32,7 +32,7 @@ int func_800231E0(void)
 #ifdef JAPAN_0
     func_800049D0();
 #endif
-    if (D_80167190[2] & CONT_CARD_ON) {
+    if (D_80167190[0].status & CONT_CARD_ON) {
         osPfsInitPak(&D_80167170, &D_80168E84->pfs, 0);
         error = osPfsInitPak(&D_80167170, &D_80168E84->pfs, 0);
         if (error == PFS_ERR_ID_FATAL && func_80037B10(0) == 0) {
@@ -41,7 +41,7 @@ int func_800231E0(void)
         D_80168E84->no_pak = 0;
     } else {
         D_80168E84->no_pak = 1;
-        error              = PFS_ERR_NOPACK;
+        error = PFS_ERR_NOPACK;
     }
     D_80168A08 = D_80168E84->pfs;
     func_80023ADC(error);
@@ -54,8 +54,8 @@ int func_800232EC(void)
 {
     unsigned char pattern;
 
-    D_80168E84        = &D_80168A78;
-    D_80168E84->pfs   = D_80168A08;
+    D_80168E84 = &D_80168A78;
+    D_80168E84->pfs = D_80168A08;
     D_80168E84->error = osPfsIsPlug(&D_80167170, &pattern);
     func_80023ADC(D_80168E84->error);
     return D_80168E84->error;
@@ -68,8 +68,9 @@ int func_8002338C(void)
 
 int func_80023394(void)
 {
-    int error = osPfsAllocateFile(&D_80168E84->pfs, PAK_COMPANY_CODE, PAK_GAME_CODE, (unsigned char *) D_8006D170, D_80168A00,
-        PAK_FILE_SIZE, &D_80168E84->file_no);
+    int error = osPfsAllocateFile(&D_80168E84->pfs, PAK_COMPANY_CODE, PAK_GAME_CODE,
+                                  (unsigned char *)D_8006D170, D_80168A00, PAK_FILE_SIZE,
+                                  &D_80168E84->file_no);
 
     PRINTF(("ret = %d, allocated %d\n", error, D_80168E84->file_no));
     if (error != 0) {
@@ -81,8 +82,8 @@ int func_80023394(void)
 
 int func_80023410(void)
 {
-    int error = osPfsFindFile(&D_80168E84->pfs, PAK_COMPANY_CODE, PAK_GAME_CODE, (unsigned char *) D_8006D170, D_80168A00,
-        &D_80168E84->file_no);
+    int error = osPfsFindFile(&D_80168E84->pfs, PAK_COMPANY_CODE, PAK_GAME_CODE,
+                              (unsigned char *)D_8006D170, D_80168A00, &D_80168E84->file_no);
 
     func_80023ADC(error);
     PRINTF(("File found. descriptor = %d\n", D_80168E84->file_no));
@@ -92,7 +93,8 @@ int func_80023410(void)
 
 int func_80023480(void)
 {
-    int error = osPfsFileState(&D_80168E84->pfs, D_80168E84->file_no, &D_80168E84->files[D_80168E84->file_no]);
+    int error = osPfsFileState(&D_80168E84->pfs, D_80168E84->file_no,
+                               &D_80168E84->files[D_80168E84->file_no]);
 
     func_80023ADC(error);
     PRINTF(("file info. %d\n", D_80168E84->file_no));
@@ -108,8 +110,9 @@ int func_800234D8(unsigned char *buffer, int slot)
     int error;
 
     D_80168E84->buffer = buffer;
-    error              = osPfsReadWriteFile(&D_80168E84->pfs, D_80168E84->file_no, PFS_READ, slot * PAK_SLOT_SIZE + PAK_HEADER_SIZE,
-        PAK_SLOT_SIZE, D_80168E84->buffer);
+    error = osPfsReadWriteFile(&D_80168E84->pfs, D_80168E84->file_no, PFS_READ,
+                               slot * PAK_SLOT_SIZE + PAK_HEADER_SIZE, PAK_SLOT_SIZE,
+                               D_80168E84->buffer);
     func_80023ADC(error);
     PRINTF(("read file %d\n", slot));
     D_80168E84->error = error;
@@ -118,17 +121,18 @@ int func_800234D8(unsigned char *buffer, int slot)
 
 int func_80023560(unsigned char *buf)
 {
-    int           status;
+    int status;
     unsigned char data[PAK_HEADER_SIZE];
 
     PRINTF(("read shared\n"));
-    status = osPfsReadWriteFile(&D_80168E84->pfs, D_80168E84->file_no, PFS_READ, 0, PAK_HEADER_SIZE, data);
+    status = osPfsReadWriteFile(&D_80168E84->pfs, D_80168E84->file_no, PFS_READ, 0, PAK_HEADER_SIZE,
+                                data);
     if (status == 0) {
-        if (func_80023A1C(data + 4, sizeof(ContPakHeader)) != *(unsigned int *) data) {
+        if (func_80023A1C(data + 4, sizeof(ContPakHeader)) != *(unsigned int *)data) {
             status = PAK_ERR_CRC;
         } else {
-            status                 = 0;
-            *(ContPakHeader *) buf = *(ContPakHeader *) (data + 4);
+            status = 0;
+            *(ContPakHeader *)buf = *(ContPakHeader *)(data + 4);
         }
     }
     func_80023ADC(status);
@@ -141,8 +145,9 @@ int func_80023610(unsigned char *buffer, int slot)
     int error;
 
     D_80168E84->buffer = buffer;
-    error              = osPfsReadWriteFile(&D_80168E84->pfs, D_80168E84->file_no, PFS_WRITE,
-        slot * PAK_SLOT_SIZE + PAK_HEADER_SIZE, PAK_SLOT_SIZE, D_80168E84->buffer);
+    error = osPfsReadWriteFile(&D_80168E84->pfs, D_80168E84->file_no, PFS_WRITE,
+                               slot * PAK_SLOT_SIZE + PAK_HEADER_SIZE, PAK_SLOT_SIZE,
+                               D_80168E84->buffer);
     func_80023ADC(error);
     D_80168E84->error = error;
     return D_80168E84->error;
@@ -150,29 +155,30 @@ int func_80023610(unsigned char *buffer, int slot)
 
 int func_80023698(ContPakHeader *header)
 {
-    int            error;
+    int error;
     PakHeaderBlock block;
-    unsigned int   checksum;
-    int            status;
-    ContPakHeader  check;
+    unsigned int checksum;
+    int status;
+    ContPakHeader check;
     unsigned char *written;
     unsigned char *read;
-    int            i;
+    int i;
 
-    block.header   = *header;
-    checksum       = func_80023A1C((unsigned char *) &block.header, sizeof(ContPakHeader));
+    block.header = *header;
+    checksum = func_80023A1C((unsigned char *)&block.header, sizeof(ContPakHeader));
     block.checksum = checksum;
 #ifndef JAPAN_0
     osWritebackDCache(&block, 16);
 #endif
     PRINTF(("write shared\n"));
-    error = osPfsReadWriteFile(&D_80168E84->pfs, D_80168E84->file_no, PFS_WRITE, 0, PAK_HEADER_SIZE, (unsigned char *) &block);
+    error = osPfsReadWriteFile(&D_80168E84->pfs, D_80168E84->file_no, PFS_WRITE, 0, PAK_HEADER_SIZE,
+                               (unsigned char *)&block);
     if (error == 0) {
-        status = func_80023560((unsigned char *) &check);
+        status = func_80023560((unsigned char *)&check);
         if (status == 0) {
-            written = (unsigned char *) &block.header;
-            read    = (unsigned char *) &check;
-            for (i = 0; i < (int) sizeof(ContPakHeader); i++) {
+            written = (unsigned char *)&block.header;
+            read = (unsigned char *)&check;
+            for (i = 0; i < (int)sizeof(ContPakHeader); i++) {
                 if (*written++ != *read++) {
                     error = PFS_ERR_BAD_DATA;
                     break;
@@ -231,8 +237,9 @@ int func_800238D0(void)
 
     for (i = 0; i < 16; i++) {
         D_80168E84->file_errors[i] = osPfsFileState(&D_80168E84->pfs, i, &D_80168E84->files[i]);
-        if (D_80168E84->file_errors[i] == PFS_ERR_CONTRFAIL || D_80168E84->file_errors[i] == PFS_ERR_NEW_PACK ||
-            D_80168E84->file_errors[i] == PFS_ERR_INCONSISTENT) {
+        if (D_80168E84->file_errors[i] == PFS_ERR_CONTRFAIL
+            || D_80168E84->file_errors[i] == PFS_ERR_NEW_PACK
+            || D_80168E84->file_errors[i] == PFS_ERR_INCONSISTENT) {
             D_80168E84->error = D_80168E84->file_errors[i];
             return D_80168E84->error;
         }
@@ -244,8 +251,9 @@ int func_800238D0(void)
 int func_800239B8(int index)
 {
     int error = osPfsDeleteFile(&D_80168E84->pfs, D_80168E84->files[index].company_code,
-        D_80168E84->files[index].game_code, (unsigned char *) D_80168E84->files[index].game_name,
-        (unsigned char *) D_80168E84->files[index].ext_name);
+                                D_80168E84->files[index].game_code,
+                                (unsigned char *)D_80168E84->files[index].game_name,
+                                (unsigned char *)D_80168E84->files[index].ext_name);
 
     func_80023ADC(error);
     D_80168E84->error = error;
@@ -256,7 +264,7 @@ unsigned int func_80023A1C(unsigned char *data, int size)
 {
     unsigned int crc = 0xFFFFFFFF;
     unsigned int i;
-    int          bit;
+    int bit;
 
     for (i = 0; i < size; i++) {
         crc ^= data[i] << 24;
@@ -330,17 +338,18 @@ void func_80023ADC(int error)
 
 void func_80023B60(void)
 {
-    int            error;
-    unsigned int   crc;
-    unsigned char *buffer = amemAlloc(g_sys->memory_blocks, D_80168E84->files[D_80168E84->file_no].file_size);
-    int            offset;
-    int            i;
+    int error;
+    unsigned int crc;
+    unsigned char *buffer =
+        amemAlloc(g_sys->memory_blocks, D_80168E84->files[D_80168E84->file_no].file_size);
+    int offset;
+    int i;
 
     if (buffer == NULL) {
         PRINTF(("malloc error\n"));
         return;
     }
-    
+
     error = func_800234D8(buffer, 0);
     for (offset = 0; offset < PAK_SLOT_SIZE; offset += 16) {
         PRINTF(("%04x: ", offset));
@@ -361,11 +370,13 @@ void func_80023B60(void)
 void func_80023C14(void)
 {
     unsigned char *buf;
-    int            i;
+    int i;
 
     buf = amemAlloc(g_sys->memory_blocks, D_80168E84->files[D_80168E84->file_no].file_size);
     if (buf != 0) {
+        // clang-format off
         for (i = 0; i < PAK_SLOT_SIZE; i++) { buf[i] = i & 0xFF; }
+        // clang-format on
         func_80023610(buf, 0);
         amemFree(g_sys->memory_blocks, buf);
     } else {
@@ -375,12 +386,14 @@ void func_80023C14(void)
 
 void func_80023CC8(void)
 {
-    unsigned char *buffer = amemAlloc(g_sys->memory_blocks, D_80168E84->files[D_80168E84->file_no].file_size);
-    int            i;
+    unsigned char *buffer =
+        amemAlloc(g_sys->memory_blocks, D_80168E84->files[D_80168E84->file_no].file_size);
+    int i;
 
     if (buffer != NULL) {
-
+        // clang-format off
         for (i = 0; i < PAK_SLOT_SIZE; i++) { buffer[i] = i & 0xFF; }
+        // clang-format on
         buffer[PAK_SLOT_SIZE - 1] = 0;
         func_80023610(buffer, 0);
         amemFree(g_sys->memory_blocks, buffer);

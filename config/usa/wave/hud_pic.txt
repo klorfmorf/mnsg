@@ -1,0 +1,23 @@
+// Wave 127 (0x7F)
+g_hud_pic_kiseru_silver = 0x0A000000; // type:tex
+g_hud_pic_kiseru_gold = 0x0A001000; // type:tex
+g_hud_pic_koban = 0x0A002000; // type:tex
+g_hud_pic_katana = 0x0A003000; // type:tex
+g_hud_pic_bazooka = 0x0A004000; // type:tex
+g_hud_pic_kunai = 0x0A005000; // type:tex
+g_hud_pic_kunai_gold = 0x0A006000; // type:tex
+g_hud_pic_kozuchi = 0x0A007000; // type:tex
+g_hud_pic_kozuchi_gold = 0x0A008000; // type:tex
+g_hud_pic_bomb = 0x0A009000; // type:tex
+g_hud_pic_maneki_neko = 0x0A00A000; // type:tex
+g_hud_pic_onigiri = 0x0A00B000; // type:tex
+g_hud_pic_onigiri_2 = 0x0A00C000; // type:tex
+g_hud_pic_camera = 0x0A00D000; // type:tex
+g_hud_pic_face_goemon = 0x0A00E000; // type:tex
+g_hud_pic_face_yae = 0x0A00F000; // type:tex
+g_hud_pic_frame = 0x0A010000; // type:tex
+g_hud_pic_panel_left = 0x0A011000; // type:tex
+g_hud_pic_panel_right = 0x0A012000; // type:tex
+g_hud_pic_item = 0x0A013000; // type:tex
+g_hud_pic_armor = 0x0A014000; // type:tex
+g_hud_pic_helmet = 0x0A015000; // type:tex

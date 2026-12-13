@@ -2835,15 +2835,19 @@ void func_80013940(void)
 {
     int i;
 
+    // clang-format off
     for (i = 0; i < WAVE_DECODE_MAX; i++) { D_80167FC0[i].data = D_80167FC0[i].wave_no = 0; }
+    // clang-format on
 
-    D_80167FC0[0].data    = (int) &D_80304000;
+    D_80167FC0[0].data = (int)&D_80304000;
     D_80167FC0[0].wave_no = 0;
 }
 
 void func_800139A4(unsigned short i)
 {
+    // clang-format off
     if (i < WAVE_DECODE_MAX) { D_80167FC0[i++].wave_no = 0; }
+    // clang-format on
 
     while (i++ < WAVE_DECODE_MAX) {
         D_80167FC0[i].data = D_80167FC0[i].wave_no = 0;
@@ -2855,11 +2859,12 @@ void func_80013A24(unsigned short wave_no)
     int found;
     int i;
 
-    for (i = 0; i < WAVE_DECODE_MAX && wave_no != D_80167FC0[i].wave_no; i++) {}
-
-    if (i < WAVE_DECODE_MAX) {
-        D_80167FC0[i].wave_no = 0;
+    for (i = 0; i < WAVE_DECODE_MAX && wave_no != D_80167FC0[i].wave_no; i++) {
     }
+
+    // clang-format off
+    if (i < WAVE_DECODE_MAX) { D_80167FC0[i].wave_no = 0; }
+    // clang-format on
 
     for (; i++ < WAVE_DECODE_MAX;) {
         D_80167FC0[i].data = D_80167FC0[i].wave_no = 0;
@@ -2880,10 +2885,11 @@ int func_80013AC4(unsigned short *wave_no_list)
 }
 
 int func_80001DF4(unsigned short);
+
 int func_80013B14(unsigned short arg0)
 {
-    int   sp24;
-    int   var_a1;
+    int sp24;
+    int var_a1;
     Wave *var_s0;
 
     var_s0 = D_80167FC0;
@@ -2902,27 +2908,26 @@ int func_80013B14(unsigned short arg0)
         }
     }
 
-    var_a1          = var_s0->data;
+    var_a1 = var_s0->data;
     var_s0->wave_no = arg0;
 
     if (func_80001DF4(arg0) != 0) {
         PRINTF(("DEBUG TLB *"));
-        var_a1       = (var_a1 + 0xFFF) & ~0xFFF;
+        var_a1 = (var_a1 + 0xFFF) & ~0xFFF;
         var_s0->data = var_a1 | WAVE_DATA_TLB;
     }
 
     PRINTF(("DEBUG WAVE READ NO [%08x]%08x\n", var_s0->wave_no, var_a1));
-    sp24 = func_80001C00(var_s0->wave_no, (void *) var_a1);
+    sp24 = func_80001C00(var_s0->wave_no, (void *)var_a1);
     sp24 = (sp24 + 0x3F) & ~0x3F;
 
     func_800142BC(var_s0->wave_no, var_a1);
     PRINTF(("DEBUG2 WAVE READ END %08x\n", sp24));
-    // The test around this print is not known.
     PRINTF(("[%x] SegDecode_buffer over error!!", arg0));
 
     var_s0++;
     var_s0->wave_no = 0;
-    var_s0->data    = sp24;
+    var_s0->data = sp24;
 
     return sp24;
 }
@@ -2930,38 +2935,38 @@ int func_80013B14(unsigned short arg0)
 void func_80013C0C(unsigned short arg0)
 {
     Wave *temp_v0;
-    int   temp_t8;
+    int temp_t8;
 
     temp_v0 = &D_80167FC0[arg0];
     temp_t8 = temp_v0->data & ~WAVE_DATA_TLB;
     PRINTF(("REDECODE %d,%08x \n", temp_v0->wave_no, temp_t8));
-    func_80001C00(temp_v0->wave_no, (void *) temp_t8);
+    func_80001C00(temp_v0->wave_no, (void *)temp_t8);
     func_800142BC(temp_v0->wave_no, temp_t8);
 }
 
-void func_80013C70(unsigned short *arg0)
+int func_80013C70(unsigned short *arg0)
 {
-    func_80013C90(arg0, 4);
+    return func_80013C90(arg0, 4);
 }
 
 int func_80013C90(unsigned short *ids, unsigned char steps)
 {
-    static Wave           *D_8006AD9C = D_80167FC0;
+    static Wave *D_8006AD9C = D_80167FC0;
     static unsigned short *D_8006ADA0 = 0;
-    static unsigned char  *D_8006ADA4 = 0;
-    static short           D_8006ADA8 = 0;
-    static unsigned int    D_80168140;
-    static unsigned int    D_80168144;
-    static unsigned int    D_80168148;
+    static unsigned char *D_8006ADA4 = 0;
+    static short D_8006ADA8 = 0;
+    static unsigned int D_80168140;
+    static unsigned int D_80168144;
+    static unsigned int D_80168148;
     static unsigned short *D_8016814C;
-    static unsigned short  D_80168150;
-    static WaveResource   *D_80168154;
-    static unsigned int    D_80168158;
-    int                    i;
+    static unsigned short D_80168150;
+    static WaveResource *D_80168154;
+    static unsigned int D_80168158;
+    int i;
 
     if (D_8006ADA0 != ids) {
         g_sys_real.wave_load_state = 0;
-        D_8006ADA8                 = g_sys_real.disable_graphics_tasks;
+        D_8006ADA8 = g_sys_real.disable_graphics_tasks;
     }
     switch (g_sys_real.wave_load_state) {
         case 0:
@@ -2980,7 +2985,7 @@ int func_80013C90(unsigned short *ids, unsigned char steps)
             while (D_8006AD9C->wave_no) {
                 if (D_80168150 == D_8006AD9C->wave_no) {
                     D_8006AD9C++;
-                    D_80168148                 = D_8006AD9C->data;
+                    D_80168148 = D_8006AD9C->data;
                     g_sys_real.wave_load_state = 3;
                     return 0;
                 }
@@ -2991,18 +2996,18 @@ int func_80013C90(unsigned short *ids, unsigned char steps)
                 }
             }
             D_8006AD9C->wave_no = D_80168150;
-            D_80168144          = D_8006AD9C->data;
+            D_80168144 = D_8006AD9C->data;
             if (func_80001DF4(D_8006AD9C->wave_no)) {
                 PRINTF(("DEBUG TLB *"));
-                D_80168144       = (D_80168144 + 0xFFF) & ~0xFFF;
+                D_80168144 = (D_80168144 + 0xFFF) & ~0xFFF;
                 D_8006AD9C->data = D_80168144 | WAVE_DATA_TLB;
             }
             PRINTF(("DEBUG WAVE READ NO [%08x]%08x\n", D_8006AD9C->wave_no, D_80168144));
-            D_80168140 = func_80001C00(D_8006AD9C->wave_no, (void *) D_80168144) + 0x3F;
+            D_80168140 = func_80001C00(D_8006AD9C->wave_no, (void *)D_80168144) + 0x3F;
             D_80168140 &= ~0x3F;
             D_80168148 = D_80168140;
-            D_80168154 = (WaveResource *) D_80069920[D_8006AD9C->wave_no - 1];
-            i          = 0;
+            D_80168154 = (WaveResource *)D_80069920[D_8006AD9C->wave_no - 1];
+            i = 0;
             while (D_8006AD9C->wave_no >= D_80054910[i]) {
                 i += 2;
                 if (D_80054910[i] == 0) {
@@ -3012,7 +3017,6 @@ int func_80013C90(unsigned short *ids, unsigned char steps)
             }
             D_80168158 = D_80168144 - (D_80054910[i + 1] << 24);
             PRINTF(("DEBUG2 WAVE READ END %08x\n", D_80168140));
-            // The test around this print is not known.
             PRINTF(("[%x] SegDecode_buffer over error!!", D_8006AD9C->wave_no));
             g_sys_real.wave_load_state++;
             break;
@@ -3024,7 +3028,7 @@ int func_80013C90(unsigned short *ids, unsigned char steps)
                             D_8006ADA4 = amemAlloc(g_sys->memory_blocks, 0x2000);
                         }
                         func_800144E8(D_80168154->file_id, D_8006ADA4,
-                            (unsigned char *) (D_80168154->dest_addr + D_80168158));
+                                      (unsigned char *)(D_80168154->dest_addr + D_80168158));
                         D_80168154++;
                         continue;
                     }
@@ -3032,10 +3036,10 @@ int func_80013C90(unsigned short *ids, unsigned char steps)
                         amemFree(g_sys->memory_blocks, D_8006ADA4);
                     }
                     g_sys->disable_graphics_tasks = 1;
-                    D_8006ADA4                    = (unsigned char *) g_frame_buffers[g_sys->current_frame_buffer];
-                    steps                         = 0;
+                    D_8006ADA4 = (unsigned char *)g_frame_buffers[g_sys->current_frame_buffer];
+                    steps = 0;
                     func_800144E8(D_80168154->file_id, D_8006ADA4,
-                        (unsigned char *) (D_80168154->dest_addr + D_80168158));
+                                  (unsigned char *)(D_80168154->dest_addr + D_80168158));
                     g_sys->disable_graphics_tasks = D_8006ADA8;
                     D_80168154++;
                 } else {
@@ -3046,7 +3050,7 @@ int func_80013C90(unsigned short *ids, unsigned char steps)
                     g_sys_real.wave_load_state++;
                     D_8006AD9C++;
                     D_8006AD9C->wave_no = 0;
-                    D_8006AD9C->data    = D_80168140;
+                    D_8006AD9C->data = D_80168140;
                     PRINTF_DEAD(("DEBUG WAVE SUB OUT [%d]\n", D_80168150));
                     break;
                 }
@@ -3054,7 +3058,7 @@ int func_80013C90(unsigned short *ids, unsigned char steps)
             break;
         case 3:
             g_sys_real.wave_load_state = 0;
-            D_80168150                 = *D_8016814C++;
+            D_80168150 = *D_8016814C++;
             if (D_80168150 == 0) {
                 break;
             }
@@ -3066,7 +3070,7 @@ int func_80013C90(unsigned short *ids, unsigned char steps)
 
 int func_800141C4(unsigned int wave_no)
 {
-    Wave *entry = (Wave *) &D_80167FC0;
+    Wave *entry = (Wave *)&D_80167FC0;
 
     if (wave_no == 0) {
         return 0;
@@ -3089,17 +3093,19 @@ int func_80014218(ObjSolid *solid)
     int i;
 
     for (i = 0; i < WAVE_SEGMENT_COUNT; i++) {
-        if (solid->SegWave[i].wave_no == 0) { continue; }
+        if (solid->SegWave[i].wave_no == 0) {
+            continue;
+        }
 
         if (i + WAVE_SEGMENT == func_80001E50(solid->SegWave[i].wave_no)) {
             solid->SegWave[i].data = func_800141C4(solid->SegWave[i].wave_no) & ~WAVE_DATA_TLB;
         } else {
-            // "Error sld=%p: Wave No 0x%x is assigned to sld->SegWave[%d]."
-            PRINTF(("Error sld=%p, sld->SegWave[%d] に Wave No 0x%x を代入しています。\n", solid, i, solid->SegWave[i].wave_no));
-            // "Wave No 0x%x is SEGMENT_NO 0x%x."
-            PRINTF(("Wave No 0x%x は SEGMENT_NO 0x%x です。\n", solid->SegWave[i].wave_no, func_80001E50(solid->SegWave[i].wave_no)));
-            // "Put a Wave No of SEGMENT_NO 0x%x in sld->SegWave[%d]."
-            PRINTF(("sld->SegWave[%d] には SEGMENT_NO 0x%x の Wave No をいれて下さい。\n", i, i + WAVE_SEGMENT));
+            PRINTF(("Error sld=%p, sld->SegWave[%d] に Wave No 0x%x を代入しています。\n", solid, i,
+                    solid->SegWave[i].wave_no));
+            PRINTF(("Wave No 0x%x は SEGMENT_NO 0x%x です。\n", solid->SegWave[i].wave_no,
+                    func_80001E50(solid->SegWave[i].wave_no)));
+            PRINTF(("sld->SegWave[%d] には SEGMENT_NO 0x%x の Wave No をいれて下さい。\n", i,
+                    i + WAVE_SEGMENT));
             result = -1;
         }
     }
@@ -3109,16 +3115,16 @@ int func_80014218(ObjSolid *solid)
 
 int func_800142BC(unsigned int id, unsigned int addr)
 {
-    int            i;
+    int i;
     unsigned char *buf;
-    WaveResource  *res;
-    unsigned int   offset;
-    short          saved;
+    WaveResource *res;
+    unsigned int offset;
+    short saved;
 
-    i     = 0;
-    buf   = NULL;
+    i = 0;
+    buf = NULL;
     saved = g_sys_real.disable_graphics_tasks;
-    res   = (WaveResource *) D_80069920[id - 1];
+    res = (WaveResource *)D_80069920[id - 1];
 
     while (id >= D_80054910[i]) {
         i += 2;
@@ -3133,7 +3139,7 @@ int func_800142BC(unsigned int id, unsigned int addr)
             if (buf == NULL || buf < D_802F7000) {
                 buf = amemAlloc(g_sys->memory_blocks, 0x2000);
             }
-            func_800144E8(res->file_id, buf, (unsigned char *) (res->dest_addr + offset));
+            func_800144E8(res->file_id, buf, (unsigned char *)(res->dest_addr + offset));
             res++;
             continue;
         }
@@ -3141,8 +3147,8 @@ int func_800142BC(unsigned int id, unsigned int addr)
             amemFree(g_sys->memory_blocks, buf);
         }
         g_sys->disable_graphics_tasks = 1;
-        buf                           = (unsigned char *) g_frame_buffers[g_sys->current_frame_buffer];
-        func_800144E8(res->file_id, buf, (unsigned char *) (res->dest_addr + offset));
+        buf = (unsigned char *)g_frame_buffers[g_sys->current_frame_buffer];
+        func_800144E8(res->file_id, buf, (unsigned char *)(res->dest_addr + offset));
         g_sys->disable_graphics_tasks = saved;
         res++;
     }
@@ -3161,9 +3167,9 @@ char *D_8006ADAC[3] = {
 unsigned char *func_800144E8(unsigned int id, unsigned char *src, unsigned char *dst)
 {
     unsigned char *end;
-    Pic            pic;
+    Pic pic;
     unsigned char *buf;
-    int            i;
+    int i;
 
     buf = dst;
     end = func_800145B4(id, src);
@@ -3176,7 +3182,7 @@ unsigned char *func_800144E8(unsigned int id, unsigned char *src, unsigned char 
         dst += pic.size;
     } else {
         PRINTF(("NON PIC\n"));
-        for (i = 0; i < (unsigned int) (end - src); i++) {
+        for (i = 0; i < (unsigned int)(end - src); i++) {
             *dst++ = src[i];
         }
     }
@@ -3187,9 +3193,9 @@ unsigned char *func_800144E8(unsigned int id, unsigned char *src, unsigned char 
 
 unsigned char *func_800145B4(unsigned int id, unsigned char *data)
 {
-    int            rom;
-    unsigned int   size;
-    unsigned char  busy;
+    int rom;
+    unsigned int size;
+    unsigned char busy;
     unsigned char *end;
     unsigned short i;
 
@@ -3200,11 +3206,11 @@ unsigned char *func_800145B4(unsigned int id, unsigned char *data)
 
     if (id >= 0x8000) {
         size = func_80014698(id, &rom);
-        end  = data + size;
+        end = data + size;
 
         if (size != 0) {
             PRINTF(("DEBUG ROMCOPY %04x[%p,%p,%p]\n", id, rom, data, end));
-            busy       = D_8015C5D4;
+            busy = D_8015C5D4;
             D_8015C5D4 = 1;
             func_80001640(rom, data, size);
             D_8015C5D4 = busy;
@@ -3222,17 +3228,17 @@ unsigned char *func_800145B4(unsigned int id, unsigned char *data)
         return end;
     }
 
-    return (unsigned char *) func_80001C00(id, data);
+    return (unsigned char *)func_80001C00(id, data);
 }
 
 unsigned int func_80014698(unsigned int id, int *rom)
 {
-    unsigned int  start;
-    unsigned int  size;
-    unsigned int  file_start;
-    int           i;
+    unsigned int start;
+    unsigned int size;
+    unsigned int file_start;
+    int i;
     unsigned int *item;
-    unsigned int  file_end;
+    unsigned int file_end;
 
 #ifdef JAPAN_0
     if (id >= 0x8769) {
@@ -3250,9 +3256,9 @@ unsigned int func_80014698(unsigned int id, int *rom)
         }
         i -= 2;
         file_start = func_80001D68(D_80063940[i + 1]);
-        file_end   = func_80001D94(D_80063940[i + 1]);
-        item       = &D_800639D4[id - 0x8000];
-        start      = (item[0] & 0xFFFFFF) + file_start;
+        file_end = func_80001D94(D_80063940[i + 1]);
+        item = &D_800639D4[id - 0x8000];
+        start = (item[0] & 0xFFFFFF) + file_start;
         if (item[1] != 0 && (D_80063940[i + 2] == 0 || id + 1 < D_80063940[i + 2])) {
             size = item[1] - item[0];
         } else {
@@ -3286,7 +3292,7 @@ int func_80014840(int arg0, unsigned int wave_no)
 
         if (data == -1) {
             PRINTF(("GetAddress: undecoded wave %d", wave_no));
-            *(int *) -1 = 0;
+            *(int *)-1 = 0;
         }
 
         data = data & ~WAVE_DATA_TLB;

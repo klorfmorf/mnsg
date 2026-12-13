@@ -72,7 +72,7 @@ GameStepTable D_80058908 = {
 
 void func_80002040(void)
 {
-    int           pad[2];
+    int pad[2];
     GameStepTable table = D_80058908;
 
     table.funcs[g_sys->stepw]();
@@ -113,7 +113,7 @@ void func_80002138(void)
             func_80013940();
             if (g_sys->controller[0].button_held_down & START_BUTTON) {
                 if (g_sys_real.is_controller_pak_connected == 0) {
-                    if (func_801CB9C8() != 0) {
+                    if (func_801CB9C8_6A9E88() != 0) {
                         func_8000378C();
                         return;
                     }
@@ -125,17 +125,17 @@ void func_80002138(void)
             return;
         case 2:
             g_sys_real.dont_process_draw_lists = 1;
-            if (func_801CBB70(&g_sys_glistp, func_800141C4(FILE_2)) != 0) {
+            if (func_801CBB70_6AA030(&g_sys_glistp, (unsigned char *)func_800141C4(FILE_2)) != 0) {
                 func_80003678();
             }
             return;
         case 3:
-            g_sys_real.disable_graphics_tasks      = 1;
-            g_sys_real.dont_process_draw_lists     = 0;
+            g_sys_real.disable_graphics_tasks = 1;
+            g_sys_real.dont_process_draw_lists = 0;
             g_sys_real.is_controller_pak_connected = func_800231E0();
-            if (g_sys_real.is_controller_pak_connected != 0 || func_800232EC() != 0 || func_80023410() != 0 ||
-                func_80023480() != 0 || func_80023560(D_8015CC18) != 0) {
-                int            j;
+            if (g_sys_real.is_controller_pak_connected != 0 || func_800232EC() != 0
+                || func_80023410() != 0 || func_80023480() != 0 || func_80023560(D_8015CC18) != 0) {
+                int j;
                 unsigned char *p;
                 p = D_8015CC18;
                 j = 0;
@@ -177,7 +177,7 @@ void func_8000236C(void)
             g_sys_real.step_sub++;
             return;
         case 2:
-            if (func_801D1580() != 0) {
+            if (func_801D1580_664430() != 0) {
                 g_sys_real.disable_graphics_tasks = 1;
                 g_sys_real.step_sub++;
                 return;
@@ -208,7 +208,8 @@ void func_80002454(void)
     g_sys_glistp = func_801CB668(g_sys_real.current_graphics_pool, g_sys_glistp);
     if (g_sys->stepw != GAME_STEP_KONAMI_LOGO) {
         g_sys->retraces_per_game_step = 2;
-        osViSetSpecialFeatures(OS_VI_GAMMA_OFF | OS_VI_GAMMA_DITHER_OFF | OS_VI_DIVOT_ON | OS_VI_DITHER_FILTER_ON);
+        osViSetSpecialFeatures(OS_VI_GAMMA_OFF | OS_VI_GAMMA_DITHER_OFF | OS_VI_DIVOT_ON
+                               | OS_VI_DITHER_FILTER_ON);
     }
     g_sys_real.demo_no = 0x8000;
 }
@@ -233,7 +234,7 @@ void func_80002518(void)
             return;
         case 1:
             func_8000383C();
-            func_801CB6C0();
+            func_801CB6C0_69CE30();
             g_sys->retraces_per_game_step = 0;
             func_800369B4(g_task_list.head);
             g_sys->step_sub++;
@@ -248,7 +249,8 @@ void func_80002518(void)
         default:
             return;
         case 3:
-            input = (g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed) & (A_BUTTON | B_BUTTON | START_BUTTON);
+            input = (g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed)
+                  & (A_BUTTON | B_BUTTON | START_BUTTON);
             if (input != 0) {
                 g_sys_real.stepw_end = 2;
             }
@@ -289,10 +291,10 @@ void func_80002718(void)
             g_sys->step_sub++;
             break;
         case 2:
-            g_sys->retraces_per_game_step     = 2;
-            g_sys_real.demo_mode              = 0;
+            g_sys->retraces_per_game_step = 2;
+            g_sys_real.demo_mode = 0;
             g_sys_real.disable_graphics_tasks = 0;
-            func_8003488C((void (*)(Task *, Obj *)) D_8020D2A0);
+            func_8003488C((TaskFunc)D_8020D2A0);
             g_sys->step_sub++;
             break;
         case 3:
@@ -338,8 +340,9 @@ void func_80002938(void)
             g_sys->step_sub++;
             return;
         case 1:
-            if (g_sys_real.disable_graphics_tasks == 0 &&
-                ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed) & (A_BUTTON | B_BUTTON | START_BUTTON))) {
+            if (g_sys_real.disable_graphics_tasks == 0
+                && ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed)
+                    & (A_BUTTON | B_BUTTON | START_BUTTON))) {
                 PRINTF(("LOOP DEMO2222222222\n"));
                 g_sys->stepw_end++;
             }
@@ -379,7 +382,7 @@ void func_80002AB8(void)
             break;
         case 1:
             g_sys->intended_stage_group_index = 0;
-            func_8003488C((void (*)(Task *, Obj *)) D_801CCB7C);
+            func_8003488C((TaskFunc)D_801CCB7C);
             g_sys->step_sub++;
             break;
         case 2:
@@ -421,7 +424,8 @@ void func_80002C7C(void)
             g_sys->step_sub++;
             return;
         case 1:
-            if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed) & START_BUTTON) {
+            if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed)
+                & START_BUTTON) {
                 g_sys->stepw_end++;
             }
             func_800038E4();
@@ -499,7 +503,7 @@ void func_80002F54(void)
         case 1:
             if (D_800548D8 == 0) {
                 func_8000383C();
-                g_sys->intended_stage_group       = 12;
+                g_sys->intended_stage_group = 12;
                 g_sys->intended_stage_group_index = 0;
                 func_80020440();
                 func_800369B4(g_task_list.head);
@@ -533,7 +537,7 @@ void func_80002F54(void)
 
 void func_800030F0(void)
 {
-    unsigned int   step;
+    unsigned int step;
     unsigned short i;
 
     step = g_sys_real.step_sub;
@@ -565,7 +569,7 @@ void func_800030F0(void)
             return;
         case 3:
             g_sys->intended_stage_group_index = 3;
-            func_8003488C((void (*)(Task *, Obj *)) D_801CCB7C);
+            func_8003488C((TaskFunc)D_801CCB7C);
             g_sys->step_sub++;
             return;
         case 4:
@@ -576,14 +580,14 @@ void func_800030F0(void)
                 case 1:
                     func_8000383C();
                     g_sys->intended_stage_group_index = 3;
-                    g_sys_real.stepw_end              = 0;
-                    func_8003488C((void (*)(Task *, Obj *)) D_801CCB7C);
+                    g_sys_real.stepw_end = 0;
+                    func_8003488C((TaskFunc)D_801CCB7C);
                     return;
                 case 2:
                     func_8000383C();
                     g_sys->intended_stage_group_index = 1;
-                    g_sys_real.stepw_end              = 0;
-                    func_8003488C((void (*)(Task *, Obj *)) D_801CCB7C);
+                    g_sys_real.stepw_end = 0;
+                    func_8003488C((TaskFunc)D_801CCB7C);
                     return;
                 case 3:
                     func_8000383C();
@@ -612,7 +616,7 @@ void func_80003358(void)
 
 void func_80003380(unsigned char mode)
 {
-    g_sys->pause_state       = mode;
+    g_sys->pause_state = mode;
     g_sys->pause_close_state = 0;
 }
 
@@ -630,7 +634,7 @@ void func_800033EC(void)
 
 void func_80003428(unsigned char step)
 {
-    g_sys->mode     = step;
+    g_sys->mode = step;
     g_sys->mode_end = 0;
     func_80003380(0);
 }
@@ -651,7 +655,7 @@ void func_800034D0(void)
 
 void func_80003528(unsigned char step)
 {
-    g_sys->step_sub2     = step;
+    g_sys->step_sub2 = step;
     g_sys->step_sub2_end = 0;
     func_80003428(0);
 }
@@ -672,7 +676,7 @@ void func_800035D0(void)
 
 void func_80003628(unsigned char step)
 {
-    g_sys->step_sub     = step;
+    g_sys->step_sub = step;
     g_sys->step_sub_end = 0;
     func_80003528(0);
 }
@@ -693,8 +697,8 @@ void func_800036D0(void)
 
 void func_80003728(unsigned char step)
 {
-    g_sys->stepw                  = step;
-    g_sys->stepw_end              = 0;
+    g_sys->stepw = step;
+    g_sys->stepw_end = 0;
     g_sys->retraces_per_game_step = 2;
     func_80003628(0);
 }
@@ -746,7 +750,7 @@ void func_8000394C(void)
 {
     func_80034734();
     if (func_80036908(g_task_list.head) == 0) {
-        g_sys_real.wait_frames            = 5;
+        g_sys_real.wait_frames = 5;
         g_sys_real.disable_graphics_tasks = 1;
         func_80003880();
         g_sys->step_sub++;

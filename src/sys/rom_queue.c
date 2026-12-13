@@ -12,8 +12,8 @@ unsigned char *func_80005A20(WaveReq *req)
 
 void func_80005A64(void)
 {
-    WaveReq     **slot;
-    WaveReq      *req;
+    WaveReq **slot;
+    WaveReq *req;
     unsigned char i;
 
     for (i = 0; i < 8; i++) {
@@ -23,9 +23,11 @@ void func_80005A64(void)
 
             while (1) {
                 if (req->wave_no & WAVE_REQ_WAIT_SWAP) {
-                    while (g_sys->current_graphics_pool == g_sys->file_loader_working_graphics_pool) {}
+                    while (g_sys->current_graphics_pool
+                           == g_sys->file_loader_working_graphics_pool) {
+                    }
                 }
-                
+
                 func_80001C00(req->wave_no & WAVE_REQ_ID_MASK, req->data);
 
                 if (req->wave_no & WAVE_REQ_LAST) {
@@ -37,6 +39,6 @@ void func_80005A64(void)
             *slot = NULL;
         }
     }
-    
+
     g_sys->file_requests_count = 0;
 }

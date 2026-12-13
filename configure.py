@@ -73,6 +73,7 @@ OPTFLAGS_OVERRIDES = {
     "src/sys/sd_main.c": ["-O2", "-g3"],
     "src/sys/sd_sub1.c": ["-O2", "-g3"],
     "src/sys/sd_sub2.c": ["-O2", "-g3"],
+    "src/showtitle/69DA20.c": ["-O2", "-g3"],
 }
 CHECK_FLAGS = [
     "-m32",
@@ -263,7 +264,7 @@ def linker_objects(ld_script, build_dir):
 
 
 def splat_deps(yaml_path):
-    """Return auxiliary symbol and relocation files referenced by splat.yaml."""
+    """Return the symbol and relocation files and the segment types splat.yaml uses."""
     if not yaml_path.exists():
         sys.exit(f"configure: Splat configuration file not found: {yaml_path}.")
     opts = yaml.safe_load(yaml_path.read_text()).get("options") or {}
@@ -273,6 +274,9 @@ def splat_deps(yaml_path):
         if isinstance(value, str):
             value = [value]
         deps.extend(Path(path) for path in value)
+    if opts.get("extensions_path"):
+        deps.extend(sorted(Path(opts["extensions_path"]).glob("*.py")))
+        deps.extend(sorted((yaml_path.parent / "wave").glob("*.txt")))
     return deps
 
 
@@ -475,8 +479,12 @@ def emit_build(
 
     elf = f"{paths.build_dir}/{BASENAME}.elf"
     rom = f"{paths.build_dir}/{BASENAME}.z64"
+    # Hand-written definitions for the symbols splat refers to but does not define.
+    manual_syms = paths.config_dir / "reloc_addrs" / "undefined_syms.txt"
+    manual_lds = [manual_syms] if manual_syms.exists() else []
     ld_scripts = " ".join(
-        f"-T {shlex.quote(str(p))}" for p in [paths.ld_script, *paths.undefined_lds]
+        f"-T {shlex.quote(str(p))}"
+        for p in [paths.ld_script, *paths.undefined_lds, *manual_lds]
     )
     ultralib_inputs = sorted(
         str(path)
@@ -523,6 +531,7 @@ def emit_build(
         implicit=[
             str(paths.ld_script),
             *(str(p) for p in paths.undefined_lds),
+            *(str(p) for p in manual_lds),
             LIBULTRA_ARCHIVE,
         ],
         implicit_outputs=[f"{paths.build_dir}/{BASENAME}.map"],

@@ -12,4 +12,4 @@ void func_80003728(unsigned char step);
 void func_8000383C(void);
 void func_80003880(void);
 
-#endif // STEP_H
+#endif  // STEP_H

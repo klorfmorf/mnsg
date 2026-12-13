@@ -1,5 +1,7 @@
 #include "sys/bit.h"
 
+#include "prevent_bss_reordering.h"
+
 // clang-format off
 
 // <<<<< data >>>>>
@@ -27,13 +29,13 @@ void bitInit(unsigned char *arg0)
 int bitRead1(void)
 {
     if (--D_8006ADC4 >= 0) {
-        return ((unsigned int) D_8006ADCC >> D_8006ADC4) & 1;
+        return ((unsigned int)D_8006ADCC >> D_8006ADC4) & 1;
     }
 
     D_8006ADC4 = 7;
     D_8006ADCC = *D_80168160++;
 
-    return ((unsigned int) D_8006ADCC >> 7) & 1;
+    return ((unsigned int)D_8006ADCC >> 7) & 1;
 }
 
 int bitRead(int n)
@@ -49,5 +51,5 @@ int bitRead(int n)
 
     D_8006ADC4 -= n;
 
-    return (((unsigned int) D_8006ADCC >> D_8006ADC4) & ((1 << n) - 1)) | x;
+    return (((unsigned int)D_8006ADCC >> D_8006ADC4) & ((1 << n) - 1)) | x;
 }

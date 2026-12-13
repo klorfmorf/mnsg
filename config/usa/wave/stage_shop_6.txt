@@ -1,0 +1,4 @@
+// Wave 244 (0xF4)
+g_stage_shop_6_dl = 0x080013B0; // type:dl
+g_stage_shop_6_planes = 0x08001E80; // type:planes
+g_stage_shop_6_tree = 0x08002420; // type:tree

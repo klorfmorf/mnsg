@@ -1,0 +1,4 @@
+// Wave 202 (0xCA)
+g_stage_douchu_40_dl = 0x08003578; // type:dl
+g_stage_douchu_40_planes = 0x08004600; // type:planes
+g_stage_douchu_40_tree = 0x08007530; // type:tree

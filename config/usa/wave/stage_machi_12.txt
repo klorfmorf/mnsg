@@ -1,0 +1,4 @@
+// Wave 221 (0xDD)
+g_stage_machi_12_dl = 0x08002A28; // type:dl
+g_stage_machi_12_planes = 0x08003720; // type:planes
+g_stage_machi_12_tree = 0x080054A8; // type:tree

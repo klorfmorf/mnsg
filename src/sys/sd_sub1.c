@@ -5,6 +5,8 @@
 #include "sys/sd_sub2.h"
 #include "unk.h"
 
+#include "prevent_bss_reordering.h"
+
 void func_8003A71C(void);
 void func_8003A838(void);
 void func_8003AC0C(void);
@@ -205,9 +207,9 @@ void func_8003A838(void)
         alSynStopVoice(D_8007A230, &D_801C0A68[D_801C09CC]);
     }
     mptr = sptr->mpointer;
-    cmd  = *mptr++;
+    cmd = *mptr++;
     while (cmd >= 0xD0) {
-        ((void (*)()) D_8006E610[cmd - 0xD0])();
+        ((void (*)())D_8006E610[cmd - 0xD0])();
         if (cmd >= 0xF2) {
             return;
         }
@@ -241,10 +243,10 @@ void func_8003A838(void)
         mptr++;
     }
     sptr->ngc = sptr->ngs;
-    cmd       = *mptr++;
+    cmd = *mptr++;
     if (cmd < 0x80) {
         sptr->last_ngg = cmd;
-        cmd            = *mptr++;
+        cmd = *mptr++;
     }
     sptr->ngg = sptr->last_ngg;
     if (sptr->ngg == 0) {
@@ -255,7 +257,7 @@ void func_8003A838(void)
             sptr->ngo = 1;
         }
     }
-    sptr->vol      = cmd & 0x7F;
+    sptr->vol = cmd & 0x7F;
     sptr->mpointer = mptr;
     if (sptr->swss == 0) {
         sptr->swpc = 0;
@@ -322,7 +324,7 @@ void func_8003AC0C(void)
 void func_8003AD28(void)
 {
     unsigned int id;
-    int          i;
+    int i;
 
     if (D_801C09CE != 0) {
         func_8003AFB0();
@@ -366,9 +368,9 @@ void func_8003AE04(void)
 
 void func_8003AEB0(void)
 {
-    int            note;
+    int note;
     unsigned short frac;
-    float          pitch;
+    float pitch;
 
     sptr->flags &= 0xFD;
     note = sptr->swpd + sptr->rdm_data + sptr->vib_data;
@@ -390,9 +392,9 @@ void func_8003AEB0(void)
 
 void func_8003AFB0(void)
 {
-    int             vol;
-    unsigned int    id;
-    int             i;
+    int vol;
+    unsigned int id;
+    int i;
     unsigned short *slot;
 
     slot = D_801C09E8;
@@ -431,10 +433,11 @@ void func_8003AFB0(void)
             break;
         }
     }
-    if ((short) sptr->last_vol[0] != vol || sptr->last_vol[1] != sptr->env_time) {
+    if ((short)sptr->last_vol[0] != vol || sptr->last_vol[1] != sptr->env_time) {
         sptr->last_vol[0] = vol;
         sptr->last_vol[1] = sptr->env_time;
-        alSynSetVol(D_8007A230, &D_801C0A68[D_801C09CC], (unsigned short) vol, sptr->env_time * 5000);
+        alSynSetVol(D_8007A230, &D_801C0A68[D_801C09CC], (unsigned short)vol,
+                    sptr->env_time * 5000);
     }
 }
 
@@ -445,7 +448,7 @@ void func_8003B1BC(void)
         sptr->env_vol = 0x20;
         func_8003AFB0();
         sptr->env_step = 0;
-        sptr->env_vol  = 0x100;
+        sptr->env_vol = 0x100;
         sptr->env_time = sptr->ar;
         func_8003AFB0();
         return;
@@ -471,7 +474,7 @@ void func_8003B2B4(void)
 {
     sptr->env_step = 2;
     if (sptr->sr != 0) {
-        sptr->env_vol  = 0;
+        sptr->env_vol = 0;
         sptr->env_time = sptr->sr;
         func_8003AFB0();
     }
@@ -480,7 +483,7 @@ void func_8003B2B4(void)
 void func_8003B304(void)
 {
     sptr->env_step = 3;
-    sptr->env_vol  = 0;
+    sptr->env_vol = 0;
     sptr->env_time = sptr->rr;
     func_8003AFB0();
 }
@@ -489,7 +492,7 @@ void func_8003B348(void)
 {
     sptr->stop_cnt = 1;
     sptr->env_step = 3;
-    sptr->env_vol  = 0;
+    sptr->env_vol = 0;
     sptr->env_time = 1;
     func_8003AFB0();
 }

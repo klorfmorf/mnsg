@@ -1,0 +1,4 @@
+// Wave 162 (0xA2)
+g_stage_douchu_0_dl = 0x08005D08; // type:dl
+g_stage_douchu_0_planes = 0x08007B10; // type:planes
+g_stage_douchu_0_tree = 0x0800EA64; // type:tree

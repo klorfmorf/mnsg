@@ -1262,7 +1262,7 @@ rom:0x14F14 reloc:MIPS_LO16 symbol:D_80069920 addend:-4
 rom:0x14A64 reloc:MIPS_HI16 symbol:D_80069920 addend:-4
 rom:0x14A74 reloc:MIPS_LO16 symbol:D_80069920 addend:-4
 
-// Function: func_801DCA64_598974
+// Function: pl_change_load_model_resources
 rom:0x5989C0 reloc:MIPS_HI16 symbol:D_80069920 addend:-4
 rom:0x5989CC reloc:MIPS_LO16 symbol:D_80069920 addend:-4
 
@@ -1459,3 +1459,13 @@ rom:0x3F0C0 reloc:MIPS_HI16 symbol:D_801C7900 addend:12
 rom:0x3F0C4 reloc:MIPS_LO16 symbol:D_801C7900 addend:12
 rom:0x3F550 reloc:MIPS_HI16 symbol:D_801C7900 addend:12
 rom:0x3F554 reloc:MIPS_LO16 symbol:D_801C7900 addend:12
+
+// Function: func_80217360_5D2830
+// D_802287C0_5E3C90[index - 1], folded into the padding before the table
+rom:0x5D28C4 reloc:MIPS_HI16 symbol:D_802287C0_5E3C90 addend:-4
+rom:0x5D28D8 reloc:MIPS_LO16 symbol:D_802287C0_5E3C90 addend:-4
+rom:0x5D2984 reloc:MIPS_HI16 symbol:D_802287C0_5E3C90 addend:-4
+rom:0x5D2998 reloc:MIPS_LO16 symbol:D_802287C0_5E3C90 addend:-4
+// func_80215CA4_5D1174: the 1-based object table
+rom:0x5D1234 reloc:MIPS_HI16 symbol:D_80236988_5F1E58 addend:-4
+rom:0x5D1240 reloc:MIPS_LO16 symbol:D_80236988_5F1E58 addend:-4

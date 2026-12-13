@@ -6,4 +6,4 @@
 
 void amCreateAudioMgr(ALSynConfig *c, int pri, amConfig *amc);
 
-#endif // AUDIOMGR_H
+#endif  // AUDIOMGR_H

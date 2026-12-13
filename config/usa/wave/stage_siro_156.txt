@@ -1,0 +1,4 @@
+// Wave 280 (0x118)
+g_stage_siro_156_dl = 0x08002BF8; // type:dl
+g_stage_siro_156_planes = 0x080038B0; // type:planes
+g_stage_siro_156_tree = 0x08003D24; // type:tree

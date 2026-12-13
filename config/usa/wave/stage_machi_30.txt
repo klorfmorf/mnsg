@@ -1,0 +1,4 @@
+// Wave 238 (0xEE)
+g_stage_machi_30_dl = 0x08001860; // type:dl
+g_stage_machi_30_planes = 0x08002390; // type:planes
+g_stage_machi_30_tree = 0x0800336C; // type:tree

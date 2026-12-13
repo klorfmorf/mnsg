@@ -1,0 +1,4 @@
+// Wave 213 (0xD5)
+g_stage_machi_4_dl = 0x08003AA0; // type:dl
+g_stage_machi_4_planes = 0x08004CD0; // type:planes
+g_stage_machi_4_tree = 0x08006A30; // type:tree

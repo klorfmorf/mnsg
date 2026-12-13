@@ -2082,27 +2082,28 @@ void func_8000C904(Window *w);
 
 void func_8000B8F0(int id)
 {
-    Window            *w = D_80167C48[id];
-    WindowEntry       *ch;
-    int                i;
-    int                bit;
+    Window *w = D_80167C48[id];
+    WindowEntry *ch;
+    int i;
+    int bit;
     unsigned long long mask;
-    int                ticks;
-    float              half_w;
-    float              half_h;
-    int                hw;
-    int                hh;
-    int                x0;
-    int                y0;
-    float              rx;
-    float              ry;
+    int ticks;
+    float half_w;
+    float half_h;
+    int hw;
+    int hh;
+    int x0;
+    int y0;
+    float rx;
+    float ry;
 
     if (w != NULL) {
         w->frames++;
         gSPDisplayList(g_sys_glistp++, D_80063480);
-        guOrtho(&w->projection[g_sys->current_graphics_pool], 0.0f, 320.0f, 240.0f, 0.0f, 0.0f, -1000.0f, 1.0f);
+        guOrtho(&w->projection[g_sys->current_graphics_pool], 0.0f, 320.0f, 240.0f, 0.0f, 0.0f,
+                -1000.0f, 1.0f);
         gSPMatrix(g_sys_glistp++, OS_K0_TO_PHYSICAL(&w->projection[g_sys->current_graphics_pool]),
-            G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+                  G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
         switch (w->state) {
             case 1:
                 func_8000D400(w);
@@ -2133,17 +2134,17 @@ void func_8000B8F0(int id)
         if (w->texture != 0) {
             gSPDisplayList(g_sys_glistp++, D_80063528);
             gDPSetPrimColor(g_sys_glistp++, 0, 0, D_80167C54[w->style].r, D_80167C54[w->style].g,
-                D_80167C54[w->style].b, D_80167C54[w->style].a);
+                            D_80167C54[w->style].b, D_80167C54[w->style].a);
             func_8000C904(w);
         }
         gSPDisplayList(g_sys_glistp++, D_80063588);
         if (w->flags & 1) {
             gDPSetScissor(g_sys_glistp++, G_SC_NON_INTERLACE, w->clip_x0 + w->x, w->clip_y0 + w->y,
-                w->clip_x1 + w->x, w->clip_y1 + w->y);
+                          w->clip_x1 + w->x, w->clip_y1 + w->y);
         }
         for (i = 0; i < 120; i++) {
             if (w->entries[i].kind != 0) {
-                ch   = &w->entries[i];
+                ch = &w->entries[i];
                 mask = 1;
                 for (bit = 0; bit < 64; bit++) {
                     if (ch->flags & mask) {
@@ -2184,20 +2185,23 @@ void func_8000B8F0(int id)
                     mask <<= 1;
                 }
                 if (!(ch->palette & 0x80)) {
-                    gDPLoadTextureBlock_4b(g_sys_glistp++, ch->glyph, G_IM_FMT_CI, 8, 12, ch->palette,
-                        G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK,
-                        G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+                    gDPLoadTextureBlock_4b(g_sys_glistp++, ch->glyph, G_IM_FMT_CI, 8, 12,
+                                           ch->palette, G_TX_NOMIRROR | G_TX_WRAP,
+                                           G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK,
+                                           G_TX_NOLOD, G_TX_NOLOD);
                     half_w = ch->scale_x * 8.0f / 2.0f;
                     half_h = ch->scale_y * 12.0f / 2.0f;
-                    hw     = (int) half_w;
-                    hh     = (int) half_h;
-                    x0     = w->x + ch->x;
-                    y0     = w->y + ch->y;
-                    rx     = ((float) x0 + ch->scale_x * 8.0f) - (float) hw;
-                    ry     = ((float) y0 + ch->scale_y * 12.0f) - (float) hh;
-                    gSPTextureRectangle(g_sys_glistp++, (x0 - hw) * 4, (y0 - hh) * 4, (unsigned int) (rx * 4.0f),
-                        (unsigned int) (ry * 4.0f), G_TX_RENDERTILE, 0, 0, (unsigned int) (1024.0f / ch->scale_x),
-                        (unsigned int) (1024.0f / ch->scale_y));
+                    hw = (int)half_w;
+                    hh = (int)half_h;
+                    x0 = w->x + ch->x;
+                    y0 = w->y + ch->y;
+                    rx = ((float)x0 + ch->scale_x * 8.0f) - (float)hw;
+                    ry = ((float)y0 + ch->scale_y * 12.0f) - (float)hh;
+                    gSPTextureRectangle(g_sys_glistp++, (x0 - hw) * 4, (y0 - hh) * 4,
+                                        (unsigned int)(rx * 4.0f), (unsigned int)(ry * 4.0f),
+                                        G_TX_RENDERTILE, 0, 0,
+                                        (unsigned int)(1024.0f / ch->scale_x),
+                                        (unsigned int)(1024.0f / ch->scale_y));
                     gDPPipeSync(g_sys_glistp++);
                 }
             }
@@ -2209,9 +2213,11 @@ void func_8000B8F0(int id)
 #pragma GLOBAL_ASM("asm/usa/nonmatchings/sys/window/func_8000B8F0.s")
 #endif
 
-void func_8000C6A8(int, unsigned char *, unsigned int *, long long, int, int, int, int, int, int, int, int, int);
+void func_8000C6A8(int, unsigned char *, unsigned int *, long long, int, int, int, int, int, int,
+                   int, int, int);
 
-void func_8000C6A8(int, unsigned char *, unsigned int *, long long, int, int, int, int, int, int, int, int, int);
+void func_8000C6A8(int, unsigned char *, unsigned int *, long long, int, int, int, int, int, int,
+                   int, int, int);
 
 void func_8000C260(int id, int x, int y, int from_x, int from_y, int style, int effect)
 {
@@ -2220,18 +2226,18 @@ void func_8000C260(int id, int x, int y, int from_x, int from_y, int style, int 
     int strip_count;
 
     if (D_80167C48[id] == NULL) {
-        width        = D_80167C54[style].width;
+        width = D_80167C54[style].width;
         strip_height = D_80167C54[style].strip_height;
-        strip_count  = D_80167C54[style].strip_count;
-        func_8000C6A8(id, D_80167C54[style].texture, D_80167C54[style].palette, 0x1, x, y, from_x, from_y,
-            width, strip_height, strip_count, style, effect);
+        strip_count = D_80167C54[style].strip_count;
+        func_8000C6A8(id, D_80167C54[style].texture, D_80167C54[style].palette, 0x1, x, y, from_x,
+                      from_y, width, strip_height, strip_count, style, effect);
     }
 }
 
 int func_8000C314(int arg0)
 {
     Window *win = D_80167C48[arg0];
-    int     state;
+    int state;
 
     if (win != NULL) {
         state = win->state;
@@ -2331,9 +2337,7 @@ void func_8000C53C(int arg0, int arg1)
 }
 
 #ifdef NON_MATCHING
-void func_8000C560(float arg0, int arg1)
-{
-}
+void func_8000C560(float arg0, int arg1) {}
 #else
 #pragma GLOBAL_ASM("asm/usa/nonmatchings/sys/window/func_8000C560.s")
 #endif
@@ -2394,7 +2398,9 @@ void func_8000C680(int id, float value)
     }
 }
 
-void func_8000C6A8(int idx, unsigned char *texture, unsigned int *palette, long long flags, int x, int y, int from_x, int from_y, int width, int strip_height, int strip_count, int style, int effect)
+void func_8000C6A8(int idx, unsigned char *texture, unsigned int *palette, long long flags, int x,
+                   int y, int from_x, int from_y, int width, int strip_height, int strip_count,
+                   int style, int effect)
 {
     Window *win = amemAlloc(g_sys->memory_blocks, sizeof(Window));
 
@@ -2403,53 +2409,53 @@ void func_8000C6A8(int idx, unsigned char *texture, unsigned int *palette, long 
         rmonPrintf("MOJI WINDOW MALLOC Booooooo!\n");
         return;
     }
-    win->active       = 1;
-    win->texture      = texture;
-    win->palette      = palette;
-    win->flags        = flags;
-    win->char_flags   = 0;
-    win->id           = idx;
+    win->active = 1;
+    win->texture = texture;
+    win->palette = palette;
+    win->flags = flags;
+    win->char_flags = 0;
+    win->id = idx;
     win->text_palette = 0;
-    win->state        = 1;
-    win->style        = style;
-    win->effect       = effect;
-    win->x            = x;
-    win->y            = y;
-    win->target_x     = x;
-    win->target_y     = y;
-    win->from_x       = from_x;
-    win->from_y       = from_y;
-    win->width        = width;
+    win->state = 1;
+    win->style = style;
+    win->effect = effect;
+    win->x = x;
+    win->y = y;
+    win->target_x = x;
+    win->target_y = y;
+    win->from_x = from_x;
+    win->from_y = from_y;
+    win->width = width;
     win->strip_height = strip_height;
-    win->strip_count  = strip_count;
-    win->scale        = 1.0f;
-    win->rest_scale   = 1.0f;
-    win->scale_speed  = 0.0f;
-    win->text_left    = 10;
-    win->text_top     = 7;
-    win->unk_058      = 0;
-    win->unk_05c      = 0;
-    win->unk_060      = 0;
-    win->clip_x0      = 0;
-    win->clip_y0      = 0;
-    win->clip_x1      = width;
-    win->clip_y1      = strip_height * strip_count;
-    win->column       = 0;
-    win->cursor_x     = 0;
+    win->strip_count = strip_count;
+    win->scale = 1.0f;
+    win->rest_scale = 1.0f;
+    win->scale_speed = 0.0f;
+    win->text_left = 10;
+    win->text_top = 7;
+    win->unk_058 = 0;
+    win->unk_05c = 0;
+    win->unk_060 = 0;
+    win->clip_x0 = 0;
+    win->clip_y0 = 0;
+    win->clip_x1 = width;
+    win->clip_y1 = strip_height * strip_count;
+    win->column = 0;
+    win->cursor_x = 0;
 #ifdef JAPAN_0
     win->char_advance = 13;
 #else
     win->char_advance = 8;
 #endif
-    win->line        = 0;
-    win->cursor_y    = 0;
+    win->line = 0;
+    win->cursor_y = 0;
     win->line_height = 16;
-    win->frames      = 0;
-    win->unk_07c     = 0;
-    win->char_scale  = 1.0f;
-    win->unk_08c     = 0;
-    win->unk_090     = 0;
-    D_80167C48[idx]  = win;
+    win->frames = 0;
+    win->unk_07c = 0;
+    win->char_scale = 1.0f;
+    win->unk_08c = 0;
+    win->unk_090 = 0;
+    D_80167C48[idx] = win;
     func_8000D2C0(idx);
 }
 
@@ -2488,40 +2494,40 @@ void func_8000C8D0(int arg0, int arg1, int arg2, int arg3, int arg4)
 
 void func_8000C904(Window *w)
 {
-    int          i;
-    int          x;
-    int          y;
-    int          left;
-    int          top;
+    int i;
+    int x;
+    int y;
+    int left;
+    int top;
     unsigned int step;
-    float        scale;
-    float        max_x;
-    float        max_y;
-    float        x_end;
-    float        strip_top;
-    float        strip_bottom;
-    float        clip_right;
-    float        clip_bottom;
-    int          right;
-    int          bottom;
-    int          s;
-    int          t;
-    float        ulx;
-    float        uly;
-    float        lrx;
-    float        lry;
-    float        pos_x;
-    float        pos_y;
-    float        line_bottom;
+    float scale;
+    float max_x;
+    float max_y;
+    float x_end;
+    float strip_top;
+    float strip_bottom;
+    float clip_right;
+    float clip_bottom;
+    int right;
+    int bottom;
+    int s;
+    int t;
+    float ulx;
+    float uly;
+    float lrx;
+    float lry;
+    float pos_x;
+    float pos_y;
+    float line_bottom;
 
-    x      = w->x;
-    y      = w->y;
-    scale  = w->scale;
-    left   = w->clip_x0 + x;
-    top    = w->clip_y0 + y;
-    right  = w->clip_x1 + x;
+    x = w->x;
+    y = w->y;
+    scale = w->scale;
+    left = w->clip_x0 + x;
+    top = w->clip_y0 + y;
+    right = w->clip_x1 + x;
     bottom = w->clip_y1 + y;
-    x_end  = w->width + x;
+    x_end = w->width + x;
     if (left < 0) {
         left = 0;
     }
@@ -2551,7 +2557,7 @@ void func_8000C904(Window *w)
     pos_x = x;
     pos_y = y;
     for (i = 0; i < w->strip_count; i++) {
-        strip_top   = w->strip_height * i + y;
+        strip_top = w->strip_height * i + y;
         line_bottom = w->strip_height * (i + 1) + y;
         if (right < x) {
             continue;
@@ -2566,15 +2572,16 @@ void func_8000C904(Window *w)
             continue;
         }
         gDPLoadTLUT_pal16(g_sys_glistp++, 15, w->palette);
-        gDPLoadTextureBlock_4b(g_sys_glistp++, w->texture + w->width * w->strip_height * i / 2, G_IM_FMT_CI, w->width,
-            w->strip_height, 15, G_TX_WRAP | G_TX_NOMIRROR, G_TX_WRAP | G_TX_NOMIRROR, G_TX_NOMASK,
-            G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-        clip_right  = (right - left) * scale + left;
+        gDPLoadTextureBlock_4b(g_sys_glistp++, w->texture + w->width * w->strip_height * i / 2,
+                               G_IM_FMT_CI, w->width, w->strip_height, 15,
+                               G_TX_WRAP | G_TX_NOMIRROR, G_TX_WRAP | G_TX_NOMIRROR, G_TX_NOMASK,
+                               G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        clip_right = (right - left) * scale + left;
         clip_bottom = (bottom - top) * scale + top;
-        step        = 1024.0f / scale;
-        s           = (x < left) ? left - x : 0;
-        t           = (strip_top < top) ? (int) (top - strip_top) : 0;
-        x_end       = pos_x;
+        step = 1024.0f / scale;
+        s = (x < left) ? left - x : 0;
+        t = (strip_top < top) ? (int)(top - strip_top) : 0;
+        x_end = pos_x;
         x_end += w->width * scale;
         strip_top = pos_y;
         strip_top += w->strip_height * scale * i;
@@ -2584,19 +2591,20 @@ void func_8000C904(Window *w)
         uly = (top < strip_top) ? strip_top : top;
         lrx = (x_end < clip_right) ? x_end : clip_right;
         lry = (strip_bottom < clip_bottom) ? strip_bottom : clip_bottom;
-        gSPTextureRectangle(g_sys_glistp++, (int) (ulx * 4.0f), (int) (uly * 4.0f), (int) (lrx * 4.0f), (int) (lry * 4.0f),
-            G_TX_RENDERTILE, s << 5, t << 5, step, step);
+        gSPTextureRectangle(g_sys_glistp++, (int)(ulx * 4.0f), (int)(uly * 4.0f), (int)(lrx * 4.0f),
+                            (int)(lry * 4.0f), G_TX_RENDERTILE, s << 5, t << 5, step, step);
     }
 }
 
-void func_8000D180(int id, int index, unsigned char *glyph, unsigned long long flags, int palette, int x, int y, float scale);
+void func_8000D180(int id, int index, unsigned char *glyph, unsigned long long flags, int palette,
+                   int x, int y, float scale);
 
 int func_8000D060(int id, int code)
 {
     Window *w;
-    int     x;
-    int     i;
-    int     y;
+    int x;
+    int i;
+    int y;
 
     if (D_80167C48[id] != NULL) {
         w = D_80167C48[id];
@@ -2604,7 +2612,8 @@ int func_8000D060(int id, int code)
             if (w->entries[i].kind == 0) {
                 x = w->text_left + w->cursor_x;
                 y = w->text_top + w->cursor_y;
-                func_8000D180(id, i, D_800629A0 + (code / 2) * 48, w->char_flags, w->text_palette + (code & 1), x, y, 1.0f);
+                func_8000D180(id, i, D_800629A0 + (code / 2) * 48, w->char_flags,
+                              w->text_palette + (code & 1), x, y, 1.0f);
                 w->cursor_x += D_8005BB10[code] + 1;
                 w->column++;
                 return i;
@@ -2615,27 +2624,28 @@ int func_8000D060(int id, int code)
 }
 
 #ifdef NON_MATCHING
-void func_8000D180(int id, int index, unsigned char *glyph, unsigned long long flags, int palette, int x, int y, float scale)
+void func_8000D180(int id, int index, unsigned char *glyph, unsigned long long flags, int palette,
+                   int x, int y, float scale)
 {
-    Window      *win = D_80167C48[id];
-    WindowEntry *e   = &win->entries[index];
+    Window *win = D_80167C48[id];
+    WindowEntry *e = &win->entries[index];
 
     if (win != NULL) {
-        e->kind    = 1;
-        e->glyph   = glyph;
-        e->flags   = flags;
+        e->kind = 1;
+        e->glyph = glyph;
+        e->flags = flags;
         e->palette = palette;
-        e->x       = x + 4;
-        e->y       = y + 6;
+        e->x = x + 4;
+        e->y = y + 6;
         e->scale_x = scale;
         e->scale_y = scale;
-        e->unk_0c  = 10;
-        e->unk_0e  = 0;
-        e->unk_10  = 0;
-        e->unk_12  = 0;
-        e->unk_20  = 0;
-        e->unk_22  = 0;
-        e->unk_1c  = 1.0f;
+        e->unk_0c = 10;
+        e->unk_0e = 0;
+        e->unk_10 = 0;
+        e->unk_12 = 0;
+        e->unk_20 = 0;
+        e->unk_22 = 0;
+        e->unk_1c = 1.0f;
     }
 }
 #else
@@ -2643,27 +2653,28 @@ void func_8000D180(int id, int index, unsigned char *glyph, unsigned long long f
 #endif
 
 #ifdef NON_MATCHING
-void func_8000D220(int id, int index, unsigned char *glyph, unsigned long long flags, int palette, int x, int y, float scale)
+void func_8000D220(int id, int index, unsigned char *glyph, unsigned long long flags, int palette,
+                   int x, int y, float scale)
 {
-    Window      *win = D_80167C48[id];
-    WindowEntry *e   = &win->entries[index];
+    Window *win = D_80167C48[id];
+    WindowEntry *e = &win->entries[index];
 
     if (win != NULL) {
-        e->kind    = 2;
-        e->glyph   = glyph;
-        e->flags   = flags;
+        e->kind = 2;
+        e->glyph = glyph;
+        e->flags = flags;
         e->palette = palette;
-        e->x       = x + 8;
-        e->y       = y + 12;
+        e->x = x + 8;
+        e->y = y + 12;
         e->scale_x = scale;
         e->scale_y = scale;
-        e->unk_0c  = 10;
-        e->unk_0e  = 0;
-        e->unk_10  = 0;
-        e->unk_12  = 0;
-        e->unk_20  = 0;
-        e->unk_22  = 0;
-        e->unk_1c  = 1.0f;
+        e->unk_0c = 10;
+        e->unk_0e = 0;
+        e->unk_10 = 0;
+        e->unk_12 = 0;
+        e->unk_20 = 0;
+        e->unk_22 = 0;
+        e->unk_1c = 1.0f;
     }
 }
 #else
@@ -2673,7 +2684,7 @@ void func_8000D220(int id, int index, unsigned char *glyph, unsigned long long f
 void func_8000D2C0(int arg0)
 {
     Window *w;
-    int     i;
+    int i;
 
     if (D_80167C48[arg0] != NULL) {
         w = D_80167C48[arg0];
@@ -2681,35 +2692,35 @@ void func_8000D2C0(int arg0)
             func_8000D33C(arg0, i);
             w->cursor_x = 0;
             w->cursor_y = 0;
-            w->column   = 0;
-            w->line     = 0;
+            w->column = 0;
+            w->line = 0;
         }
     }
 }
 
 void func_8000D33C(int arg0, int arg1)
 {
-    Window      *win = D_80167C48[arg0];
+    Window *win = D_80167C48[arg0];
     WindowEntry *e;
 
     if (win != NULL) {
         e = win->entries;
         e += arg1;
-        e->kind    = 0;
-        e->glyph   = NULL;
-        e->flags   = 0;
+        e->kind = 0;
+        e->glyph = NULL;
+        e->flags = 0;
         e->palette = 0;
-        e->x       = 0;
-        e->y       = 0;
-        e->unk_0c  = 0;
-        e->unk_0e  = 0;
-        e->unk_10  = 0;
-        e->unk_12  = 0;
-        e->unk_20  = 0;
-        e->unk_22  = 0;
+        e->x = 0;
+        e->y = 0;
+        e->unk_0c = 0;
+        e->unk_0e = 0;
+        e->unk_10 = 0;
+        e->unk_12 = 0;
+        e->unk_20 = 0;
+        e->unk_22 = 0;
         e->scale_x = 0.0f;
         e->scale_y = 0.0f;
-        e->unk_1c  = 0.0f;
+        e->unk_1c = 0.0f;
     }
 }
 

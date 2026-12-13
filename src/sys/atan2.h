@@ -6,4 +6,4 @@
 
 float func_800166E0(float y, float x);
 
-#endif // ATAN2_H
+#endif  // ATAN2_H

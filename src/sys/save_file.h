@@ -12,4 +12,4 @@ void func_8000B7E4(void);
 void func_8000B824(void);
 void func_8000B864(void);
 
-#endif // SAVE_FILE_H
+#endif  // SAVE_FILE_H

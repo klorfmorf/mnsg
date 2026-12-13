@@ -1,0 +1,4 @@
+// Wave 219 (0xDB)
+g_stage_machi_10_dl = 0x08001E10; // type:dl
+g_stage_machi_10_planes = 0x08002910; // type:planes
+g_stage_machi_10_tree = 0x0800366C; // type:tree

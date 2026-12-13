@@ -9,7 +9,7 @@ void func_8000D400(Window *w)
 {
     switch (w->effect) {
         case 1:
-            w->state   = 2;
+            w->state = 2;
             w->clip_x0 = w->width / 2;
             w->clip_x1 = w->width / 2;
             w->clip_y0 = (w->strip_height * w->strip_count) / 2;
@@ -48,8 +48,8 @@ void func_8000D4E0(Window *w)
             func_8000D918(w);
             if (w->scale >= 1.0) {
                 w->scale = w->rest_scale = 1.0f;
-                w->x                     = w->target_x;
-                w->y                     = w->target_y;
+                w->x = w->target_x;
+                w->y = w->target_y;
                 func_8000D66C(w);
             }
             break;
@@ -58,8 +58,8 @@ void func_8000D4E0(Window *w)
             func_8000D918(w);
             if (w->scale >= 1.0) {
                 w->scale = w->rest_scale = 1.0f;
-                w->x                     = w->target_x;
-                w->y                     = w->target_y;
+                w->x = w->target_x;
+                w->y = w->target_y;
                 func_8000D66C(w);
             }
             break;
@@ -86,15 +86,15 @@ void func_8000D6D0(Window *w)
             w->clip_y0 = 0;
             w->clip_x1 = w->width;
             w->clip_y1 = w->strip_height * w->strip_count;
-            w->state   = 6;
+            w->state = 6;
             break;
         case 2:
-            w->state    = 6;
+            w->state = 6;
             w->target_x = w->x;
             w->target_y = w->y;
             break;
         case 3:
-            w->state    = 6;
+            w->state = 6;
             w->target_x = w->x;
             w->target_y = w->y;
             break;
@@ -140,12 +140,12 @@ void func_8000D79C(Window *w)
 
 void func_8000D918(Window *w)
 {
-    int   half_w   = w->width / 2;
+    int half_w = w->width / 2;
     float center_x = w->target_x + half_w;
-    int   half_h   = (w->strip_height * w->strip_count) / 2;
+    int half_h = (w->strip_height * w->strip_count) / 2;
     float center_y = w->target_y + half_h;
-    float pos_x    = w->from_x + (center_x - w->from_x) * w->scale;
-    float pos_y    = w->from_y + (center_y - w->from_y) * w->scale;
+    float pos_x = w->from_x + (center_x - w->from_x) * w->scale;
+    float pos_y = w->from_y + (center_y - w->from_y) * w->scale;
 
     w->x = pos_x - half_w * w->scale;
     w->y = pos_y - half_h * w->scale;
@@ -153,9 +153,9 @@ void func_8000D918(Window *w)
 
 void func_8000D9F4(Window *w)
 {
-    int   half_w   = w->width / 2;
+    int half_w = w->width / 2;
     float center_x = w->target_x + half_w;
-    int   half_h   = (w->strip_height * w->strip_count) / 2;
+    int half_h = (w->strip_height * w->strip_count) / 2;
     float center_y = w->target_y + half_h;
 
     w->x = center_x - half_w * w->scale;
@@ -196,14 +196,8 @@ void func_8000DB78(int id)
     }
 }
 
-void func_8000DBC0(WindowEntry *entry, float scale)
-{
-}
+void func_8000DBC0(WindowEntry *entry, float scale) {}
 
-void func_8000DBCC(int arg0, int arg1)
-{
-}
+void func_8000DBCC(int arg0, int arg1) {}
 
-void func_8000DBD8(int arg0, int arg1)
-{
-}
+void func_8000DBD8(int arg0, int arg1) {}

@@ -7,7 +7,8 @@
 void func_80021894(unsigned char *texture_data, unsigned char *palette_data, float u, float v);
 void func_80022214(ObjGbg *gbg);
 void func_80022A74(ObjGbg *gbg);
-void func_80021B98(unsigned char *texture_data, float u, float v, int width, int height, int x, int y);
+void func_80021B98(unsigned char *texture_data, float u, float v, int width, int height, int x,
+                   int y);
 void func_80022500(int x, int y, int u, int v, int width, int height, ObjGbg *gbg);
 void func_80022348(int x, int y, int u, int v, int width, int height, ObjGbg *gbg);
 void func_80022EC0(ObjGbg *gbg);
@@ -53,7 +54,8 @@ void func_800215D0(void)
         D_8006D168++;
     }
     D_8006D164 = D_8006D168;
-    gDPSetColorImage(g_sys_glistp++, G_IM_FMT_RGBA, G_IM_SIZ_16b, SCREEN_WIDTH, OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->current_frame_buffer]));
+    gDPSetColorImage(g_sys_glistp++, G_IM_FMT_RGBA, G_IM_SIZ_16b, SCREEN_WIDTH,
+                     OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->current_frame_buffer]));
     gSPDisplayList(g_sys_glistp++, D_8006D0F0);
 }
 
@@ -88,13 +90,12 @@ void func_80021740(ObjGbg *gbg)
 {
     if (!(gbg->flags & GBG_RAW_DATA)) {
         gSPSegment(g_sys_glistp++, WAVE_SEGMENT, func_800141C4(gbg->wave_no));
-        gbg->texture_data = (unsigned char *) WAVE_SEGMENT_ADDR;
+        gbg->texture_data = (unsigned char *)WAVE_SEGMENT_ADDR;
     }
 
-    if (gbg->texture_data == (unsigned char *) -1) {
+    if (gbg->texture_data == (unsigned char *)-1) {
         PRINTF(("gbgDraw: undecoded wave %d\n", gbg->wave_no));
-        // Crash on purpose.
-        *(volatile int *) -1 = 0;
+        *(volatile int *)-1 = 0;
     }
 
     gbg->bits_per_pixel = 8;
@@ -105,7 +106,8 @@ void func_80021740(ObjGbg *gbg)
     }
 
     if (!(gbg->flags & GBG_RAW_DATA)) {
-        gbg->palette_data = gbg->texture_data + gbg->texture_width * gbg->texture_height * gbg->bits_per_pixel / 8;
+        gbg->palette_data =
+            gbg->texture_data + gbg->texture_width * gbg->texture_height * gbg->bits_per_pixel / 8;
     }
 
     if (gbg->flags & GBG_PANORAMA) {
@@ -119,20 +121,20 @@ void func_80021740(ObjGbg *gbg)
 
 void func_80021894(unsigned char *texture_data, unsigned char *palette_data, float u, float v)
 {
-    float frac = u - (int) u;
+    float frac = u - (int)u;
     float tex_u;
     float tex_v;
-    int   x;
-    int   y;
-    int   width;
-    int   height;
+    int x;
+    int y;
+    int width;
+    int height;
 
     if (u < 0.0f) {
-        u += (-(int) u / 1280 + 1) * 640.0f * 2;
+        u += (-(int)u / 1280 + 1) * 640.0f * 2;
         u = u + frac;
     }
     if (1280.0f <= u) {
-        u = (int) u % 1280;
+        u = (int)u % 1280;
         u = u + frac;
     }
 
@@ -165,7 +167,8 @@ void func_80021894(unsigned char *texture_data, unsigned char *palette_data, flo
     }
 }
 
-void func_80021B98(unsigned char *texture_data, float u, float v, int width, int height, int x, int y)
+void func_80021B98(unsigned char *texture_data, float u, float v, int width, int height, int x,
+                   int y)
 {
     int uls;
     int ult;
@@ -173,42 +176,46 @@ void func_80021B98(unsigned char *texture_data, float u, float v, int width, int
     uls = u;
     ult = v;
     if (width + u - 2 - 1 > 640.0f) {
-        gDPLoadTextureTile(g_sys_glistp++, texture_data, G_IM_FMT_CI, G_IM_SIZ_8b, 640, 0, uls, ult, 640, ult + height - 1, 0,
-            G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
+        gDPLoadTextureTile(g_sys_glistp++, texture_data, G_IM_FMT_CI, G_IM_SIZ_8b, 640, 0, uls, ult,
+                           640, ult + height - 1, 0, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
         gSPTextureRectangle(g_sys_glistp++, x << 2, y << 2, (x + (640 - uls) * 2 - 1) << 2,
-            (y + height * 2 - 1) << 2, G_TX_RENDERTILE, (int) (u * 32), (int) (v * 32), 0x200, 0x200);
-        gDPLoadTextureTile(g_sys_glistp++, texture_data, G_IM_FMT_CI, G_IM_SIZ_8b, 640, 0, 0, ult, uls + width - 641,
-            ult + height - 1, 0, G_TX_WRAP, G_TX_CLAMP, 0, 0, 0, 0);
-        gSPTextureRectangle(g_sys_glistp++, (x + (640 - uls) * 2 - 2) << 2, y << 2, (x + width * 2 - 1) << 2,
-            (y + height * 2 - 1) << 2, G_TX_RENDERTILE, (int) (u * 32) - (uls << 5), (int) (v * 32),
-            0x200, 0x200);
+                            (y + height * 2 - 1) << 2, G_TX_RENDERTILE, (int)(u * 32),
+                            (int)(v * 32), 0x200, 0x200);
+        gDPLoadTextureTile(g_sys_glistp++, texture_data, G_IM_FMT_CI, G_IM_SIZ_8b, 640, 0, 0, ult,
+                           uls + width - 641, ult + height - 1, 0, G_TX_WRAP, G_TX_CLAMP, 0, 0, 0,
+                           0);
+        gSPTextureRectangle(g_sys_glistp++, (x + (640 - uls) * 2 - 2) << 2, y << 2,
+                            (x + width * 2 - 1) << 2, (y + height * 2 - 1) << 2, G_TX_RENDERTILE,
+                            (int)(u * 32) - (uls << 5), (int)(v * 32), 0x200, 0x200);
     } else {
-        gDPLoadTextureTile(g_sys_glistp++, texture_data, G_IM_FMT_CI, G_IM_SIZ_8b, 640, 0, uls, ult, uls + width - 1,
-            ult + height - 1, 0, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
-        gSPTextureRectangle(g_sys_glistp++, x << 2, y << 2, (x + width * 2 - 1) << 2, (y + height * 2 - 1) << 2,
-            G_TX_RENDERTILE, (int) (u * 32), (int) (v * 32), 0x200, 0x200);
+        gDPLoadTextureTile(g_sys_glistp++, texture_data, G_IM_FMT_CI, G_IM_SIZ_8b, 640, 0, uls, ult,
+                           uls + width - 1, ult + height - 1, 0, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0,
+                           0);
+        gSPTextureRectangle(g_sys_glistp++, x << 2, y << 2, (x + width * 2 - 1) << 2,
+                            (y + height * 2 - 1) << 2, G_TX_RENDERTILE, (int)(u * 32),
+                            (int)(v * 32), 0x200, 0x200);
     }
 }
 
 void func_80022214(ObjGbg *gbg)
 {
-    int x   = gbg->x;
+    int x = gbg->x;
     int top = gbg->y;
-    int u   = gbg->u;
-    int v   = gbg->v;
+    int u = gbg->u;
+    int v = gbg->v;
     int next;
     int rows = 2048.0f / gbg->w;
     int y;
 
     func_80022EC0(gbg);
 
-    for (y = top; y < (int) gbg->h + top; y += rows) {
+    for (y = top; y < (int)gbg->h + top; y += rows) {
         next = y + rows;
-        if ((int) gbg->h + top < next) {
-            rows = (int) gbg->h + top - y;
+        if ((int)gbg->h + top < next) {
+            rows = (int)gbg->h + top - y;
             next = y + rows;
         }
-        func_80022348(x, y, u, v, (int) gbg->w, rows, gbg);
+        func_80022348(x, y, u, v, (int)gbg->w, rows, gbg);
         v += rows;
     }
 }
@@ -232,7 +239,7 @@ void func_80022348(int x, int y, int u, int v, int width, int height, ObjGbg *gb
 
     if (x < gbg->min_x) {
         diff = gbg->min_x - x;
-        x    = gbg->min_x;
+        x = gbg->min_x;
         u += diff;
         width -= diff;
     }
@@ -242,7 +249,7 @@ void func_80022348(int x, int y, int u, int v, int width, int height, ObjGbg *gb
         }
         if (y < gbg->min_y) {
             diff = gbg->min_y - y;
-            y    = gbg->min_y;
+            y = gbg->min_y;
             v += diff;
             height -= diff;
         }
@@ -268,30 +275,33 @@ void func_80022500(int x, int y, int u, int v, int width, int height, ObjGbg *gb
     }
 
     if (gbg->flags & GBG_4B) {
-        gDPLoadTextureTile_4b(g_sys_glistp++, gbg->texture_data, G_IM_FMT_CI, gbg->texture_width, gbg->texture_height, u, v,
-            u + width - 1, v + height - 1, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
-            G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPLoadTextureTile_4b(g_sys_glistp++, gbg->texture_data, G_IM_FMT_CI, gbg->texture_width,
+                              gbg->texture_height, u, v, u + width - 1, v + height - 1, 0,
+                              G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK,
+                              G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
     } else if (gbg->flags & GBG_8B) {
-        gDPLoadTextureTile(g_sys_glistp++, gbg->texture_data, fmt, G_IM_SIZ_8b, gbg->texture_width, gbg->texture_height, u, v,
-            u + width - 1, v + height - 1, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
-            G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPLoadTextureTile(g_sys_glistp++, gbg->texture_data, fmt, G_IM_SIZ_8b, gbg->texture_width,
+                           gbg->texture_height, u, v, u + width - 1, v + height - 1, 0,
+                           G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK,
+                           G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
     } else {
-        gDPLoadTextureTile(g_sys_glistp++, gbg->texture_data, G_IM_FMT_RGBA, G_IM_SIZ_16b, gbg->texture_width, gbg->texture_height, u, v,
-            u + width - 1, v + height - 1, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
-            G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPLoadTextureTile(
+            g_sys_glistp++, gbg->texture_data, G_IM_FMT_RGBA, G_IM_SIZ_16b, gbg->texture_width,
+            gbg->texture_height, u, v, u + width - 1, v + height - 1, 0, G_TX_NOMIRROR | G_TX_CLAMP,
+            G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
     }
 
-    gSPTextureRectangle(g_sys_glistp++, x << 2, y << 2, (x + width) << 2, (y + height) << 2, G_TX_RENDERTILE,
-        u << 5, v << 5, 0x0400, 0x0400);
+    gSPTextureRectangle(g_sys_glistp++, x << 2, y << 2, (x + width) << 2, (y + height) << 2,
+                        G_TX_RENDERTILE, u << 5, v << 5, 0x0400, 0x0400);
 }
 
 void func_80022A74(ObjGbg *gbg)
 {
-    int x    = gbg->x;
-    int y    = gbg->y;
-    int u    = gbg->u;
-    int v    = gbg->v;
-    int rows = 2048 / (int) gbg->w;
+    int x = gbg->x;
+    int y = gbg->y;
+    int u = gbg->u;
+    int v = gbg->v;
+    int rows = 2048 / (int)gbg->w;
     int row;
     int n;
 
@@ -309,34 +319,35 @@ void func_80022A74(ObjGbg *gbg)
 
     func_80022EC0(gbg);
 
-    if (gbg->texture_height < (int) gbg->h + v) {
-        // Down to the bottom of the texture, then again from its top.
+    if (gbg->texture_height < (int)gbg->h + v) {
         for (row = v; row < gbg->texture_height; row += rows, y += rows) {
             if (gbg->texture_height < row + rows) {
-                func_80022DF4(x, y, u, row, (int) gbg->w, rows - (row + rows - gbg->texture_height), gbg);
+                func_80022DF4(x, y, u, row, (int)gbg->w, rows - (row + rows - gbg->texture_height),
+                              gbg);
                 v -= row + rows - gbg->texture_height;
                 y -= row + rows - gbg->texture_height;
             } else {
-                func_80022DF4(x, y, u, row, (int) gbg->w, rows, gbg);
+                func_80022DF4(x, y, u, row, (int)gbg->w, rows, gbg);
             }
         }
-        for (row = 0; row < (int) gbg->h + v - gbg->texture_height; row += rows, y += rows) {
-            func_80022DF4(x, y, u, row, (int) gbg->w, rows, gbg);
+        for (row = 0; row < (int)gbg->h + v - gbg->texture_height; row += rows, y += rows) {
+            func_80022DF4(x, y, u, row, (int)gbg->w, rows, gbg);
         }
     } else {
-        for (row = v; row < (int) gbg->h + v; row += rows, y += rows) {
-            func_80022DF4(x, y, u, row, (int) gbg->w, rows, gbg);
+        for (row = v; row < (int)gbg->h + v; row += rows, y += rows) {
+            func_80022DF4(x, y, u, row, (int)gbg->w, rows, gbg);
         }
     }
 }
 
 void func_80022DF4(int x, int y, int u, int v, int width, int height, ObjGbg *gbg)
 {
-    if (gbg->texture_width < (int) gbg->w + u) {
+    if (gbg->texture_width < (int)gbg->w + u) {
         func_80022500(x, y, u, v, gbg->texture_width - u, height, gbg);
-        func_80022500(x + (gbg->texture_width - u), y, 0, v, width - (gbg->texture_width - u), height, gbg);
+        func_80022500(x + (gbg->texture_width - u), y, 0, v, width - (gbg->texture_width - u),
+                      height, gbg);
     } else {
-        func_80022500(x, y, u, v, (int) gbg->w, height, gbg);
+        func_80022500(x, y, u, v, (int)gbg->w, height, gbg);
     }
 }
 
@@ -348,11 +359,13 @@ void func_80022EC0(ObjGbg *gbg)
         gDPSetPrimColor(g_sys_glistp++, 0, 0, 255, 255, 255, gbg->alpha);
         gDPSetRenderMode(g_sys_glistp++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
         if (gbg->flags & GBG_CUTOUT) {
-            gDPSetCombineLERP(g_sys_glistp++, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0);
+            gDPSetCombineLERP(g_sys_glistp++, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0,
+                              TEXEL0, TEXEL0, 0, PRIMITIVE, 0);
             gDPSetAlphaCompare(g_sys_glistp++, G_AC_THRESHOLD);
             gDPSetBlendColor(g_sys_glistp++, 0, 0, 0, 1);
         } else {
-            gDPSetCombineLERP(g_sys_glistp++, 0, 0, 0, TEXEL0, 0, 0, 0, PRIMITIVE, 0, 0, 0, TEXEL0, 0, 0, 0, PRIMITIVE);
+            gDPSetCombineLERP(g_sys_glistp++, 0, 0, 0, TEXEL0, 0, 0, 0, PRIMITIVE, 0, 0, 0, TEXEL0,
+                              0, 0, 0, PRIMITIVE);
         }
     } else if (gbg->flags & GBG_CUTOUT) {
         gDPSetRenderMode(g_sys_glistp++, G_RM_TEX_EDGE, G_RM_TEX_EDGE2);

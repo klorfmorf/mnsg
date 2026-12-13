@@ -1,0 +1,4 @@
+// Wave 283 (0x11B)
+g_stage_siro_183_dl = 0x08003C98; // type:dl
+g_stage_siro_183_planes = 0x08004F40; // type:planes
+g_stage_siro_183_tree = 0x08007768; // type:tree

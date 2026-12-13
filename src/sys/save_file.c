@@ -31,33 +31,33 @@ EntryPoint D_8005BA30[18] = {
 void func_8000B5D0(void)
 {
     g_sys->used_stage_select = 0;
-    D_8015C608.stats.weapon  = 1;
+    D_8015C608.stats.weapon = 1;
     func_80004208(&D_8015C608.stats, &D_8015C5D8, sizeof(SaveStats));
     func_80004208(&D_8015C608, &D_8015C910, 0x304);
     D_8015C5D8.unk_00 = 1;
-    PRINTF(("GST INT OK \n")); // game start intro ok
+    PRINTF(("GST INT OK \n"));
 }
 
 void func_8000B640(void)
 {
     func_800041E0(&D_8015C608, 0x304);
-    D_8015C608.stats.unk_00        = 1;
-    D_8015C608.stats.lives         = 3;
-    D_8015C608.stats.health        = 10;
-    D_8015C608.stats.max_health    = 10;
-    D_8015C608.stats.money         = 100;
-    D_8015C608.stats.weapon        = 1;
+    D_8015C608.stats.unk_00 = 1;
+    D_8015C608.stats.lives = 3;
+    D_8015C608.stats.health = 10;
+    D_8015C608.stats.max_health = 10;
+    D_8015C608.stats.money = 100;
+    D_8015C608.stats.weapon = 1;
     D_8015C608.character_joined[0] = 1;
     D_8015C608.character_joined[1] = 1;
-    D_8015C608.has_weapon_3[0]     = 1;
-    D_8015C608.stage_group         = 2;
-    D_8015C608.stage_id            = 0x1D1;
-    D_8015C608.x                   = -2;
-    D_8015C608.y                   = -40;
-    D_8015C608.z                   = 8;
-    D_8015C608.player_yaw          = 0;
+    D_8015C608.has_weapon_3[0] = 1;
+    D_8015C608.stage_group = 2;
+    D_8015C608.stage_id = 0x1D1;
+    D_8015C608.x = -2;
+    D_8015C608.y = -40;
+    D_8015C608.z = 8;
+    D_8015C608.player_yaw = 0;
     func_80004208(&D_8015C608, &D_8015C910, 0x304);
-    PRINTF(("SAVE INT OK \n")); // save intro ok
+    PRINTF(("SAVE INT OK \n"));
 }
 
 void func_8000B6E0(void)
@@ -68,10 +68,10 @@ void func_8000B6E0(void)
 
 void func_8000B718(void)
 {
-    D_8015C608.stage_id   = D_8005BA30[D_8015C608.entry_id].stage_id;
-    D_8015C608.x          = D_8005BA30[D_8015C608.entry_id].x;
-    D_8015C608.y          = D_8005BA30[D_8015C608.entry_id].y;
-    D_8015C608.z          = D_8005BA30[D_8015C608.entry_id].z;
+    D_8015C608.stage_id = D_8005BA30[D_8015C608.entry_id].stage_id;
+    D_8015C608.x = D_8005BA30[D_8015C608.entry_id].x;
+    D_8015C608.y = D_8005BA30[D_8015C608.entry_id].y;
+    D_8015C608.z = D_8005BA30[D_8015C608.entry_id].z;
     D_8015C608.player_yaw = D_8005BA30[D_8015C608.entry_id].player_yaw;
     D_8015C608.camera_yaw = D_8005BA30[D_8015C608.entry_id].camera_yaw;
     func_80004208(&D_8015C5D8, &D_8015C608.stats, sizeof(SaveStats));

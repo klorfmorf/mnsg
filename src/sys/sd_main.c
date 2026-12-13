@@ -1,6 +1,5 @@
 #include "sys/sd_main.h"
 #include "common.h"
-#include "unk.h"
 #include "sys/sd_sub1.h"
 #include "sys/se_tbl1.h"
 #include "sys/se_tbl2.h"
@@ -12,30 +11,32 @@
 #include "sys/demo.h"
 #include "sys/main.h"
 
-ALMicroTime   func_80038938(void *node);
-void          func_80038A20(void);
-void          func_8003889C(ALPlayer *player);
+#include "prevent_bss_reordering.h"
+
+ALMicroTime func_80038938(void *node);
+void func_80038A20(void);
+void func_8003889C(ALPlayer *player);
 unsigned char func_80039440(unsigned char kind);
-void          func_80038E20(void);
-void          func_80038F68(void);
-void          func_800396DC(void);
-void          func_8003996C(unsigned char arg0, unsigned short arg1, unsigned char arg2);
-void          func_80039A70(void);
-void          func_80039E9C(int arg0);
-void          func_80039F3C(void);
-void          func_80039F60(void);
-void          func_80039F84(void);
-void          func_8003A060(void);
-void          func_8003A138(void);
-void          func_8003A1C4(void);
-void          func_8003A1E8(void);
-void          func_8003A204(void);
-void          func_8003A228(void);
-void          func_8003987C(void);
-void          func_800397B8(unsigned short, unsigned char);
-void          func_80039554(void);
-void          func_800390D8(void);
-void          func_8003A24C(void);
+void func_80038E20(void);
+void func_80038F68(void);
+void func_800396DC(void);
+void func_8003996C(unsigned char arg0, unsigned short arg1, unsigned char arg2);
+void func_80039A70(void);
+void func_80039E9C(int arg0);
+void func_80039F3C(void);
+void func_80039F60(void);
+void func_80039F84(void);
+void func_8003A060(void);
+void func_8003A138(void);
+void func_8003A1C4(void);
+void func_8003A1E8(void);
+void func_8003A204(void);
+void func_8003A228(void);
+void func_8003987C(void);
+void func_800397B8(unsigned short, unsigned char);
+void func_80039554(void);
+void func_800390D8(void);
+void func_8003A24C(void);
 
 // clang-format off
 
@@ -164,37 +165,43 @@ void          *D_801C7730[4];
 
 // clang-format on
 
+#include "unk.h"
+
 void func_800386E0(void)
 {
-    ALSynConfig    config;
-    amConfig       am_config;
-    int            i;
-    unsigned int   j;
-    unsigned int   size;
+    ALSynConfig config;
+    amConfig am_config;
+    int i;
+    unsigned int j;
+    unsigned int size;
     unsigned char *ptr;
 
     alHeapInit(&D_80172998, D_801729C8, 0x4E000);
     for (i = 0; i < 8; i++) {
-        size          = D_8006E260[i] - D_8006E240[i];
+        size = D_8006E260[i] - D_8006E240[i];
         D_801729A8[i] = alHeapDBAlloc(0, 0, &D_80172998, 1, size);
-        ptr           = (unsigned char *) D_801729A8[i];
+        ptr = (unsigned char *)D_801729A8[i];
+
+        // clang-format off
         for (j = 0; j < size; j++) { *ptr++ = 0; }
+        // clang-format on
+
         func_80001640(D_8006E240[i], D_801729A8[i], size);
     }
     for (i = 0; i < 8; i++) {
         alBnkfNew(D_801729A8[i], D_8006E280[i]);
     }
-    config.maxVVoices        = 16;
-    config.maxPVoices        = 16;
-    config.maxUpdates        = 160;
-    config.dmaproc           = NULL;
-    config.outputRate        = 0;
-    config.heap              = &D_80172998;
-    config.fxType            = AL_FX_CUSTOM;
-    config.params            = D_8006E2B0;
-    am_config.outputRate     = 44100;
+    config.maxVVoices = 16;
+    config.maxPVoices = 16;
+    config.maxUpdates = 160;
+    config.dmaproc = NULL;
+    config.outputRate = 0;
+    config.heap = &D_80172998;
+    config.fxType = AL_FX_CUSTOM;
+    config.params = D_8006E2B0;
+    am_config.outputRate = 44100;
     am_config.framesPerField = 1;
-    am_config.maxACMDSize    = 4096;
+    am_config.maxACMDSize = 4096;
     amCreateAudioMgr(&config, 12, &am_config);
     func_8003889C(&D_80172980);
 }
@@ -204,9 +211,9 @@ void func_8003889C(ALPlayer *player)
     D_801C09C8 = 6;
     D_801C09CA = D_801C09FD = D_801C09CD = D_801C09D0 = D_801C09FC = 0;
     D_801C09CF = D_801C09CE = 0;
-    player->next            = NULL;
-    player->handler         = func_80038938;
-    player->clientData      = player;
+    player->next = NULL;
+    player->handler = func_80038938;
+    player->clientData = player;
     alSynAddPlayer(D_8007A230, player);
 }
 
@@ -240,28 +247,28 @@ ALMicroTime func_80038938(void *node)
 void func_80038A20(void)
 {
     ALVoiceConfig config;
-    int           i;
-    ALBank       *bank;
+    int i;
+    ALBank *bank;
     ALInstrument *instrument;
-    ALSound      *sound;
-    ALVoice      *voice;
+    ALSound *sound;
+    ALVoice *voice;
 
     for (i = 0; i < 16; i++) {
-        voice             = &D_801C0A68[i];
-        config.priority   = 10;
-        config.fxBus      = 0;
+        voice = &D_801C0A68[i];
+        config.priority = 10;
+        config.fxBus = 0;
         config.unityPitch = 0;
         alSynAllocVoice(D_8007A230, voice, &config);
-        sptr       = &D_801C0C28[i];
+        sptr = &D_801C0C28[i];
         sptr->bank = sptr->snos = 0;
-        bank                    = D_801729A8[sptr->bank]->bankArray[0];
-        instrument              = bank->instArray[sptr->snos];
-        sound                   = instrument->soundArray[0];
-        sptr->wavetable         = sound->wavetable;
-        sptr->pitch             = 0.0f;
-        sptr->last_vol[0]       = 0;
-        sptr->last_vol[1]       = 0;
-        sptr->voice_on          = 1;
+        bank = D_801729A8[sptr->bank]->bankArray[0];
+        instrument = bank->instArray[sptr->snos];
+        sound = instrument->soundArray[0];
+        sptr->wavetable = sound->wavetable;
+        sptr->pitch = 0.0f;
+        sptr->last_vol[0] = 0;
+        sptr->last_vol[1] = 0;
+        sptr->voice_on = 1;
         alSynStartVoiceParams(D_8007A230, voice, sptr->wavetable, 0.0f, 0, 0x40, 0, 0);
     }
     func_80039D60();
@@ -286,7 +293,7 @@ void func_80038BF8(unsigned short arg0, unsigned char arg1)
 void func_80038C30(unsigned short a, unsigned char b, unsigned char c)
 {
     unsigned int cmd;
-    int          i;
+    int i;
 
     if (!a) {
         return;
@@ -373,14 +380,14 @@ void func_80038E20(void)
 
 void func_80038F68(void)
 {
-    unsigned int  *cmd;
+    unsigned int *cmd;
     unsigned short id;
-    int            run;
+    int run;
 
     cmd = D_801C0A00;
     while (D_801C09FD != 0) {
         D_801C0A20 = *cmd++;
-        id         = D_801C0A20 & 0xFFFF;
+        id = D_801C0A20 & 0xFFFF;
         D_801C09FD--;
         run = 1;
         if ((D_801C0C28[0].code & 0x7FFF) == 0x50 && func_8000631C() != 0) {
@@ -411,22 +418,22 @@ void func_80038F68(void)
 void func_800390D8(void)
 {
     unsigned short id = D_801C0A20 & 0x7FFF;
-    SoundData     *tbl;
-    unsigned char  reuse;
-    unsigned char  voice;
-    int            i;
+    SoundData *tbl;
+    unsigned char reuse;
+    unsigned char voice;
+    int i;
 
     if (id >= 0x200) {
         if (id >= 0x3AE) {
             return;
         }
-        tbl            = D_8006E2A0[(id >> 8) - 1];
+        tbl = D_8006E2A0[(id >> 8) - 1];
         D_801C09F0.pri = tbl[id & 0xFF].pri;
-        reuse          = D_801C09F0.pri & 0x80;
+        reuse = D_801C09F0.pri & 0x80;
         D_801C09F0.pri &= 0x1F;
-        voice           = tbl[id & 0xFF].voice_bank;
+        voice = tbl[id & 0xFF].voice_bank;
         D_801C09F0.bank = voice & 0xF;
-        voice           = voice >> 4;
+        voice = voice >> 4;
         if (id >= 0x35B) {
             for (i = 10; i < 16; i++) {
                 if ((D_801C0C28[i].code & 0x7FFF) >= 0x35B) {
@@ -464,23 +471,23 @@ void func_800390D8(void)
                 return;
             }
         }
-        D_801C09F0.voice  = voice;
+        D_801C09F0.voice = voice;
         D_801C09F0.tracks = 1;
-        D_801C09F0.addr   = D_801C0A28;
-        D_801C0A28[0]     = tbl[id & 0xFF].addr;
+        D_801C09F0.addr = D_801C0A28;
+        D_801C0A28[0] = tbl[id & 0xFF].addr;
     } else {
         SoundData *music_tbl;
 
         if (id >= 0x182) {
             return;
         }
-        music_tbl         = D_8006E2A0[(id >> 8) - 1];
-        voice             = music_tbl[id & 0xFF].pri;
-        D_801C09F0.pri    = voice & 0x1F;
+        music_tbl = D_8006E2A0[(id >> 8) - 1];
+        voice = music_tbl[id & 0xFF].pri;
+        D_801C09F0.pri = voice & 0x1F;
         D_801C09F0.tracks = (voice >> 5) + 1;
-        voice             = music_tbl[id & 0xFF].voice_bank;
-        D_801C09F0.bank   = voice & 0xF;
-        voice             = voice >> 4;
+        voice = music_tbl[id & 0xFF].voice_bank;
+        D_801C09F0.bank = voice & 0xF;
+        voice = voice >> 4;
         if (D_801C09F0.tracks == 2) {
             if (voice == 0) {
                 for (i = 14; i > 8; i -= 2) {
@@ -501,15 +508,13 @@ void func_800390D8(void)
             }
         }
         D_801C09F0.voice = voice;
-        D_801C09F0.addr  = music_tbl[id & 0xFF].addr_tbl;
+        D_801C09F0.addr = music_tbl[id & 0xFF].addr_tbl;
     }
     D_801C09F0.delay = 6;
     func_80039A70();
 }
 
-void func_80039438(void)
-{
-}
+void func_80039438(void) {}
 
 unsigned char func_80039440(unsigned char kind)
 {
@@ -521,11 +526,11 @@ unsigned char func_80039440(unsigned char kind)
     best = 14;
     if (kind == 1) {
         best = 10;
-        min  = D_801C0C28[best].pri;
+        min = D_801C0C28[best].pri;
         for (i = 11; i < 16; i++) {
             if (D_801C0C28[i].pri <= min) {
                 best = i;
-                min  = D_801C0C28[i].pri;
+                min = D_801C0C28[i].pri;
             }
         }
     } else {
@@ -537,7 +542,7 @@ unsigned char func_80039440(unsigned char kind)
             }
             if (D_801C0C28[j].pri <= min) {
                 best = i;
-                min  = D_801C0C28[j].pri;
+                min = D_801C0C28[j].pri;
             }
         }
     }
@@ -547,7 +552,7 @@ unsigned char func_80039440(unsigned char kind)
 void func_80039554(void)
 {
     unsigned short id;
-    unsigned char  group;
+    unsigned char group;
 
     id = D_801C0A20 & 0x7FFF;
     if ((group = D_8006F14C[id - 0x10].group) == 0 || group != D_8006E2AC) {
@@ -561,14 +566,14 @@ void func_80039554(void)
         if (id < 0x6F) {
             if (D_8006F14C[id - 0x10].group != 0) {
                 if (D_8006F14C[id - 0x10].group != D_8006E2AC) {
-                    D_801C0A24    = id;
+                    D_801C0A24 = id;
                     D_801C0A26[0] = 4;
                 } else {
                     func_8003996C(0, id, 5);
                 }
             } else {
                 if (id != D_801C09FC) {
-                    D_801C0A24    = id;
+                    D_801C0A24 = id;
                     D_801C0A26[0] = 4;
                 } else {
                     func_800397B8(id, 6);
@@ -578,11 +583,11 @@ void func_80039554(void)
     } else if (id < 0xC1) {
         id -= 0xC0;
         D_801C09F0.tracks = D_8006F2C8[id].tracks;
-        D_801C09F0.bank   = D_8006F2C8[id].bank;
-        D_801C09F0.addr   = D_8006F2C8[id].addr;
-        D_801C09F0.voice  = 0;
-        D_801C09F0.pri    = 30;
-        D_801C09F0.delay  = 6;
+        D_801C09F0.bank = D_8006F2C8[id].bank;
+        D_801C09F0.addr = D_8006F2C8[id].addr;
+        D_801C09F0.voice = 0;
+        D_801C09F0.pri = 30;
+        D_801C09F0.delay = 6;
         func_80039A70();
     }
 }
@@ -597,7 +602,7 @@ void func_800396DC(void)
             D_801C0A26[0] = 1;
             return;
         }
-        index      = D_801C0A24 - 0x10;
+        index = D_801C0A24 - 0x10;
         D_801C09FC = D_801C0A24;
         D_8006E2AC = D_8006F14C[index].group;
         if (D_8006E2AC != 0) {
@@ -612,38 +617,38 @@ void func_800396DC(void)
 
 void func_800397B8(unsigned short id, unsigned char delay)
 {
-    SoundEntry     *entry;
+    SoundEntry *entry;
     unsigned short *offsets;
-    int             i;
+    int i;
 
-    entry             = &D_8006F14C[(unsigned short) ((unsigned int) id - 0x10)];
+    entry = &D_8006F14C[(unsigned short)((unsigned int)id - 0x10)];
     D_801C09F0.tracks = entry->tracks;
-    D_801C09F0.bank   = entry->bank;
-    D_801C09F0.addr   = D_801C0A28;
-    offsets           = (unsigned short *) D_801C1730;
+    D_801C09F0.bank = entry->bank;
+    D_801C09F0.addr = D_801C0A28;
+    offsets = (unsigned short *)D_801C1730;
     for (i = 0; i < D_801C09F0.tracks; i++) {
-        D_801C0A28[i] = (unsigned char *) ((unsigned int) D_801C1730 + offsets[i]);
+        D_801C0A28[i] = (unsigned char *)((unsigned int)D_801C1730 + offsets[i]);
     }
-    D_801C0A20       = id;
+    D_801C0A20 = id;
     D_801C09F0.voice = 0;
-    D_801C09F0.pri   = 30;
+    D_801C09F0.pri = 30;
     D_801C09F0.delay = delay;
     func_80039A70();
 }
 
 void func_8003987C(void)
 {
-    int            i;
+    int i;
     unsigned char *dest;
     unsigned short index;
-    int            group;
-    int            size;
+    int group;
+    int size;
 
     group = D_8006E2AC - 1;
-    dest  = D_801C1730;
+    dest = D_801C1730;
     for (i = 0; i < D_8006F130[group]; i++) {
         index = D_8006F138[group][i] - 0x10;
-        size  = D_8006E454[index] - D_8006E2D8[index];
+        size = D_8006E454[index] - D_8006E2D8[index];
         func_80005394(D_8006E2D8[index], dest, size);
         dest += 6144;
     }
@@ -654,32 +659,32 @@ void func_8003987C(void)
 void func_8003996C(unsigned char force, unsigned short id, unsigned char delay)
 {
     unsigned char *file;
-    SoundEntry    *entry;
-    int            i;
+    SoundEntry *entry;
+    int i;
 
     D_80172970 = id;
     if (force == 0 && D_801C0C28[0].code != 0) {
         return;
     }
-    entry             = &D_8006F14C[(unsigned short) ((unsigned int) id - 0x10)];
+    entry = &D_8006F14C[(unsigned short)((unsigned int)id - 0x10)];
     D_801C09F0.tracks = entry->tracks;
-    D_801C09F0.bank   = entry->bank;
-    D_801C09F0.addr   = D_801C0A28;
-    file              = &D_801C1730[entry->slot * 6144];
+    D_801C09F0.bank = entry->bank;
+    D_801C09F0.addr = D_801C0A28;
+    file = &D_801C1730[entry->slot * 6144];
     for (i = 0; i < D_801C09F0.tracks; i++) {
-        D_801C0A28[i] = file + ((unsigned short *) file)[i];
+        D_801C0A28[i] = file + ((unsigned short *)file)[i];
     }
-    D_801C0A20       = id;
+    D_801C0A20 = id;
     D_801C09F0.voice = 0;
-    D_801C09F0.pri   = 30;
+    D_801C09F0.pri = 30;
     D_801C09F0.delay = delay;
     func_80039A70();
 }
 
 void func_80039A70(void)
 {
-    SoundWork      *voice;
-    int             i;
+    SoundWork *voice;
+    int i;
     unsigned char **scripts;
 
     scripts = D_801C09F0.addr;
@@ -698,13 +703,13 @@ void func_80039A70(void)
                 voice->stop_cnt = 2;
             }
         }
-        voice->delay    = D_801C09F0.delay;
-        voice->code     = D_801C0A20;
-        voice->pri      = D_801C09F0.pri;
-        voice->bank     = D_801C09F0.bank;
+        voice->delay = D_801C09F0.delay;
+        voice->code = D_801C0A20;
+        voice->pri = D_801C09F0.pri;
+        voice->bank = D_801C09F0.bank;
         voice->mpointer = scripts[i];
-        voice->tmp      = 0x8000;
-        voice->tmpd     = 0x80;
+        voice->tmp = 0x8000;
+        voice->tmpd = 0x80;
         voice->ngc = voice->ngg = 1;
         voice->ptps = voice->tund = 0;
         voice->lp1_freq = voice->lp2_freq = 0;
@@ -712,12 +717,12 @@ void func_80039A70(void)
         voice->swpc = voice->swss = 0;
         voice->rdms = voice->rdm_data = 0;
         voice->vibdm = voice->vibcs = 0;
-        voice->tmpc                 = 0;
-        voice->pvoc                 = 0;
-        voice->panc                 = 0;
-        voice->pand                 = 0;
-        voice->mute                 = 0;
-        voice->vol_scale            = 0;
+        voice->tmpc = 0;
+        voice->pvoc = 0;
+        voice->panc = 0;
+        voice->pand = 0;
+        voice->mute = 0;
+        voice->vol_scale = 0;
     }
     for (i = 0; i < 4; i++) {
         if ((D_801C0A20 & 0x7FFF) == D_801C09E8[i]) {
@@ -745,16 +750,16 @@ void func_80039D60(void)
         D_801C09E0[j++] = 0;
     }
     D_80172972[0] = 0;
-    D_80172974    = 0;
+    D_80172974 = 0;
 }
 
 void func_80039DE4(void)
 {
-    int          i;
+    int i;
     unsigned int id;
 
-    D_80172971    = 0;
-    D_801C0A24    = 0;
+    D_80172971 = 0;
+    D_801C0A24 = 0;
     D_801C0A26[0] = 0;
     D_801C09D3 = D_801C09DA = D_801C09D8 = 0;
     D_801C09DB = D_801C09DC[0] = 0;
@@ -768,9 +773,9 @@ void func_80039DE4(void)
 
 void func_80039E9C(int arg0)
 {
-    sptr       = &D_801C0C28[arg0];
+    sptr = &D_801C0C28[arg0];
     sptr->code = 0;
-    sptr->pri  = 0;
+    sptr->pri = 0;
     if (sptr->voice_on != 0) {
         sptr->stop_cnt = 2;
         alSynSetVol(D_8007A230, &D_801C0A68[arg0], 0, 0x1388);
@@ -793,7 +798,7 @@ void func_80039F60(void)
 
 void func_80039F84(void)
 {
-    int        i;
+    int i;
     SoundWork *p;
     SoundWork *q;
 
@@ -869,7 +874,7 @@ void func_8003A228(void)
 void func_8003A24C(void)
 {
     unsigned short *p = D_801C09E8;
-    int             i;
+    int i;
 
     D_801C0A20 &= 0x7FFF;
     for (i = 0; i < 4; i++) {
@@ -879,7 +884,7 @@ void func_8003A24C(void)
     }
     for (i = 0; 1;) {
         if (p[i] == 0) {
-            p[i]          = D_801C0A20;
+            p[i] = D_801C0A20;
             D_801C09E0[i] = 0xFF;
             return;
         }

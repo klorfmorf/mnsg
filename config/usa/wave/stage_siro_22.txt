@@ -1,0 +1,10 @@
+// Wave 140 (0x8C)
+g_stage_siro_22_dl = 0x08000C10; // type:dl
+g_stage_siro_26_dl = 0x08003F00; // type:dl
+g_stage_siro_27_dl = 0x08006130; // type:dl
+g_stage_siro_22_planes = 0x08006880; // type:planes
+g_stage_siro_22_tree = 0x08006F24; // type:tree
+g_stage_siro_26_planes = 0x080079A0; // type:planes
+g_stage_siro_26_tree = 0x0800865C; // type:tree
+g_stage_siro_27_planes = 0x080098B0; // type:planes
+g_stage_siro_27_tree = 0x08009F04; // type:tree

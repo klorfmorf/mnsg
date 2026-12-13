@@ -1,0 +1,4 @@
+// Wave 218 (0xDA)
+g_stage_machi_9_dl = 0x080029A8; // type:dl
+g_stage_machi_9_planes = 0x08003690; // type:planes
+g_stage_machi_9_tree = 0x0800411C; // type:tree

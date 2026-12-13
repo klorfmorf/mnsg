@@ -646,12 +646,12 @@ unsigned short func_800039C0(unsigned int idx)
 
 unsigned short func_80003A94(float y, float x)
 {
-    float          ax;
-    float          ay;
-    float          len;
-    float          mag;
+    float ax;
+    float ay;
+    float len;
+    float mag;
     unsigned short ang;
-    int            idx;
+    int idx;
 
     // clang-format off
     if (x < 0.0f) { ax = -x; } else { ax = x; } if (y < 0.0f) { ay = -y; } else { ay = y; }
@@ -671,7 +671,7 @@ unsigned short func_80003A94(float y, float x)
             return 0;
         }
         idx = ay * 8192.0f / ax;
-        if ((unsigned int) idx > 8192) {
+        if ((unsigned int)idx > 8192) {
             idx = 8192;
         }
         ang = func_800039C0(idx);
@@ -680,7 +680,7 @@ unsigned short func_80003A94(float y, float x)
             return 0;
         }
         idx = ax * 8192.0f / ay;
-        if ((unsigned int) idx > 8192) {
+        if ((unsigned int)idx > 8192) {
             idx = 8192;
         }
         ang = 0x4000 - func_800039C0(idx);
@@ -715,6 +715,7 @@ float func_80003D28(unsigned short angle)
 
 // clang-format off
 float func_80003D88(unsigned short angle, float *cos) { *cos = func_80003D28(angle); return func_80003CC8(angle); }
+
 // clang-format on
 
 float func_80003DC0(unsigned short angle)
@@ -789,17 +790,14 @@ float func_80004058(unsigned short angle)
     return sin / cos;
 }
 
-int func_800040A8(float y, float x)
+unsigned short func_800040A8(float y, float x)
 {
-    unsigned short angle;
-
-    angle = (func_80003A94(y, x) + 0x20) >> 6;
-    return angle & ANGLE_MASK;
+    return ((func_80003A94(y, x) + 0x20) >> 6) & ANGLE_MASK;
 }
 
 float func_800040D0(float x)
 {
-    float  ax;
+    float ax;
     double y;
 
     if (x < 0.0f) {

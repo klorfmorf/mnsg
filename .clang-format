@@ -1,31 +1,54 @@
 BasedOnStyle: LLVM
+
+# --- Indentation & Line Width ---
 IndentWidth: 4
+ContinuationIndentWidth: 4
 UseTab: Never
-ColumnLimit: 0
+ColumnLimit: 100
+
+# --- Braces & Vertical Structure ---
 BreakBeforeBraces: Linux
-SpaceAfterCStyleCast: true
-PointerAlignment: Right
-ReflowComments: false
-AllowShortBlocksOnASingleLine: Always
-AllowShortCaseLabelsOnASingleLine: true
-AllowShortFunctionsOnASingleLine: All
-AllowShortIfStatementsOnASingleLine: AllIfsAndElse
-AllowShortLoopsOnASingleLine: true
-AllowAllArgumentsOnNextLine: true
-BinPackArguments: true
-BinPackParameters: true
-AlignAfterOpenBracket: DontAlign
-AlignConsecutiveAssignments: Consecutive
-AlignConsecutiveDeclarations:
-  Enabled: true
-  AcrossComments: true
-AlignConsecutiveMacros: Consecutive
-AlignEscapedNewlines: Left
-BracedInitializerIndentWidth: 4
-AlignTrailingComments: true
-KeepEmptyLinesAtTheStartOfBlocks: true
-MaxEmptyLinesToKeep: 1
-SortIncludes: Never
 IndentCaseLabels: true
 InsertBraces: false
 Cpp11BracedListStyle: false
+BracedInitializerIndentWidth: 4
+KeepEmptyLines:
+  AtStartOfBlock: false
+MaxEmptyLinesToKeep: 1
+SeparateDefinitionBlocks: Always
+
+# --- Single-Line Collapsing ---
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+
+# --- Wrapping & Operators ---
+AlignAfterOpenBracket: true
+AllowAllArgumentsOnNextLine: false
+AllowAllParametersOfDeclarationOnNextLine: false
+BinPackArguments: true
+BinPackParameters: true
+BreakBeforeBinaryOperators: NonAssignment
+BreakBeforeTernaryOperators: true
+AlignOperands: AlignAfterOperator
+
+# --- Pointers, Casts & Bitfields ---
+PointerAlignment: Right
+SpaceAfterCStyleCast: false
+BitFieldColonSpacing: Both
+
+# --- Alignment ---
+AlignConsecutiveAssignments: None
+AlignConsecutiveDeclarations: None
+AlignConsecutiveMacros: AcrossEmptyLines
+AlignEscapedNewlines: Left
+AlignTrailingComments: true
+SpacesBeforeTrailingComments: 2
+
+# --- Preprocessor, Strings & Comments ---
+IndentPPDirectives: None
+BreakStringLiterals: false
+ReflowComments: false
+SortIncludes: Never

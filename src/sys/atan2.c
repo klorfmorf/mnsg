@@ -102,7 +102,7 @@ float func_800166E0(float y, float x)
     float ay;
     float ang;
     float len;
-    int   idx;
+    int idx;
 
     if (x < 0.0f) {
         ax = -x;
@@ -129,7 +129,7 @@ float func_800166E0(float y, float x)
             return 0.0f;
         }
         idx = (ay * 512.0) / ax;
-        if ((unsigned int) idx > 0x200) {
+        if ((unsigned int)idx > 0x200) {
             idx = 0x200;
         }
         ang = D_8006ADE0[idx];
@@ -138,7 +138,7 @@ float func_800166E0(float y, float x)
             return 0.0f;
         }
         idx = (ax * 512.0) / ay;
-        if ((unsigned int) idx > 0x200) {
+        if ((unsigned int)idx > 0x200) {
             idx = 0x200;
         }
         ang = 1.5707963267948966 - D_8006ADE0[idx];

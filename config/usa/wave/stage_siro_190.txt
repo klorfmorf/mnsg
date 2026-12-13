@@ -1,0 +1,10 @@
+// Wave 286 (0x11E)
+g_stage_siro_190_dl = 0x080014B0; // type:dl
+g_stage_siro_191_dl = 0x08003A60; // type:dl
+g_stage_siro_192_dl = 0x08005E90; // type:dl
+g_stage_siro_190_planes = 0x08006700; // type:planes
+g_stage_siro_190_tree = 0x080071A0; // type:tree
+g_stage_siro_191_planes = 0x080082C0; // type:planes
+g_stage_siro_191_tree = 0x08009BFC; // type:tree
+g_stage_siro_192_planes = 0x0800C0A0; // type:planes
+g_stage_siro_192_tree = 0x0800CC58; // type:tree

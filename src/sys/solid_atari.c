@@ -4,15 +4,18 @@
 
 #pragma intrinsic(sqrtf)
 
-unsigned char  func_80032DC4(unsigned short track, Task *task, unsigned char *out, float a, float b, int c);
-int            func_800334EC(Task *self, Task *task);
-void           func_80033688(ObjSolid *src_solid, ObjSolid *dst_solid, Task *src, Task *dst);
-void           func_80033404(ObjSolid *node, Task *self, Task *task);
-void           func_80033590(ColShape *shape);
-int            func_80033BDC(float width, float height, float x, float y, float z, float radius, float *out, ObjSolid *solid);
-void           func_80033D40(float width, float height, float x, float y, float z, float *out, ObjSolid *solid);
+unsigned char func_80032DC4(unsigned short track, Task *task, unsigned char *out, float a, float b,
+                            int c);
+int func_800334EC(Task *self, Task *task);
+void func_80033688(ObjSolid *src_solid, ObjSolid *dst_solid, Task *src, Task *dst);
+void func_80033404(ObjSolid *node, Task *self, Task *task);
+void func_80033590(ColShape *shape);
+int func_80033BDC(float width, float height, float x, float y, float z, float radius, float *out,
+                  ObjSolid *solid);
+void func_80033D40(float width, float height, float x, float y, float z, float *out,
+                   ObjSolid *solid);
 unsigned short func_80033F24(unsigned short track);
-short          func_800340FC(unsigned short track);
+short func_800340FC(unsigned short track);
 unsigned short func_80034268(unsigned short pos, int frame_a, unsigned short *out_a, int frame_b);
 
 // clang-format off
@@ -32,40 +35,42 @@ unsigned char D_80168F90[32];
 
 int func_80032B20(Task *task, unsigned char *out, float a, float b, int c)
 {
-    unsigned int   *data;
-    ObjSolid       *solid;
-    int             count;
+    unsigned int *data;
+    ObjSolid *solid;
+    int count;
     unsigned short *keys;
-    unsigned int    header;
-    int             i;
+    unsigned int header;
+    int i;
 
-    data = (unsigned int *) task->anim_events;
+    data = (unsigned int *)task->anim_events;
     if (data == NULL) {
         return 0;
     }
 
-    solid = (ObjSolid *) task->obj_head;
+    solid = (ObjSolid *)task->obj_head;
     if (solid == NULL) {
+        // clang-format off
         for (i = 0; i < 4; i++) { *out++ = 0; }
+        // clang-format on
         return 0;
     }
 
-    D_80168F70 = (unsigned int) data & ANIME_REF_MASK;
-    data       = (unsigned int *) SOLID_SEG_ADDR(solid, D_80168F70);
-    header     = *data;
+    D_80168F70 = (unsigned int)data & ANIME_REF_MASK;
+    data = (unsigned int *)SOLID_SEG_ADDR(solid, D_80168F70);
+    header = *data;
     if (header != 0) {
-        count      = ANIME_HDR_ROOTS(header);
+        count = ANIME_HDR_ROOTS(header);
         D_80168F78 = ANIME_HDR_FRAMES(header);
         D_80168F7C = solid->time;
         data++;
         D_80168F70 = *data;
-        D_80168F74 = (unsigned char *) SOLID_SEG_ADDR(solid, D_80168F70);
+        D_80168F74 = (unsigned char *)SOLID_SEG_ADDR(solid, D_80168F70);
         data++;
         D_80168F70 = *data;
-        keys       = (unsigned short *) SOLID_SEG_ADDR(solid, D_80168F70);
+        keys = (unsigned short *)SOLID_SEG_ADDR(solid, D_80168F70);
         for (i = 0; i < count; i++) {
             if (!(*keys & ANIME_TRACK_FIXED)) {
-                if ((unsigned int) func_80032DC4(*keys, task, out, a, b, c) < 0) {
+                if ((unsigned int)func_80032DC4(*keys, task, out, a, b, c) < 0) {
                     PRINTF_DEAD(("TMM WORK CLEAR!!\n"));
                 }
             } else {
@@ -77,14 +82,15 @@ int func_80032B20(Task *task, unsigned char *out, float a, float b, int c)
     }
 }
 
-unsigned char func_80032DC4(unsigned short track, Task *task, unsigned char *out, float a, float b, int c)
+unsigned char func_80032DC4(unsigned short track, Task *task, unsigned char *out, float a, float b,
+                            int c)
 {
-    ObjSolid      *solid      = (ObjSolid *) task->obj_head;
-    float          from_frame = (int) (solid->time - a - b);
-    float          now_frame  = (int) solid->time;
-    unsigned short value      = 0;
+    ObjSolid *solid = (ObjSolid *)task->obj_head;
+    float from_frame = (int)(solid->time - a - b);
+    float now_frame = (int)solid->time;
+    unsigned short value = 0;
     unsigned short v;
-    int            i;
+    int i;
 
 #ifdef JAPAN_0
     if (ABS(solid->time - a - b) < 1e-5 || solid->time - a <= b) {
@@ -103,9 +109,9 @@ unsigned char func_80032DC4(unsigned short track, Task *task, unsigned char *out
         if (ABS(from_frame - (solid->time - a - b)) < 1e-5) {
             i = from_frame;
         } else {
-            i = (int) from_frame + 1;
+            i = (int)from_frame + 1;
         }
-        for (; i <= (int) now_frame; i++) {
+        for (; i <= (int)now_frame; i++) {
             v = func_80034268(track, -1, NULL, i);
             if (v >= value) {
                 value = v;
@@ -122,32 +128,32 @@ unsigned char func_80032DC4(unsigned short track, Task *task, unsigned char *out
 
 void func_80033024(Task *list, Task *other)
 {
-    int            pad[3];
+    int pad[3];
     unsigned short key;
-    ObjSolid      *solid;
-    unsigned int   ref;
-    unsigned int   hdr;
-    unsigned int   shapes;
-    int            count;
+    ObjSolid *solid;
+    unsigned int ref;
+    unsigned int hdr;
+    unsigned int shapes;
+    int count;
     unsigned short i;
 
     key = list->priority;
 
     while (list != NULL) {
-        solid = (ObjSolid *) list->obj_head;
+        solid = (ObjSolid *)list->obj_head;
         if (solid != NULL && solid->header.kind == OBJ_KIND_SOLID && (ref = list->hit_ref) != 0) {
             if (ref == -1) {
                 if (list->hit_by == NULL && (list->hit_flags & 2)) {
-                    D_80168F8C    = (unsigned int) list->attack_radius;
-                    D_80168F80    = 0.0f;
-                    D_80168F84    = list->attack_offset_y;
-                    D_80168F88    = list->attack_offset_z;
+                    D_80168F8C = (unsigned int)list->attack_radius;
+                    D_80168F80 = 0.0f;
+                    D_80168F84 = list->attack_offset_y;
+                    D_80168F88 = list->attack_offset_z;
                     D_80168F90[0] = 1;
                     func_80033404(solid, list, other);
                 }
             } else {
                 D_80168F70 = ref & ANIME_REF_MASK;
-                ref        = SOLID_SEG_ADDR(solid, D_80168F70);
+                ref = SOLID_SEG_ADDR(solid, D_80168F70);
                 if (ref < WAVE_SEGMENT_ADDR) {
                     PRINTF(("**** WARNING in solid_atari.c : solid_init error ****\n"));
                     list = list->next;
@@ -158,17 +164,17 @@ void func_80033024(Task *list, Task *other)
                 }
 
                 if (list->hit_by == NULL && (list->hit_flags & 2)) {
-                    hdr = *(unsigned int *) ref;
+                    hdr = *(unsigned int *)ref;
                     if (hdr != 0) {
-                        count      = ANIME_HDR_ROOTS(hdr);
+                        count = ANIME_HDR_ROOTS(hdr);
                         D_80168F78 = ANIME_HDR_FRAMES(hdr);
                         D_80168F7C = solid->time;
-                        D_80168F70 = *(unsigned int *) (ref += 4);
-                        D_80168F74 = (unsigned char *) SOLID_SEG_ADDR(solid, D_80168F70);
-                        D_80168F70 = *(unsigned int *) (ref += 4);
-                        shapes     = SOLID_SEG_ADDR(solid, D_80168F70);
+                        D_80168F70 = *(unsigned int *)(ref += 4);
+                        D_80168F74 = (unsigned char *)SOLID_SEG_ADDR(solid, D_80168F70);
+                        D_80168F70 = *(unsigned int *)(ref += 4);
+                        shapes = SOLID_SEG_ADDR(solid, D_80168F70);
                         for (i = 0; i < count; i++) {
-                            func_80033590((ColShape *) shapes);
+                            func_80033590((ColShape *)shapes);
                             D_80168F90[0] = i + 1;
                             func_80033404(solid, list, other);
                             shapes += 8;
@@ -187,15 +193,15 @@ void func_80033024(Task *list, Task *other)
 void func_80033404(ObjSolid *node, Task *self, Task *task)
 {
     unsigned short depth = task->priority;
-    ObjSolid      *other;
+    ObjSolid *other;
 
     while (task != NULL) {
         if (self->hit != 0) {
             return;
         }
-        other = (ObjSolid *) task->obj_head;
-        if (other != NULL && func_800334EC(self, task) != 0 && other != node && other->header.kind == OBJ_KIND_SOLID &&
-            task->hit_by == 0 && task->width != 0) {
+        other = (ObjSolid *)task->obj_head;
+        if (other != NULL && func_800334EC(self, task) != 0 && other != node
+            && other->header.kind == OBJ_KIND_SOLID && task->hit_by == 0 && task->width != 0) {
             func_80033688(node, other, self, task);
         }
         if (task->next == NULL || task->next->priority <= depth) {
@@ -208,11 +214,11 @@ void func_80033404(ObjSolid *node, Task *self, Task *task)
 int func_800334EC(Task *self, Task *task)
 {
     int kinds[4] = { 7, 8, 9, -1 };
-    int found    = 0;
-    int i        = 0;
+    int found = 0;
+    int i = 0;
 
     while (kinds[i] != -1) {
-        if (self->hit_kind == (unsigned char) kinds[i++]) {
+        if (self->hit_kind == (unsigned char)kinds[i++]) {
             found = 1;
             break;
         }
@@ -228,10 +234,10 @@ int func_800334EC(Task *self, Task *task)
 
 void func_80033590(ColShape *shape)
 {
-    D_80168F8C = (float) (unsigned int) func_80033F24(shape->size) * 0.00390625;
-    D_80168F80 = (float) func_800340FC(shape->x) * 0.03125;
-    D_80168F84 = (float) func_800340FC(shape->y) * 0.03125;
-    D_80168F88 = (float) func_800340FC(shape->z) * 0.03125;
+    D_80168F8C = (float)(unsigned int)func_80033F24(shape->size) * 0.00390625;
+    D_80168F80 = (float)func_800340FC(shape->x) * 0.03125;
+    D_80168F84 = (float)func_800340FC(shape->y) * 0.03125;
+    D_80168F88 = (float)func_800340FC(shape->z) * 0.03125;
 }
 
 void func_80033688(ObjSolid *src_solid, ObjSolid *dst_solid, Task *src, Task *dst)
@@ -241,7 +247,8 @@ void func_80033688(ObjSolid *src_solid, ObjSolid *dst_solid, Task *src, Task *ds
     x = src_solid->sx * D_80168F80;
     y = src_solid->sy * D_80168F84;
     z = src_solid->sz * D_80168F88;
-    func_80033898(src_solid->rx & ANGLE_MASK, src_solid->ry & ANGLE_MASK, src_solid->rz & ANGLE_MASK, &x, &y, &z);
+    func_80033898(src_solid->rx & ANGLE_MASK, src_solid->ry & ANGLE_MASK,
+                  src_solid->rz & ANGLE_MASK, &x, &y, &z);
 
     x += src_solid->tx;
     y += src_solid->ty;
@@ -250,20 +257,23 @@ void func_80033688(ObjSolid *src_solid, ObjSolid *dst_solid, Task *src, Task *ds
     x -= dst_solid->tx;
     y -= dst_solid->ty;
     z -= dst_solid->tz;
-    func_80033A3C(dst_solid->rx & ANGLE_MASK, dst_solid->ry & ANGLE_MASK, dst_solid->rz & ANGLE_MASK, &x, &y, &z);
+    func_80033A3C(dst_solid->rx & ANGLE_MASK, dst_solid->ry & ANGLE_MASK,
+                  dst_solid->rz & ANGLE_MASK, &x, &y, &z);
 
     y -= dst->offset_y * dst_solid->sy;
     z -= dst->offset_z * dst_solid->sz;
 
-    if (func_80033BDC((float) (unsigned int) dst->width * dst_solid->sx, (float) (unsigned int) dst->height * dst_solid->sy, x, y, z,
-            src_solid->sx * D_80168F8C, src->contact, dst_solid)) {
-        src->hit       = dst;
-        dst->hit_by    = src;
+    if (func_80033BDC((float)(unsigned int)dst->width * dst_solid->sx,
+                      (float)(unsigned int)dst->height * dst_solid->sy, x, y, z,
+                      src_solid->sx * D_80168F8C, src->contact, dst_solid)) {
+        src->hit = dst;
+        dst->hit_by = src;
         dst->hit_index = D_80168F90[0];
     }
 }
 
-void func_80033898(unsigned short rot_x, unsigned short rot_y, unsigned short rot_z, float *x, float *y, float *z)
+void func_80033898(unsigned short rot_x, unsigned short rot_y, unsigned short rot_z, float *x,
+                   float *y, float *z)
 {
     float sin_x;
     float cos_x;
@@ -277,20 +287,23 @@ void func_80033898(unsigned short rot_x, unsigned short rot_y, unsigned short ro
     float new_y;
     float new_z;
 
-    sin_x      = func_80003F30(rot_x, &cos_x);
-    sin_y      = func_80003F30(rot_y, &cos_y);
-    sin_z      = func_80003F30(rot_z, &cos_z);
+    sin_x = func_80003F30(rot_x, &cos_x);
+    sin_y = func_80003F30(rot_y, &cos_y);
+    sin_z = func_80003F30(rot_z, &cos_z);
     sin_xsin_y = sin_x * sin_y;
     cos_xsin_y = cos_x * sin_y;
-    new_x      = cos_y * cos_z * *x + (sin_xsin_y * cos_z - cos_x * sin_z) * *y + *z * (cos_xsin_y * cos_z + sin_x * sin_z);
-    new_y      = cos_y * sin_z * *x + (sin_xsin_y * sin_z + cos_x * cos_z) * *y + *z * (cos_xsin_y * sin_z - sin_x * cos_z);
-    new_z      = -sin_y * *x + sin_x * cos_y * *y + *z * (cos_x * cos_y);
-    *x         = new_x;
-    *y         = new_y;
-    *z         = new_z;
+    new_x = cos_y * cos_z * *x + (sin_xsin_y * cos_z - cos_x * sin_z) * *y
+          + *z * (cos_xsin_y * cos_z + sin_x * sin_z);
+    new_y = cos_y * sin_z * *x + (sin_xsin_y * sin_z + cos_x * cos_z) * *y
+          + *z * (cos_xsin_y * sin_z - sin_x * cos_z);
+    new_z = -sin_y * *x + sin_x * cos_y * *y + *z * (cos_x * cos_y);
+    *x = new_x;
+    *y = new_y;
+    *z = new_z;
 }
 
-void func_80033A3C(unsigned short rot_x, unsigned short rot_y, unsigned short rot_z, float *x, float *y, float *z)
+void func_80033A3C(unsigned short rot_x, unsigned short rot_y, unsigned short rot_z, float *x,
+                   float *y, float *z)
 {
     float sin_x;
     float cos_x;
@@ -304,20 +317,23 @@ void func_80033A3C(unsigned short rot_x, unsigned short rot_y, unsigned short ro
     float new_y;
     float new_z;
 
-    sin_x      = func_80003F30(rot_x, &cos_x);
-    sin_y      = func_80003F30(rot_y, &cos_y);
-    sin_z      = func_80003F30(rot_z, &cos_z);
+    sin_x = func_80003F30(rot_x, &cos_x);
+    sin_y = func_80003F30(rot_y, &cos_y);
+    sin_z = func_80003F30(rot_z, &cos_z);
     sin_xsin_y = sin_x * sin_y;
     cos_xsin_y = cos_x * sin_y;
-    new_x      = cos_y * cos_z * *x + cos_y * sin_z * *y + *z * -sin_y;
-    new_y      = (sin_xsin_y * cos_z - cos_x * sin_z) * *x + (sin_xsin_y * sin_z + cos_x * cos_z) * *y + *z * (sin_x * cos_y);
-    new_z      = (cos_xsin_y * cos_z + sin_x * sin_z) * *x + (cos_xsin_y * sin_z - sin_x * cos_z) * *y + *z * (cos_x * cos_y);
-    *x         = new_x;
-    *y         = new_y;
-    *z         = new_z;
+    new_x = cos_y * cos_z * *x + cos_y * sin_z * *y + *z * -sin_y;
+    new_y = (sin_xsin_y * cos_z - cos_x * sin_z) * *x + (sin_xsin_y * sin_z + cos_x * cos_z) * *y
+          + *z * (sin_x * cos_y);
+    new_z = (cos_xsin_y * cos_z + sin_x * sin_z) * *x + (cos_xsin_y * sin_z - sin_x * cos_z) * *y
+          + *z * (cos_x * cos_y);
+    *x = new_x;
+    *y = new_y;
+    *z = new_z;
 }
 
-int func_80033BDC(float width, float height, float x, float y, float z, float radius, float *out, ObjSolid *solid)
+int func_80033BDC(float width, float height, float x, float y, float z, float radius, float *out,
+                  ObjSolid *solid)
 {
     float zero = 0.0f;
 
@@ -342,7 +358,7 @@ int func_80033BDC(float width, float height, float x, float y, float z, float ra
 void func_80033D10(Task *task)
 {
     float *p;
-    int    i;
+    int i;
 
     p = task->contact;
     if (p != NULL) {
@@ -352,40 +368,42 @@ void func_80033D10(Task *task)
     }
 }
 
-void func_80033D40(float width, float height, float x, float y, float z, float *out, ObjSolid *solid)
+void func_80033D40(float width, float height, float x, float y, float z, float *out,
+                   ObjSolid *solid)
 {
-    float  px;
-    float  py;
-    float  pz;
-    float  dist;
-    float  t;
-    float  lim;
+    float px;
+    float py;
+    float pz;
+    float dist;
+    float t;
+    float lim;
     float *point = out;
 
     if (out != NULL) {
         if (height == 0.0f) {
-            t  = width / sqrtf(x * x + y * y + z * z);
+            t = width / sqrtf(x * x + y * y + z * z);
             pz = t * x;
             px = t * z;
             py = t * y;
         } else {
             if (0.0f <= y || y <= height) {
-                py   = y;
+                py = y;
                 dist = sqrtf(z * z + x * x);
-                pz   = z / dist * width;
-                px   = x / dist * width;
+                pz = z / dist * width;
+                px = x / dist * width;
             } else {
                 lim = (0.0f < y) ? height : 0.0;
-                t   = (lim - y) / (height / 2 - y);
-                pz  = t * (0.0 - z) + z;
-                px  = t * (0.0 - x) + x;
-                py  = lim;
+                t = (lim - y) / (height / 2 - y);
+                pz = t * (0.0 - z) + z;
+                px = t * (0.0 - x) + x;
+                py = lim;
             }
-            func_80033898(solid->rx & ANGLE_MASK, solid->ry & ANGLE_MASK, solid->rz & ANGLE_MASK, &px, &py, &pz);
+            func_80033898(solid->rx & ANGLE_MASK, solid->ry & ANGLE_MASK, solid->rz & ANGLE_MASK,
+                          &px, &py, &pz);
         }
         *point++ = solid->tx + px;
         *point++ = solid->ty + py;
-        *point   = solid->tz + pz;
+        *point = solid->tz + pz;
     }
 }
 
@@ -393,9 +411,9 @@ unsigned short func_80033F24(unsigned short track)
 {
     unsigned short cur;
     unsigned short next;
-    int            pad;
-    float          frac;
-    int            frame;
+    int pad;
+    float frac;
+    int frame;
 
     track &= ANIME_TRACK_MASK;
 
@@ -405,11 +423,11 @@ unsigned short func_80033F24(unsigned short track)
 
     if (track & ANIME_TRACK_FIXED) {
         track = track & ANIME_TRACK_INDEX_MASK;
-        frac  = 0.0f;
+        frac = 0.0f;
         frame = 0;
     } else {
         frame = D_80168F7C;
-        frac  = D_80168F7C - frame;
+        frac = D_80168F7C - frame;
     }
 
     if (frac == 0.0f) {
@@ -417,21 +435,21 @@ unsigned short func_80033F24(unsigned short track)
     }
 
     if (D_80168F78 - 1.0f <= frame) {
-        cur = func_80034268(track, 0, (short *) &next, frame);
+        cur = func_80034268(track, 0, (short *)&next, frame);
     } else {
-        next = func_80034268(track, frame, (short *) &cur, frame + 1);
+        next = func_80034268(track, frame, (short *)&cur, frame + 1);
     }
 
-    return cur + (unsigned short) ((next - cur) * frac);
+    return cur + (unsigned short)((next - cur) * frac);
 }
 
 short func_800340FC(unsigned short track)
 {
     short cur;
     short next;
-    int   pad;
+    int pad;
     float frac;
-    int   frame;
+    int frame;
 
     track &= ANIME_TRACK_MASK;
 
@@ -441,11 +459,11 @@ short func_800340FC(unsigned short track)
 
     if (track & ANIME_TRACK_FIXED) {
         track = track & ANIME_TRACK_INDEX_MASK;
-        frac  = 0.0f;
+        frac = 0.0f;
         frame = 0;
     } else {
         frame = D_80168F7C;
-        frac  = D_80168F7C - frame;
+        frac = D_80168F7C - frame;
     }
 
     if (frac == 0.0f) {
@@ -458,13 +476,13 @@ short func_800340FC(unsigned short track)
         next = func_80034268(track, frame, &cur, frame + 1);
     }
 
-    return cur + (short) ((next - cur) * frac);
+    return cur + (short)((next - cur) * frac);
 }
 
 unsigned short func_80034268(unsigned short pos, int frame_a, unsigned short *value_a, int frame_b)
 {
-    unsigned char  op;
-    unsigned char  hi;
+    unsigned char op;
+    unsigned char hi;
     unsigned short n;
     unsigned short rep;
 
@@ -484,7 +502,7 @@ unsigned short func_80034268(unsigned short pos, int frame_a, unsigned short *va
             if (frame_a >= 0) {
                 if (!n || frame_a < n) {
                     *value_a = D_80168F74[pos + frame_a] + (hi << 8);
-                    frame_a  = -1;
+                    frame_a = -1;
                 } else {
                     frame_a -= n;
                 }
@@ -510,7 +528,7 @@ unsigned short func_80034268(unsigned short pos, int frame_a, unsigned short *va
             if (frame_a >= 0) {
                 if (!n || frame_a < n) {
                     *value_a = D_80168F74[pos] + (hi << 8);
-                    frame_a  = -1;
+                    frame_a = -1;
                 } else {
                     frame_a -= n;
                 }
@@ -524,8 +542,9 @@ unsigned short func_80034268(unsigned short pos, int frame_a, unsigned short *va
             n = op & 0xF;
             if (frame_a >= 0) {
                 if (!n || frame_a < n) {
-                    *value_a = (D_80168F74[pos + frame_a * 2] << 8) + D_80168F74[pos + frame_a * 2 + 1];
-                    frame_a  = -1;
+                    *value_a =
+                        (D_80168F74[pos + frame_a * 2] << 8) + D_80168F74[pos + frame_a * 2 + 1];
+                    frame_a = -1;
                 } else {
                     frame_a -= n;
                 }
@@ -543,7 +562,7 @@ unsigned short func_80034268(unsigned short pos, int frame_a, unsigned short *va
 int func_8003454C(Task *task, int index, short delta, short limit)
 {
     unsigned short *u = NULL;
-    short          *s = NULL;
+    short *s = NULL;
 
     if (index < 0 || index >= 7) {
         PRINTF(("Adm_morph error\n"));

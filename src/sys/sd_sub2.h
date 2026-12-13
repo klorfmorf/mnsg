@@ -52,4 +52,4 @@ void func_8003CD84(void);
 void func_8003CE2C(void);
 void func_8003CF24(void);
 
-#endif // SD_SUB2_H
+#endif  // SD_SUB2_H

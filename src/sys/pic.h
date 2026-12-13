@@ -10,4 +10,4 @@ Pic *picDecode(unsigned char *arg0, void *buf, Pic *pic);
 extern WaveReq D_8006ADD0;
 extern WaveReq D_8006ADD8;
 
-#endif // PIC_H
+#endif  // PIC_H

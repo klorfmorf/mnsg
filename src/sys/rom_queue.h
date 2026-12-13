@@ -5,6 +5,6 @@
 #include "structs.h"
 
 unsigned char *func_80005A20(WaveReq *req);
-void           func_80005A64(void);
+void func_80005A64(void);
 
-#endif // ROM_QUEUE_H
+#endif  // ROM_QUEUE_H

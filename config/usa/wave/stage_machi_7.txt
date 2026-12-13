@@ -1,0 +1,4 @@
+// Wave 216 (0xD8)
+g_stage_machi_7_dl = 0x080020B8; // type:dl
+g_stage_machi_7_planes = 0x08002B90; // type:planes
+g_stage_machi_7_tree = 0x08003B58; // type:tree

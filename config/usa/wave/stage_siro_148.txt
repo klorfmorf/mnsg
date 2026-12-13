@@ -1,0 +1,19 @@
+// Wave 279 (0x117)
+g_stage_siro_148_dl = 0x080018B0; // type:dl
+g_stage_siro_149_dl = 0x080043D8; // type:dl
+g_stage_siro_150_dl = 0x08006390; // type:dl
+g_stage_siro_151_dl = 0x080090E8; // type:dl
+g_stage_siro_152_dl = 0x0800DB28; // type:dl
+g_stage_siro_153_dl = 0x08010D70; // type:dl
+g_stage_siro_148_planes = 0x080117E0; // type:planes
+g_stage_siro_148_tree = 0x08012C80; // type:tree
+g_stage_siro_149_planes = 0x080144A0; // type:planes
+g_stage_siro_149_tree = 0x08015508; // type:tree
+g_stage_siro_150_planes = 0x08016D50; // type:planes
+g_stage_siro_150_tree = 0x08017818; // type:tree
+g_stage_siro_151_planes = 0x080188A0; // type:planes
+g_stage_siro_151_tree = 0x08019F84; // type:tree
+g_stage_siro_152_planes = 0x0801BEB0; // type:planes
+g_stage_siro_152_tree = 0x0801ED7C; // type:tree
+g_stage_siro_153_planes = 0x08022130; // type:planes
+g_stage_siro_153_tree = 0x080235E4; // type:tree

@@ -1,0 +1,4 @@
+// Wave 166 (0xA6)
+g_stage_douchu_4_dl = 0x080036B0; // type:dl
+g_stage_douchu_4_planes = 0x08004D00; // type:planes
+g_stage_douchu_4_tree = 0x0800785C; // type:tree

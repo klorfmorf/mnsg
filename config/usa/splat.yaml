@@ -26,7 +26,7 @@ options:
   build_path: build/usa
   asset_path: bin/usa
   lib_path: build/usa/lib
-  # extensions_path: tools/splat_ext
+  extensions_path: tools/splat_ext
 
   # Uncomment the line below when creating an ELF file for dumping N64Recomp symbols or analyzing in Ghidra
   # asm_nonmatching_label_macro: ""
@@ -424,6 +424,7 @@ segments:
     - { start: 0x7EC20, type: .bss, vram: 0x80167170, name: joypad }
     - { start: 0x7EC20, type: .bss, vram: 0x801673A0, name: rom_decode }
     - { start: 0x7EC20, type: .bss, vram: 0x801673C0, name: profiler }
+    - { start: 0x7EC20, type: .bss, vram: 0x80167450, name: gfxstack }
     - { start: 0x7EC20, type: .bss, vram: 0x80167850, name: sched }
     - { start: 0x7EC20, type: .bss, vram: 0x80167860, name: pal }
     - { start: 0x7EC20, type: .bss, vram: 0x80167A60, name: obj }
@@ -546,94 +547,100 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_801CB460
     subsegments:
-    - [0x587370, c, file_11]
-    - [0x587B50, c, 587B50]
-    - [0x5883D0, c, 5883D0]
-    - [0x58B870, c, 58B870]
-    - [0x58E2D0, c, 58E2D0]
-    - [0x5907F0, c, 5907F0]
-    - [0x5913D0, c, 5913D0]
-    - [0x5944C0, c, 5944C0]
-    - [0x5959C0, c, 5959C0]
-    - [0x598540, c, 598540]
-    - [0x5995F0, c, 5995F0]
-    - [0x5997A0, c, 5997A0]
-    - [0x59D4E0, c, 59D4E0]
-    - [0x5A12F0, c, 5A12F0]
-    - [0x5A4730, c, 5A4730]
-    - [0x5A6F30, c, 5A6F30]
-    - [0x5AA6B0, c, 5AA6B0]
-    - [0x5AE300, c, 5AE300]
-    - [0x5AEBE0, c, 5AEBE0]
-    - [0x5AFA40, c, 5AFA40]
-    - [0x5B03F0, c, 5B03F0]
-    - [0x5B13D0, c, 5B13D0]
-    - [0x5B17D0, c, 5B17D0]
-    - [0x5B20B0, c, 5B20B0]
-    - [0x5B30E0, c, 5B30E0]
-    - [0x5B6060, c, 5B6060]
-    - [0x5B7A40, c, 5B7A40]
-    - [0x5B8500, data, unmigrated/file_11]
-    - [0x5B8510, data, unmigrated/587B50]
-    - [0x5B86D0, data, unmigrated/58B870]
-    - [0x5B86E0, data, unmigrated/58E2D0]
-    - [0x5B8B00, data, unmigrated/5907F0]
-    - [0x5B8B10, data, unmigrated/5913D0]
-    - [0x5B8B20, data, unmigrated/5944C0]
-    - [0x5B8BD0, data, unmigrated/5B8BD0]
-    - [0x5BA810, data, unmigrated/5BA810]
-    - [0x5BC260, data, unmigrated/5BC260]
-    - [0x5BDE10, data, unmigrated/5BDE10]
-    - [0x5BFAA0, data, unmigrated/5959C0]
-    - [0x5BFF30, data, unmigrated/598540]
-    - [0x5BFF70, data, unmigrated/5995F0]
-    - [0x5C0250, data, unmigrated/5997A0]
-    - [0x5C02C0, data, unmigrated/59D4E0]
-    - [0x5C0610, data, unmigrated/5A12F0]
-    - [0x5C06B0, data, unmigrated/5A4730]
-    - [0x5C09C0, data, unmigrated/5A6F30]
-    - [0x5C0C80, data, unmigrated/5AA6B0]
-    - [0x5C0F10, data, unmigrated/5AE300]
-    - [0x5C0FB0, data, unmigrated/5AEBE0]
-    - [0x5C1010, data, unmigrated/5AFA40]
-    - [0x5C1200, data, unmigrated/5B17D0]
-    - [0x5C12E0, data, unmigrated/5B30E0]
-    - [0x5C5910, data, unmigrated/5B6060]
-    - [0x5C5C70, data, unmigrated/5B7A40]
-    - [0x5C65D0, rodata, unmigrated/file_11]
-    - [0x5C65F0, rodata, unmigrated/587B50]
-    - [0x5C6700, .rodata, 5883D0]
-    - [0x5C6900, .rodata, 58B870]
-    - [0x5C6A10, .rodata, 58E2D0]
-    - [0x5C6B60, .rodata, 5907F0]
-    - [0x5C6B90, rodata, unmigrated/5913D0]
-    - [0x5C6C00, .rodata, 5944C0]
-    - [0x5C6C20, .rodata, 5959C0]
-    - [0x5C6E70, .rodata, 598540]
-    - [0x5C6F70, .rodata, 5997A0]
-    - [0x5C7100, .rodata, 59D4E0]
-    - [0x5C72F0, .rodata, 5A12F0]
-    - [0x5C7500, .rodata, 5A4730]
-    - [0x5C77B0, .rodata, 5A6F30]
-    - [0x5C79C0, .rodata, 5AA6B0]
-    - [0x5C7DF0, .rodata, 5AE300]
-    - [0x5C7E90, .rodata, 5AEBE0]
-    - [0x5C8060, .rodata, 5AFA40]
-    - [0x5C8110, .rodata, 5B03F0]
-    - [0x5C81D0, .rodata, 5B13D0]
-    - [0x5C81E0, .rodata, 5B17D0]
-    - [0x5C81F0, .rodata, 5B20B0]
-    - [0x5C8240, .rodata, 5B30E0]
-    - [0x5C85B0, .rodata, 5B6060]
-    - [0x5C8750, .rodata, 5B7A40]
-    # bss starts per TU but here kept as one piece.
-    # splat names bss symbols after the start of their subsegment,
-    # so splitting it renames them.
-    #   file_11 0x8020C860, 587B50 0x8020C930, 5883D0 0x8020CA20, 58B870 0x8020CAF0
-    #   58E2D0 0x8020CBF0, 5907F0 0x8020D1A0, 5913D0 0x8020D1B0, 5944C0 0x8020D200
-    #   5959C0 0x8020D210, 598540 0x8020D220, 5995F0 0x8020D250, 5997A0 0x8020D260
-    #   5A12F0 0x8020D270, 5B30E0 0x8020D280
-    - { start: 0x5C8770, name: unmigrated/file_11, type: bss, vram: 0x8020C860 }
+    - [0x587370, c, pl_main]
+    - [0x587B50, c, pl_init]
+    - [0x5883D0, c, pl_move]
+    - [0x58B870, c, pl_collision]
+    - [0x58E2D0, c, cam_main]
+    - [0x5907F0, c, cam_update]
+    - [0x5913D0, c, cam_mode]
+    - [0x5944C0, c, cam_look]
+    - [0x5959C0, c, pl_action]
+    - [0x598540, c, pl_change]
+    - [0x5995F0, c, pl_se]
+    - [0x5997A0, c, pl_state]
+    - [0x59D4E0, c, pl_input]
+    - [0x5A12F0, c, pl_interact]
+    - [0x5A4730, c, atk_main]
+    - [0x5A6F30, c, atk_sub]
+    - [0x5AA6B0, c, atk_shot]
+    - [0x5AE300, c, effect_crown]
+    - [0x5AEBE0, c, effect_smoke]
+    - [0x5AFA40, c, effect_afterline]
+    - [0x5B03F0, c, pl_goemon]
+    - [0x5B13D0, c, pl_ebisumaru]
+    - [0x5B17D0, c, pl_sasuke]
+    - [0x5B20B0, c, pl_yae]
+    - [0x5B30E0, c, stage_main]
+    - [0x5B6060, c, stage_sub]
+    - [0x5B7A40, c, hud]
+    - [0x5B8500, .data, pl_main]
+    - [0x5B8510, .data, pl_init]
+    - [0x5B86D0, .data, pl_collision]
+    - [0x5B86E0, .data, cam_main]
+    - [0x5B8B00, .data, cam_update]
+    - [0x5B8B10, .data, cam_mode]
+    - [0x5B8B20, .data, cam_look]
+    - [0x5B8BD0, .data, pl_goemon_data]
+    - [0x5BA810, .data, pl_ebisumaru_data]
+    - [0x5BC260, .data, pl_sasuke_data]
+    - [0x5BDE10, .data, pl_yae_data]
+    - [0x5BFAA0, .data, pl_action]
+    - [0x5BFF30, .data, pl_change]
+    - [0x5BFF70, .data, pl_se]
+    - [0x5C0250, .data, pl_state]
+    - [0x5C02C0, .data, pl_input]
+    - [0x5C0610, .data, pl_interact]
+    - [0x5C06B0, .data, atk_main]
+    - [0x5C09C0, .data, atk_sub]
+    - [0x5C0C80, .data, atk_shot]
+    - [0x5C0F10, .data, effect_crown]
+    - [0x5C0FB0, .data, effect_smoke]
+    - [0x5C1010, .data, effect_afterline]
+    - [0x5C1200, .data, pl_sasuke]
+    - [0x5C12E0, .data, stage_main]
+    - [0x5C5910, .data, stage_sub]
+    - [0x5C5C70, .data, hud]
+    - [0x5C65D0, .rodata, pl_main]
+    - [0x5C65F0, .rodata, pl_init]
+    - [0x5C6700, .rodata, pl_move]
+    - [0x5C6900, .rodata, pl_collision]
+    - [0x5C6A10, .rodata, cam_main]
+    - [0x5C6B60, .rodata, cam_update]
+    - [0x5C6B90, .rodata, cam_mode]
+    - [0x5C6C00, .rodata, cam_look]
+    - [0x5C6C20, .rodata, pl_action]
+    - [0x5C6E70, .rodata, pl_change]
+    - [0x5C6F70, .rodata, pl_se]
+    - [0x5C6FA0, .rodata, pl_state]
+    - [0x5C7100, .rodata, pl_input]
+    - [0x5C72F0, .rodata, pl_interact]
+    - [0x5C7500, .rodata, atk_main]
+    - [0x5C77B0, .rodata, atk_sub]
+    - [0x5C79C0, .rodata, atk_shot]
+    - [0x5C7DF0, .rodata, effect_crown]
+    - [0x5C7E90, .rodata, effect_smoke]
+    - [0x5C8060, .rodata, effect_afterline]
+    - [0x5C8110, .rodata, pl_goemon]
+    - [0x5C81D0, .rodata, pl_ebisumaru]
+    - [0x5C81E0, .rodata, pl_sasuke]
+    - [0x5C81F0, .rodata, pl_yae]
+    - [0x5C8240, .rodata, stage_main]
+    - [0x5C85B0, .rodata, stage_sub]
+    - [0x5C8750, .rodata, hud]
+    - { start: 0x5C8770, name: pl_main, type: .bss, vram: 0x8020C860 }
+    - { start: 0x5C8770, name: pl_move, type: .bss, vram: 0x8020CA20 }
+    - { start: 0x5C8770, name: pl_collision, type: .bss, vram: 0x8020CAF0 }
+    - { start: 0x5C8770, name: cam_main, type: .bss, vram: 0x8020CBF0 }
+    - { start: 0x5C8770, name: cam_update, type: .bss, vram: 0x8020D1A0 }
+    - { start: 0x5C8770, name: cam_mode, type: .bss, vram: 0x8020D1B0 }
+    - { start: 0x5C8770, name: cam_look, type: .bss, vram: 0x8020D200 }
+    - { start: 0x5C8770, name: pl_action, type: .bss, vram: 0x8020D210 }
+    - { start: 0x5C8770, name: pl_change, type: .bss, vram: 0x8020D220 }
+    - { start: 0x5C8770, name: pl_se, type: .bss, vram: 0x8020D250 }
+    - { start: 0x5C8770, name: pl_state, type: .bss, vram: 0x8020D260 }
+    - { start: 0x5C8770, name: pl_interact, type: .bss, vram: 0x8020D270 }
+    - { start: 0x5C8770, name: stage_main, type: .bss, vram: 0x8020D280 }
 
   # Enemy
   - name: file_12
@@ -646,15 +653,15 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_8020D2A0
     subsegments:
-    - [0x5C8770, c, file_12]
-    - [0x5C8B40, c, 5C8B40]
+    - [0x5C8770, asm, file_12]
+    - [0x5C8B40, asm, 5C8B40]
     - [0x5C9310, asm, 5C9310]
     - [0x5CC7B0, asm, 5CC7B0]
     - [0x5D0060, asm, 5D0060]
     - [0x5D0490, asm, 5D0490]
     - [0x5D04A0, asm, 5D04A0]
     - [0x5D06B0, asm, 5D06B0]
-    - [0x5D1B10, c, 5D1B10]
+    - [0x5D1B10, asm, 5D1B10]
     - [0x5D62A0, asm, 5D62A0]
     - [0x5DAA80, asm, 5DAA80]
     - [0x5DC440, asm, 5DC440]
@@ -663,9 +670,8 @@ segments:
     - [0x5E02F0, asm, 5E02F0]
     - [0x5E1330, asm, 5E1330]
     - [0x5E1D10, asm, 5E1D10]
-    - [0x5E3C90, data, unmigrated/file_12]
-    - [0x5E58C0, data, unmigrated/5C8B40]
-    - [0x5E76C0, data, 5C9310]
+    - [0x5E3C90, data, file_12]
+    - [0x5E58C0, data, 5C9310]
     - [0x5ED450, data, 5CC7B0]
     - [0x5F2E70, data, 5D06B0]
     - [0x5F2EC0, data, 5D62A0]
@@ -674,14 +680,14 @@ segments:
     - [0x5F3E40, data, 5E02F0]
     - [0x5F3E50, data, 5E1D10]
     - [0x5F4230, data, 5F4230]
-    - [0x5F4F60, rodata, unmigrated/5C8B40]
+    - [0x5F4F50, rodata, file_12]
+    - [0x5F4F60, rodata, 5C8B40]
     - [0x5F4FD0, rodata, 5C9310]
     - [0x5F52B0, rodata, 5CC7B0]
-    - [0x5F5470, rodata, 5D0490]
+    - [0x5F5470, rodata, 5D0060]
     - [0x5F55B0, rodata, 5D04A0]
     - [0x5F5600, rodata, 5D06B0]
-    - [0x5F5710, .rodata, 5D1B10]
-    - [0x5F5A90, rodata, unmigrated/5D1B10]
+    - [0x5F5710, rodata, 5D1B10]
     - [0x5F5AA0, rodata, 5D62A0]
     - [0x5F5C90, rodata, 5DAA80]
     - [0x5F5D80, rodata, 5DC440]
@@ -690,7 +696,11 @@ segments:
     - [0x5F6070, rodata, 5E02F0]
     - [0x5F6510, rodata, 5E1330]
     - [0x5F6540, rodata, 5E1D10]
-    - { start: 0x5F6840, name: unmigrated/file_12, type: bss, vram: 0x8023B370 }
+    - { start: 0x5F6840, name: file_12, type: bss, vram: 0x8023B370 }
+    - { start: 0x5F6840, name: 5C8B40, type: bss, vram: 0x8023B390 }
+    - { start: 0x5F6840, name: 5DC440, type: bss, vram: 0x8023B3A0 }
+    - { start: 0x5F6840, name: 5E02F0, type: bss, vram: 0x8023B410 }
+    - { start: 0x5F6840, name: 5E1D10, type: bss, vram: 0x8023B440 }
 
   # Impact 3D Boss
   - name: file_13
@@ -741,7 +751,13 @@ segments:
     - [0x639CC0, rodata, 626290]
     - [0x639FD0, rodata, 62B5E0]
     - [0x63A1A0, rodata, 62FAD0]
-    - { start: 0x63A2B0, name: file_13, type: bss, vram: 0x8020EED0 }
+    - { start: 0x63A2B0, name: impact_battle, type: bss, vram: 0x8020EED0 }
+    - { start: 0x63A2B0, name: 5FDFD0, type: bss, vram: 0x8020EEE0 }
+    - { start: 0x63A2B0, name: 60E410, type: bss, vram: 0x8020EF00 }
+    - { start: 0x63A2B0, name: 60F5D0, type: bss, vram: 0x8020EF10 }
+    - { start: 0x63A2B0, name: 60FBE0, type: bss, vram: 0x8020EF20 }
+    - { start: 0x63A2B0, name: 61A6C0, type: bss, vram: 0x8020EF30 }
+    - { start: 0x63A2B0, name: 626290, type: bss, vram: 0x8020EF40 }
 
   # Impact Bomber
   - name: file_14
@@ -887,7 +903,11 @@ segments:
     - [0x667690, rodata, 662AE0]
     - [0x6677C0, rodata, 664430]
     - [0x6679A0, rodata, 664880]
-    - { start: 0x667B90, name: file_15, type: bss, vram: 0x801D4CE0 }
+    - { start: 0x667B90, type: bss, vram: 0x801D4CE0, name: file_15 }
+    - { start: 0x667B90, type: bss, vram: 0x801E8710, name: 65FB30 }
+    - { start: 0x667B90, type: bss, vram: 0x801E9940, name: 662AE0 }
+    - { start: 0x667B90, type: bss, vram: 0x801E9960, name: 664430 }
+    - { start: 0x667B90, type: bss, vram: 0x801E9970, name: 664880 }
 
   # Game Over Sequence
   - name: file_16
@@ -935,7 +955,11 @@ segments:
     - [0x676660, rodata, 66EA40]
     - [0x676770, rodata, 670820]
     - [0x676900, rodata, 673490]
-    - { start: 0x676C80, name: file_17, type: bss, vram: 0x80217CD0 }
+    - [0x676B80, rodata, 6755A0]
+    - { start: 0x676C80, name: 66C580, type: bss, vram: 0x80217CD0 }
+    - { start: 0x676C80, name: 66EA40, type: bss, vram: 0x80217ED0 }
+    - { start: 0x676C80, name: 670820, type: bss, vram: 0x80217F10 }
+    - { start: 0x676C80, name: 673490, type: bss, vram: 0x8021E480 }
 
   # Cutscenes (Opening, Call Goemon Impact, Ending)
   - name: file_18
@@ -973,6 +997,8 @@ segments:
     - [0x6949A0, rodata, 68D6F0]
     - [0x694B10, rodata, 690820]
     - { start: 0x694CA0, name: file_18, type: bss, vram: 0x8022B2C0 }
+    - { start: 0x694CA0, name: 67B940, type: bss, vram: 0x8022F1C0 }
+    - { start: 0x694CA0, name: 68D6F0, type: bss, vram: 0x8022F230 }
 
   # Title Screen and Theme of Ganbare Goemon Sequence
   - name: file_19
@@ -1114,8 +1140,8 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x6B2FA0, c, file_28]
-    - [0x6B3250, .rodata, file_28]
+    - [0x6B2FA0, asm, file_28]
+    - [0x6B3250, rodata, file_28]
 
   # Congo Boss, Tsurami Boss, Cutscenes
   - name: file_29
@@ -1128,7 +1154,7 @@ segments:
     subsegments:
     - [0x6B32A0, asm, file_29]
     - [0x6BEC60, rodata, file_29]
-
+  
   # Castle "Gimmicks" and Collectibles
   - name: file_30
     type: code
@@ -1142,7 +1168,7 @@ segments:
     - [0x6C7380, data, file_30]
     - [0x6C7410, rodata, file_30]
 
-  # Otsuki-tai, Kakashi Hōdai, Kubideko Hōdai, Shishigashira, Shishi-odori enemies
+  # Dharumanyo Boss
   - name: file_31
     type: code
     start: 0x6C8210
@@ -1154,7 +1180,7 @@ segments:
     - [0x6C8210, asm, file_31]
     - [0x6CE900, rodata, file_31]
 
-  # Hanataba Otsuki-tai enemies
+  # Otsuki-tai, Kakashi Hōdai, Kubideko Hōdai, Shishigashira, Shishi-odori enemies
   - name: file_32
     type: code
     start: 0x6CF0E0
@@ -1167,7 +1193,7 @@ segments:
     - [0x6D3800, data, file_32]
     - [0x6D38C0, rodata, file_32]
   
-  # Shakutori Fūkin, Boulder, Barrel enemies
+  # Hanataba Otsuki-tai enemies
   - name: file_33
     type: code
     start: 0x6D3A90
@@ -1180,6 +1206,7 @@ segments:
     - [0x6D42F0, data, file_33]
     - [0x6D4310, rodata, file_33]
 
+  # Shakutori Fūkin, Boulder, Barrel enemies
   - name: file_34
     type: code
     start: 0x6D4340
@@ -1191,7 +1218,6 @@ segments:
     - [0x6D4340, asm, file_34]
     - [0x6D5DE0, rodata, file_34]
 
-  # Burikin, Wagashi Shōgun, Hannya Daiku
   - name: file_35
     type: code
     start: 0x6D5F50
@@ -2164,6 +2190,18 @@ segments:
     subsegments:
     - [0x7AD830, databin]
 
+  # HUD picture buffers (not in the ROM)
+  - name: file_127
+    type: code
+    start: 0x7ADDD0
+    vram: 0xA000000
+    bss_size: 0x16000
+    subalign: 16
+    overlay: yes
+    exclusive_ram_id: ram_0A000000
+    subsegments:
+    - { start: 0x7ADDD0, name: wave/hud_pic, type: wavebss, vram: 0xA000000 }
+
   - name: file_128
     type: code
     start: 0x7ADDD0
@@ -2173,8 +2211,8 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_09000000
     subsegments:
-    - [0x7ADDD0, databin]
-    - { start: 0x7B0AC0, name: file_128, type: bss, vram: 0x9002CF0 }
+    - { start: 0x7ADDD0, type: wave, name: wave/common_effect }
+    - { start: 0x7B0AC0, name: wave/common_effect, type: wavebss, vram: 0x9002CF0 }
 
   - name: file_129
     type: code
@@ -2184,7 +2222,41 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_00000000
     subsegments:
-    - [0x7B0AC0, databin]
+    - [0x7B0AC0, databin, wave/common_pic/8000]
+    - [0x7BC140, databin, wave/common_pic/8001]
+    - [0x7C3D10, databin, wave/common_pic/8002]
+    - [0x7D6950, databin, wave/common_pic/8003]
+    - [0x7E6C00, databin, wave/common_pic/8004]
+    - [0x7E7100, databin, wave/common_pic/8005]
+    - [0x7E74E0, databin, wave/common_pic/8006]
+    - [0x7E7B70, databin, wave/common_pic/8007]
+    - [0x7E7EA0, databin, wave/common_pic/8008]
+    - [0x7E8270, databin, wave/common_pic/8009]
+    - [0x7E8620, databin, wave/common_pic/800A]
+    - [0x7E8A80, databin, wave/common_pic/800B]
+    - [0x7E8DE0, databin, wave/common_pic/800C]
+    - [0x7E9180, databin, wave/common_pic/800D]
+    - [0x7E9570, databin, wave/common_pic/800E]
+    - [0x7E9AE0, databin, wave/common_pic/800F]
+    - [0x7E9E00, databin, wave/common_pic/8010]
+    - [0x7EA200, databin, wave/common_pic/8011]
+    - [0x7EA890, databin, wave/common_pic/8012]
+    - [0x7EADF0, databin, wave/common_pic/8013]
+    - [0x7EB330, databin, wave/common_pic/8014]
+    - [0x7EB570, databin, wave/common_pic/8015]
+    - [0x7EB740, databin, wave/common_pic/8016]
+    - [0x7EBA00, databin, wave/common_pic/8017]
+    - [0x7EBC30, databin, wave/common_pic/8018]
+    - [0x7EC240, databin, wave/common_pic/8019]
+    - [0x7EC720, databin, wave/common_pic/801A]
+    - [0x7EC9C0, databin, wave/common_pic/801B]
+    - [0x7ED3A0, databin, wave/common_pic/801C]
+    - [0x7EDE50, databin, wave/common_pic/801D]
+    - [0x7EE1B0, databin, wave/common_pic/801E]
+    - [0x7EE5E0, databin, wave/common_pic/801F]
+    - [0x7EE890, databin, wave/common_pic/8020]
+    - [0x7EE9C0, databin, wave/common_pic/8021]
+    - [0x7EEAD0, databin, wave/common_pic/8022]
 
   - name: file_130
     type: code
@@ -2216,7 +2288,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x816D50, databin]
+    - { start: 0x816D50, type: wavebin, name: wave/stage_siro_0 }
 
   - name: file_139
     type: code
@@ -2226,7 +2298,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x838A90, databin]
+    - { start: 0x838A90, type: wavebin, name: wave/stage_siro_10 }
 
   - name: file_140
     type: code
@@ -2237,7 +2309,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x8698F0, databin]
+    - { start: 0x8698F0, type: wavebin, name: wave/stage_siro_22 }
     - { start: 0x873FE0, name: file_140, type: bss, vram: 0x800A6F0 }
 
   - name: file_141
@@ -2248,7 +2320,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x873FE0, databin]
+    - { start: 0x873FE0, type: wavebin, name: wave/stage_siro_47 }
 
   - name: file_142
     type: code
@@ -2258,7 +2330,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x895DD0, databin]
+    - { start: 0x895DD0, type: wavebin, name: wave/stage_siro_52 }
 
   - name: file_143
     type: code
@@ -2269,7 +2341,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x8C1660, databin]
+    - { start: 0x8C1660, type: wavebin, name: wave/stage_siro_61 }
     - { start: 0x8F19D0, name: file_143, type: bss, vram: 0x8030370 }
 
   - name: file_144
@@ -2280,7 +2352,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x8F19D0, databin]
+    - { start: 0x8F19D0, type: wavebin, name: wave/stage_siro_73 }
 
   - name: file_160
     type: code
@@ -2311,7 +2383,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x940E50, databin]
+    - { start: 0x940E50, type: wavebin, name: wave/stage_douchu_0 }
     - { start: 0x9546A0, name: file_162, type: bss, vram: 0x8013850 }
 
   - name: file_163
@@ -2323,7 +2395,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x9546A0, databin]
+    - { start: 0x9546A0, type: wavebin, name: wave/stage_douchu_1 }
     - { start: 0x966750, name: file_163, type: bss, vram: 0x80120B0 }
 
   - name: file_164
@@ -2334,7 +2406,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x966750, databin]
+    - { start: 0x966750, type: wavebin, name: wave/stage_douchu_2 }
 
   - name: file_165
     type: code
@@ -2344,7 +2416,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x96EE90, databin]
+    - { start: 0x96EE90, type: wavebin, name: wave/stage_douchu_3 }
 
   - name: file_166
     type: code
@@ -2355,7 +2427,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x9748A0, databin]
+    - { start: 0x9748A0, type: wavebin, name: wave/stage_douchu_4 }
     - { start: 0x97EF30, name: file_166, type: bss, vram: 0x800A690 }
 
   - name: file_167
@@ -2366,7 +2438,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x97EF30, databin]
+    - { start: 0x97EF30, type: wavebin, name: wave/stage_douchu_5 }
 
   - name: file_168
     type: code
@@ -2377,7 +2449,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x983130, databin]
+    - { start: 0x983130, type: wavebin, name: wave/stage_douchu_6 }
     - { start: 0x996CD0, name: file_168, type: bss, vram: 0x8013BA0 }
 
   - name: file_169
@@ -2389,7 +2461,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x996CD0, databin]
+    - { start: 0x996CD0, type: wavebin, name: wave/stage_douchu_7 }
     - { start: 0x9A4F30, name: file_169, type: bss, vram: 0x800E260 }
 
   - name: file_170
@@ -2401,7 +2473,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x9A4F30, databin]
+    - { start: 0x9A4F30, type: wavebin, name: wave/stage_douchu_8 }
     - { start: 0x9A9FC0, name: file_170, type: bss, vram: 0x8005090 }
 
   - name: file_171
@@ -2412,7 +2484,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x9A9FC0, databin]
+    - { start: 0x9A9FC0, type: wavebin, name: wave/stage_douchu_9 }
 
   - name: file_172
     type: code
@@ -2422,7 +2494,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x9AB150, databin]
+    - { start: 0x9AB150, type: wavebin, name: wave/stage_douchu_10 }
 
   - name: file_173
     type: code
@@ -2432,7 +2504,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x9B09B0, databin]
+    - { start: 0x9B09B0, type: wavebin, name: wave/stage_douchu_11 }
 
   - name: file_174
     type: code
@@ -2442,7 +2514,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x9B7C90, databin]
+    - { start: 0x9B7C90, type: wavebin, name: wave/stage_douchu_12 }
 
   - name: file_175
     type: code
@@ -2453,7 +2525,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x9C38C0, databin]
+    - { start: 0x9C38C0, type: wavebin, name: wave/stage_douchu_13 }
     - { start: 0x9C8510, name: file_175, type: bss, vram: 0x8004C50 }
 
   - name: file_176
@@ -2464,7 +2536,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x9C8510, databin]
+    - { start: 0x9C8510, type: wavebin, name: wave/stage_douchu_14 }
 
   - name: file_177
     type: code
@@ -2475,7 +2547,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x9D37E0, databin]
+    - { start: 0x9D37E0, type: wavebin, name: wave/stage_douchu_15 }
     - { start: 0x9DBD00, name: file_177, type: bss, vram: 0x8008520 }
 
   - name: file_178
@@ -2486,7 +2558,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x9DBD00, databin]
+    - { start: 0x9DBD00, type: wavebin, name: wave/stage_douchu_16 }
 
   - name: file_179
     type: code
@@ -2496,7 +2568,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x9E4560, databin]
+    - { start: 0x9E4560, type: wavebin, name: wave/stage_douchu_17 }
 
   - name: file_180
     type: code
@@ -2506,7 +2578,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x9EDDE0, databin]
+    - { start: 0x9EDDE0, type: wavebin, name: wave/stage_douchu_18 }
 
   - name: file_181
     type: code
@@ -2517,7 +2589,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0x9F5B50, databin]
+    - { start: 0x9F5B50, type: wavebin, name: wave/stage_douchu_19 }
     - { start: 0xA01720, name: file_181, type: bss, vram: 0x800BBD0 }
 
   - name: file_182
@@ -2529,7 +2601,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xA01720, databin]
+    - { start: 0xA01720, type: wavebin, name: wave/stage_douchu_20 }
     - { start: 0xA09080, name: file_182, type: bss, vram: 0x8007960 }
 
   - name: file_183
@@ -2540,7 +2612,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xA09080, databin]
+    - { start: 0xA09080, type: wavebin, name: wave/stage_douchu_21 }
 
   - name: file_184
     type: code
@@ -2551,7 +2623,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xA11F90, databin]
+    - { start: 0xA11F90, type: wavebin, name: wave/stage_douchu_22 }
     - { start: 0xA1FE20, name: file_184, type: bss, vram: 0x800DE90 }
 
   - name: file_185
@@ -2563,7 +2635,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xA1FE20, databin]
+    - { start: 0xA1FE20, type: wavebin, name: wave/stage_douchu_23 }
     - { start: 0xA2B4C0, name: file_185, type: bss, vram: 0x800B6A0 }
 
   - name: file_186
@@ -2575,7 +2647,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xA2B4C0, databin]
+    - { start: 0xA2B4C0, type: wavebin, name: wave/stage_douchu_24 }
     - { start: 0xA3A4B0, name: file_186, type: bss, vram: 0x800EFF0 }
 
   - name: file_187
@@ -2586,7 +2658,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xA3A4B0, databin]
+    - { start: 0xA3A4B0, type: wavebin, name: wave/stage_douchu_25 }
 
   - name: file_188
     type: code
@@ -2596,7 +2668,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xA460E0, databin]
+    - { start: 0xA460E0, type: wavebin, name: wave/stage_douchu_26 }
 
   - name: file_189
     type: code
@@ -2606,7 +2678,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xA50800, databin]
+    - { start: 0xA50800, type: wavebin, name: wave/stage_douchu_27 }
 
   - name: file_190
     type: code
@@ -2616,7 +2688,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xA5BC90, databin]
+    - { start: 0xA5BC90, type: wavebin, name: wave/stage_douchu_28 }
 
   - name: file_191
     type: code
@@ -2627,7 +2699,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xA68C90, databin]
+    - { start: 0xA68C90, type: wavebin, name: wave/stage_douchu_29 }
     - { start: 0xA71B60, name: file_191, type: bss, vram: 0x8008ED0 }
 
   - name: file_192
@@ -2638,7 +2710,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xA71B60, databin]
+    - { start: 0xA71B60, type: wavebin, name: wave/stage_douchu_30 }
 
   - name: file_193
     type: code
@@ -2648,7 +2720,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xA7D110, databin]
+    - { start: 0xA7D110, type: wavebin, name: wave/stage_douchu_31 }
 
   - name: file_194
     type: code
@@ -2658,7 +2730,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xA89E80, databin]
+    - { start: 0xA89E80, type: wavebin, name: wave/stage_douchu_32 }
 
   - name: file_195
     type: code
@@ -2668,7 +2740,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xA91620, databin]
+    - { start: 0xA91620, type: wavebin, name: wave/stage_douchu_33 }
 
   - name: file_196
     type: code
@@ -2678,7 +2750,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xA9B030, databin]
+    - { start: 0xA9B030, type: wavebin, name: wave/stage_douchu_34 }
 
   - name: file_197
     type: code
@@ -2688,7 +2760,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xAA7CD0, databin]
+    - { start: 0xAA7CD0, type: wavebin, name: wave/stage_douchu_35 }
 
   - name: file_198
     type: code
@@ -2698,7 +2770,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xAAB320, databin]
+    - { start: 0xAAB320, type: wavebin, name: wave/stage_douchu_36 }
 
   - name: file_199
     type: code
@@ -2708,7 +2780,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xAB1560, databin]
+    - { start: 0xAB1560, type: wavebin, name: wave/stage_douchu_37 }
 
   - name: file_200
     type: code
@@ -2718,7 +2790,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xAB9F90, databin]
+    - { start: 0xAB9F90, type: wavebin, name: wave/stage_douchu_38 }
 
   - name: file_201
     type: code
@@ -2729,7 +2801,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xAC0A30, databin]
+    - { start: 0xAC0A30, type: wavebin, name: wave/stage_douchu_39 }
     - { start: 0xAC4CB0, name: file_201, type: bss, vram: 0x8004280 }
 
   - name: file_202
@@ -2740,7 +2812,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xAC4CB0, databin]
+    - { start: 0xAC4CB0, type: wavebin, name: wave/stage_douchu_40 }
 
   - name: file_208
     type: code
@@ -2760,7 +2832,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xAE3F60, databin]
+    - { start: 0xAE3F60, type: wavebin, name: wave/stage_machi_0 }
 
   - name: file_210
     type: code
@@ -2771,7 +2843,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xAEA0E0, databin]
+    - { start: 0xAEA0E0, type: wavebin, name: wave/stage_machi_1 }
     - { start: 0xAF43C0, name: file_210, type: bss, vram: 0x800A2E0 }
 
   - name: file_211
@@ -2783,7 +2855,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xAF43C0, databin]
+    - { start: 0xAF43C0, type: wavebin, name: wave/stage_machi_2 }
     - { start: 0xAFD6F0, name: file_211, type: bss, vram: 0x8009330 }
 
   - name: file_212
@@ -2794,7 +2866,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xAFD6F0, databin]
+    - { start: 0xAFD6F0, type: wavebin, name: wave/stage_machi_3 }
 
   - name: file_213
     type: code
@@ -2804,7 +2876,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB05A50, databin]
+    - { start: 0xB05A50, type: wavebin, name: wave/stage_machi_4 }
 
   - name: file_214
     type: code
@@ -2814,7 +2886,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB0E960, databin]
+    - { start: 0xB0E960, type: wavebin, name: wave/stage_machi_5 }
 
   - name: file_215
     type: code
@@ -2824,7 +2896,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB141C0, databin]
+    - { start: 0xB141C0, type: wavebin, name: wave/stage_machi_6 }
 
   - name: file_216
     type: code
@@ -2834,7 +2906,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB1BF10, databin]
+    - { start: 0xB1BF10, type: wavebin, name: wave/stage_machi_7 }
 
   - name: file_217
     type: code
@@ -2844,7 +2916,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB20E10, databin]
+    - { start: 0xB20E10, type: wavebin, name: wave/stage_machi_8 }
 
   - name: file_218
     type: code
@@ -2854,7 +2926,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB24790, databin]
+    - { start: 0xB24790, type: wavebin, name: wave/stage_machi_9 }
 
   - name: file_219
     type: code
@@ -2864,7 +2936,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB299A0, databin]
+    - { start: 0xB299A0, type: wavebin, name: wave/stage_machi_10 }
 
   - name: file_220
     type: code
@@ -2874,7 +2946,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB2E4A0, databin]
+    - { start: 0xB2E4A0, type: wavebin, name: wave/stage_machi_11 }
 
   - name: file_221
     type: code
@@ -2884,7 +2956,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB39A00, databin]
+    - { start: 0xB39A00, type: wavebin, name: wave/stage_machi_12 }
 
   - name: file_222
     type: code
@@ -2894,7 +2966,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB41140, databin]
+    - { start: 0xB41140, type: wavebin, name: wave/stage_machi_13 }
 
   - name: file_223
     type: code
@@ -2904,7 +2976,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB45AB0, databin]
+    - { start: 0xB45AB0, type: wavebin, name: wave/stage_machi_14 }
 
   - name: file_224
     type: code
@@ -2915,7 +2987,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB502C0, databin]
+    - { start: 0xB502C0, type: wavebin, name: wave/stage_machi_15 }
     - { start: 0xB56CB0, name: file_224, type: bss, vram: 0x80069F0 }
 
   - name: file_225
@@ -2926,7 +2998,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB56CB0, databin]
+    - { start: 0xB56CB0, type: wavebin, name: wave/stage_machi_16 }
 
   - name: file_226
     type: code
@@ -2936,7 +3008,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB5C450, databin]
+    - { start: 0xB5C450, type: wavebin, name: wave/stage_machi_17 }
 
   - name: file_227
     type: code
@@ -2946,7 +3018,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB64710, databin]
+    - { start: 0xB64710, type: wavebin, name: wave/stage_machi_18 }
 
   - name: file_228
     type: code
@@ -2957,7 +3029,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB6A260, databin]
+    - { start: 0xB6A260, type: wavebin, name: wave/stage_machi_19 }
     - { start: 0xB73110, name: file_228, type: bss, vram: 0x8008EB0 }
 
   - name: file_229
@@ -2968,7 +3040,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB73110, databin]
+    - { start: 0xB73110, type: wavebin, name: wave/stage_machi_20 }
 
   - name: file_230
     type: code
@@ -2978,7 +3050,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB77330, databin]
+    - { start: 0xB77330, type: wavebin, name: wave/stage_machi_21 }
 
   - name: file_231
     type: code
@@ -2988,7 +3060,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB7B690, databin]
+    - { start: 0xB7B690, type: wavebin, name: wave/stage_machi_23 }
 
   - name: file_232
     type: code
@@ -2998,7 +3070,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB84970, databin]
+    - { start: 0xB84970, type: wavebin, name: wave/stage_machi_24 }
 
   - name: file_233
     type: code
@@ -3009,7 +3081,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB8DF90, databin]
+    - { start: 0xB8DF90, type: wavebin, name: wave/stage_machi_25 }
     - { start: 0xB97E20, name: file_233, type: bss, vram: 0x8009E90 }
 
   - name: file_234
@@ -3021,7 +3093,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB97E20, databin]
+    - { start: 0xB97E20, type: wavebin, name: wave/stage_machi_26 }
     - { start: 0xB9FC40, name: file_234, type: bss, vram: 0x8007E20 }
 
   - name: file_235
@@ -3032,7 +3104,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xB9FC40, databin]
+    - { start: 0xB9FC40, type: wavebin, name: wave/stage_machi_27 }
 
   - name: file_236
     type: code
@@ -3042,7 +3114,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xBAA4C0, databin]
+    - { start: 0xBAA4C0, type: wavebin, name: wave/stage_machi_28 }
 
   - name: file_237
     type: code
@@ -3053,7 +3125,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xBB47B0, databin]
+    - { start: 0xBB47B0, type: wavebin, name: wave/stage_machi_29 }
     - { start: 0xBBCF70, name: file_237, type: bss, vram: 0x80087C0 }
 
   - name: file_238
@@ -3064,7 +3136,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xBBCF70, databin]
+    - { start: 0xBBCF70, type: wavebin, name: wave/stage_machi_30 }
 
   - name: file_239
     type: code
@@ -3074,7 +3146,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xBC1880, databin]
+    - { start: 0xBC1880, type: wavebin, name: wave/stage_machi_31 }
 
   - name: file_242
     type: code
@@ -3095,7 +3167,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xBE8910, databin]
+    - { start: 0xBE8910, type: wavebin, name: wave/stage_shop_0 }
     - { start: 0xBEB760, name: file_243, type: bss, vram: 0x8002E50 }
 
   - name: file_244
@@ -3107,7 +3179,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xBEB760, databin]
+    - { start: 0xBEB760, type: wavebin, name: wave/stage_shop_6 }
     - { start: 0xBEE2D0, name: file_244, type: bss, vram: 0x8002B70 }
 
   - name: file_245
@@ -3119,7 +3191,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xBEE2D0, databin]
+    - { start: 0xBEE2D0, type: wavebin, name: wave/stage_shop_17 }
     - { start: 0xBF1FD0, name: file_245, type: bss, vram: 0x8003D00 }
 
   - name: file_246
@@ -3131,7 +3203,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xBF1FD0, databin]
+    - { start: 0xBF1FD0, type: wavebin, name: wave/stage_shop_23 }
     - { start: 0xBF67E0, name: file_246, type: bss, vram: 0x8004810 }
 
   - name: file_247
@@ -3143,7 +3215,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xBF67E0, databin]
+    - { start: 0xBF67E0, type: wavebin, name: wave/stage_shop_29 }
     - { start: 0xBFA830, name: file_247, type: bss, vram: 0x8004050 }
 
   - name: file_248
@@ -3155,7 +3227,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xBFA830, databin]
+    - { start: 0xBFA830, type: wavebin, name: wave/stage_shop_32 }
     - { start: 0xBFE710, name: file_248, type: bss, vram: 0x8003EE0 }
 
   - name: file_249
@@ -3167,7 +3239,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xBFE710, databin]
+    - { start: 0xBFE710, type: wavebin, name: wave/stage_shop_40 }
     - { start: 0xC02D50, name: file_249, type: bss, vram: 0x8004640 }
 
   - name: file_250
@@ -3178,7 +3250,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xC02D50, databin]
+    - { start: 0xC02D50, type: wavebin, name: wave/stage_shop_43 }
 
   - name: file_251
     type: code
@@ -3189,7 +3261,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xC06CC0, databin]
+    - { start: 0xC06CC0, type: wavebin, name: wave/stage_shop_49 }
     - { start: 0xC0B550, name: file_251, type: bss, vram: 0x8004890 }
 
   - name: file_252
@@ -3201,7 +3273,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xC0B550, databin]
+    - { start: 0xC0B550, type: wavebin, name: wave/stage_shop_63 }
     - { start: 0xC10590, name: file_252, type: bss, vram: 0x8005040 }
 
   - name: file_253
@@ -3213,7 +3285,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xC10590, databin]
+    - { start: 0xC10590, type: wavebin, name: wave/stage_shop_65 }
     - { start: 0xC1FBB0, name: file_253, type: bss, vram: 0x800F620 }
 
   - name: file_254
@@ -3225,7 +3297,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xC1FBB0, databin]
+    - { start: 0xC1FBB0, type: wavebin, name: wave/stage_shop_74 }
     - { start: 0xC264E0, name: file_254, type: bss, vram: 0x8006930 }
 
   - name: file_255
@@ -3237,7 +3309,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xC264E0, databin]
+    - { start: 0xC264E0, type: wavebin, name: wave/stage_shop_80 }
     - { start: 0xC38840, name: file_255, type: bss, vram: 0x8012360 }
 
   - name: file_260
@@ -3259,7 +3331,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xC46A60, databin]
+    - { start: 0xC46A60, type: wavebin, name: wave/stage_siro_90 }
     - { start: 0xC6BC30, name: file_261, type: bss, vram: 0x80251D0 }
 
   - name: file_262
@@ -3271,7 +3343,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xC6BC30, databin]
+    - { start: 0xC6BC30, type: wavebin, name: wave/stage_siro_96 }
     - { start: 0xC95320, name: file_262, type: bss, vram: 0x80296F0 }
 
   - name: file_263
@@ -3282,7 +3354,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xC95320, databin]
+    - { start: 0xC95320, type: wavebin, name: wave/stage_siro_104 }
 
   - name: file_264
     type: code
@@ -3292,7 +3364,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xCBD3C0, databin]
+    - { start: 0xCBD3C0, type: wavebin, name: wave/stage_siro_111 }
 
   - name: file_265
     type: code
@@ -3302,7 +3374,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xCD0060, databin]
+    - { start: 0xCD0060, type: wavebin, name: wave/stage_siro_113 }
 
   - name: file_275
     type: code
@@ -3322,7 +3394,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xD0E7E0, databin]
+    - { start: 0xD0E7E0, type: wavebin, name: wave/stage_siro_128 }
 
   - name: file_277
     type: code
@@ -3332,7 +3404,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xD31380, databin]
+    - { start: 0xD31380, type: wavebin, name: wave/stage_siro_138 }
 
   - name: file_278
     type: code
@@ -3343,7 +3415,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xD54850, databin]
+    - { start: 0xD54850, type: wavebin, name: wave/stage_siro_145 }
     - { start: 0xD70DB0, name: file_278, type: bss, vram: 0x801C560 }
 
   - name: file_279
@@ -3354,7 +3426,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xD70DB0, databin]
+    - { start: 0xD70DB0, type: wavebin, name: wave/stage_siro_148 }
 
   - name: file_280
     type: code
@@ -3364,7 +3436,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xD95FC0, databin]
+    - { start: 0xD95FC0, type: wavebin, name: wave/stage_siro_156 }
 
   - name: file_281
     type: code
@@ -3375,7 +3447,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xD9A3B0, databin]
+    - { start: 0xD9A3B0, type: wavebin, name: wave/stage_siro_168 }
     - { start: 0xDBF0C0, name: file_281, type: bss, vram: 0x8024D10 }
 
   - name: file_282
@@ -3387,7 +3459,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xDBF0C0, databin]
+    - { start: 0xDBF0C0, type: wavebin, name: wave/stage_siro_176 }
     - { start: 0xDE0120, name: file_282, type: bss, vram: 0x8021060 }
 
   - name: file_283
@@ -3399,7 +3471,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xDE0120, databin]
+    - { start: 0xDE0120, type: wavebin, name: wave/stage_siro_183 }
     - { start: 0xDEACD0, name: file_283, type: bss, vram: 0x800ABB0 }
 
   - name: file_284
@@ -3410,7 +3482,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xDEACD0, databin]
+    - { start: 0xDEACD0, type: wavebin, name: wave/stage_siro_184 }
 
   - name: file_285
     type: code
@@ -3421,7 +3493,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xE00450, databin]
+    - { start: 0xE00450, type: wavebin, name: wave/stage_siro_187 }
     - { start: 0xE0BB30, name: file_285, type: bss, vram: 0x800B6E0 }
 
   - name: file_286
@@ -3433,7 +3505,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xE0BB30, databin]
+    - { start: 0xE0BB30, type: wavebin, name: wave/stage_siro_190 }
     - { start: 0xE19B30, name: file_286, type: bss, vram: 0x800E000 }
 
   - name: file_287
@@ -3445,7 +3517,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_08000000
     subsegments:
-    - [0xE19B30, databin]
+    - { start: 0xE19B30, type: wavebin, name: wave/stage_siro_193 }
     - { start: 0xE1F530, name: file_287, type: bss, vram: 0x8005A00 }
 
   - name: file_288
@@ -3457,8 +3529,8 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_09000000
     subsegments:
-    - [0xE1F530, databin]
-    - { start: 0xE2AE80, name: file_288, type: bss, vram: 0x900B950 }
+    - { start: 0xE1F530, type: wave, name: wave/goemon_model }
+    - { start: 0xE2AE80, name: wave/goemon_model, type: wavebss, vram: 0x900B950 }
 
   - name: file_289
     type: code
@@ -3468,7 +3540,21 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_00000000
     subsegments:
-    - [0xE2AE80, databin]
+    - [0xE2AE80, databin, wave/goemon_face/823E]
+    - [0xE2BE80, databin, wave/goemon_face/823F]
+    - [0xE2CE80, databin, wave/goemon_face/8240]
+    - [0xE2DE80, databin, wave/goemon_face/8241]
+    - [0xE2EE80, databin, wave/goemon_face/8242]
+    - [0xE2FE80, databin, wave/goemon_face/8243]
+    - [0xE30E80, databin, wave/goemon_face/8244]
+    - [0xE31E80, databin, wave/goemon_face/8245]
+    - [0xE32E80, databin, wave/goemon_face/8246]
+    - [0xE33E80, databin, wave/goemon_face/8247]
+    - [0xE34E80, databin, wave/goemon_face/8248]
+    - [0xE35E80, databin, wave/goemon_face/8249]
+    - [0xE36E80, databin, wave/goemon_face/824A]
+    - [0xE37E80, databin, wave/goemon_face/824B]
+    - [0xE38E80, databin, wave/goemon_face/824C]
 
   - name: file_290
     type: code
@@ -3478,7 +3564,18 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_00000000
     subsegments:
-    - [0xE39E80, databin]
+    - [0xE39E80, databin, wave/goemon_pic/824D]
+    - [0xE39FE0, databin, wave/goemon_pic/824E]
+    - [0xE3A2D0, databin, wave/goemon_pic/824F]
+    - [0xE3A410, databin, wave/goemon_pic/8250]
+    - [0xE3A430, databin, wave/goemon_pic/8251]
+    - [0xE3A4F0, databin, wave/goemon_pic/8252]
+    - [0xE3A660, databin, wave/goemon_pic/8253]
+    - [0xE3A860, databin, wave/goemon_pic/8254]
+    - [0xE3AC60, databin, wave/goemon_pic/8255]
+    - [0xE3B020, databin, wave/goemon_pic/8256]
+    - [0xE3B3F0, databin, wave/goemon_pic/8257]
+    - [0xE3BDB0, databin, wave/goemon_pic/8258]
 
   - name: file_291
     type: code
@@ -3488,7 +3585,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_07000000
     subsegments:
-    - [0xE3C1C0, databin]
+    - { start: 0xE3C1C0, type: wave, name: wave/goemon_anim, refs: [goemon_model] }
 
   - name: file_292
     type: code
@@ -3499,8 +3596,8 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_09000000
     subsegments:
-    - [0xE6ABA0, databin]
-    - { start: 0xE72890, name: file_292, type: bss, vram: 0x9007CF0 }
+    - { start: 0xE6ABA0, type: wave, name: wave/ebisumaru_model }
+    - { start: 0xE72890, name: wave/ebisumaru_model, type: wavebss, vram: 0x9007CF0 }
 
   - name: file_293
     type: code
@@ -3510,7 +3607,13 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_00000000
     subsegments:
-    - [0xE72890, databin]
+    - [0xE72890, databin, wave/ebisumaru_face/8259]
+    - [0xE73890, databin, wave/ebisumaru_face/825A]
+    - [0xE74890, databin, wave/ebisumaru_face/825B]
+    - [0xE75890, databin, wave/ebisumaru_face/825C]
+    - [0xE76890, databin, wave/ebisumaru_face/825D]
+    - [0xE77890, databin, wave/ebisumaru_face/825E]
+    - [0xE78890, databin, wave/ebisumaru_face/825F]
 
   - name: file_294
     type: code
@@ -3520,7 +3623,16 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_00000000
     subsegments:
-    - [0xE79890, databin]
+    - [0xE79890, databin, wave/ebisumaru_pic/8260]
+    - [0xE799D0, databin, wave/ebisumaru_pic/8261]
+    - [0xE79C60, databin, wave/ebisumaru_pic/8262]
+    - [0xE79DF0, databin, wave/ebisumaru_pic/8263]
+    - [0xE79E20, databin, wave/ebisumaru_pic/8264]
+    - [0xE7A0E0, databin, wave/ebisumaru_pic/8265]
+    - [0xE7AA80, databin, wave/ebisumaru_pic/8266]
+    - [0xE7AE70, databin, wave/ebisumaru_pic/8267]
+    - [0xE7B730, databin, wave/ebisumaru_pic/8268]
+    - [0xE7BCD0, databin, wave/ebisumaru_pic/8269]
 
   - name: file_295
     type: code
@@ -3530,7 +3642,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_07000000
     subsegments:
-    - [0xE7C030, databin]
+    - { start: 0xE7C030, type: wave, name: wave/ebisumaru_anim, refs: [ebisumaru_model] }
 
   - name: file_296
     type: code
@@ -3541,8 +3653,8 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_09000000
     subsegments:
-    - [0xEABC20, databin]
-    - { start: 0xEB41A0, name: file_296, type: bss, vram: 0x9008580 }
+    - { start: 0xEABC20, type: wave, name: wave/sasuke_model }
+    - { start: 0xEB41A0, name: wave/sasuke_model, type: wavebss, vram: 0x9008580 }
 
   - name: file_297
     type: code
@@ -3552,7 +3664,19 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_00000000
     subsegments:
-    - [0xEB41A0, databin]
+    - [0xEB41A0, databin, wave/sasuke_face/826A]
+    - [0xEB51A0, databin, wave/sasuke_face/826B]
+    - [0xEB61A0, databin, wave/sasuke_face/826C]
+    - [0xEB71A0, databin, wave/sasuke_face/826D]
+    - [0xEB81A0, databin, wave/sasuke_face/826E]
+    - [0xEB91A0, databin, wave/sasuke_face/826F]
+    - [0xEBA1A0, databin, wave/sasuke_face/8270]
+    - [0xEBB1A0, databin, wave/sasuke_face/8271]
+    - [0xEBC1A0, databin, wave/sasuke_face/8272]
+    - [0xEBD1A0, databin, wave/sasuke_face/8273]
+    - [0xEBE1A0, databin, wave/sasuke_face/8274]
+    - [0xEBF1A0, databin, wave/sasuke_face/8275]
+    - [0xEC01A0, databin, wave/sasuke_face/8276]
 
   - name: file_298
     type: code
@@ -3562,7 +3686,17 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_00000000
     subsegments:
-    - [0xEC11A0, databin]
+    - [0xEC11A0, databin, wave/sasuke_pic/8277]
+    - [0xEC17B0, databin, wave/sasuke_pic/8278]
+    - [0xEC17E0, databin, wave/sasuke_pic/8279]
+    - [0xEC1840, databin, wave/sasuke_pic/827A]
+    - [0xEC1D70, databin, wave/sasuke_pic/827B]
+    - [0xEC1DD0, databin, wave/sasuke_pic/827C]
+    - [0xEC2480, databin, wave/sasuke_pic/827D]
+    - [0xEC2C40, databin, wave/sasuke_pic/827E]
+    - [0xEC2DD0, databin, wave/sasuke_pic/827F]
+    - [0xEC3520, databin, wave/sasuke_pic/8280]
+    - [0xEC3770, databin, wave/sasuke_pic/8281]
 
   - name: file_299
     type: code
@@ -3572,7 +3706,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_07000000
     subsegments:
-    - [0xEC3880, databin]
+    - { start: 0xEC3880, type: wave, name: wave/sasuke_anim, refs: [sasuke_model] }
 
   - name: file_300
     type: code
@@ -3583,8 +3717,8 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_09000000
     subsegments:
-    - [0xEFA790, databin]
-    - { start: 0xF04C60, name: file_300, type: bss, vram: 0x900A4D0 }
+    - { start: 0xEFA790, type: wave, name: wave/yae_model }
+    - { start: 0xF04C60, name: wave/yae_model, type: wavebss, vram: 0x900A4D0 }
 
   - name: file_301
     type: code
@@ -3594,7 +3728,19 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_00000000
     subsegments:
-    - [0xF04C60, databin]
+    - [0xF04C60, databin, wave/yae_face/8282]
+    - [0xF05C60, databin, wave/yae_face/8283]
+    - [0xF06C60, databin, wave/yae_face/8284]
+    - [0xF07C60, databin, wave/yae_face/8285]
+    - [0xF08C60, databin, wave/yae_face/8286]
+    - [0xF09C60, databin, wave/yae_face/8287]
+    - [0xF0AC60, databin, wave/yae_face/8288]
+    - [0xF0BC60, databin, wave/yae_face/8289]
+    - [0xF0CC60, databin, wave/yae_face/828A]
+    - [0xF0DC60, databin, wave/yae_face/828B]
+    - [0xF0EC60, databin, wave/yae_face/828C]
+    - [0xF0FC60, databin, wave/yae_face/828D]
+    - [0xF10C60, databin, wave/yae_face/828E]
 
   - name: file_302
     type: code
@@ -3604,7 +3750,18 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_00000000
     subsegments:
-    - [0xF11C60, databin]
+    - [0xF11C60, databin, wave/yae_pic/828F]
+    - [0xF11C90, databin, wave/yae_pic/8290]
+    - [0xF11E30, databin, wave/yae_pic/8291]
+    - [0xF11EF0, databin, wave/yae_pic/8292]
+    - [0xF12880, databin, wave/yae_pic/8293]
+    - [0xF12AF0, databin, wave/yae_pic/8294]
+    - [0xF12F00, databin, wave/yae_pic/8295]
+    - [0xF13620, databin, wave/yae_pic/8296]
+    - [0xF13900, databin, wave/yae_pic/8297]
+    - [0xF13ED0, databin, wave/yae_pic/8298]
+    - [0xF14150, databin, wave/yae_pic/8299]
+    - [0xF141C0, databin, wave/yae_pic/829A]
 
   - name: file_303
     type: code
@@ -3614,7 +3771,7 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_07000000
     subsegments:
-    - [0xF14610, databin]
+    - { start: 0xF14610, type: wave, name: wave/yae_anim, refs: [yae_model] }
 
   - name: file_304
     type: code
@@ -3965,8 +4122,8 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_0A000000
     subsegments:
-    - [0xF57340, databin]
-    - { start: 0xF57CC0, name: file_338, type: bss, vram: 0xA000980 }
+    - { start: 0xF57340, type: wave, name: wave/item_effect }
+    - { start: 0xF57CC0, name: wave/item_effect, type: wavebss, vram: 0xA000980 }
 
   - name: file_385
     type: code
@@ -3988,7 +4145,38 @@ segments:
     overlay: yes
     exclusive_ram_id: ram_00000000
     subsegments:
-    - [0xF58A30, databin]
+    - [0xF58A30, databin, wave/item_effect_pic/829B]
+    - [0xF592B0, databin, wave/item_effect_pic/829C]
+    - [0xF59B00, databin, wave/item_effect_pic/829D]
+    - [0xF5A370, databin, wave/item_effect_pic/829E]
+    - [0xF5A960, databin, wave/item_effect_pic/829F]
+    - [0xF5B0B0, databin, wave/item_effect_pic/82A0]
+    - [0xF5BC80, databin, wave/item_effect_pic/82A1]
+    - [0xF5BF00, databin, wave/item_effect_pic/82A2]
+    - [0xF5C1B0, databin, wave/item_effect_pic/82A3]
+    - [0xF5C470, databin, wave/item_effect_pic/82A4]
+    - [0xF5C780, databin, wave/item_effect_pic/82A5]
+    - [0xF5CDE0, databin, wave/item_effect_pic/82A6]
+    - [0xF5D3E0, databin, wave/item_effect_pic/82A7]
+    - [0xF5D9B0, databin, wave/item_effect_pic/82A8]
+    - [0xF5DF30, databin, wave/item_effect_pic/82A9]
+    - [0xF5E4C0, databin, wave/item_effect_pic/82AA]
+    - [0xF5EAF0, databin, wave/item_effect_pic/82AB]
+    - [0xF5F300, databin, wave/item_effect_pic/82AC]
+    - [0xF5F7A0, databin, wave/item_effect_pic/82AD]
+    - [0xF5FB00, databin, wave/item_effect_pic/82AE]
+    - [0xF60000, databin, wave/item_effect_pic/82AF]
+    - [0xF602B0, databin, wave/item_effect_pic/82B0]
+    - [0xF60720, databin, wave/item_effect_pic/82B1]
+    - [0xF60B50, databin, wave/item_effect_pic/82B2]
+    - [0xF60F20, databin, wave/item_effect_pic/82B3]
+    - [0xF61340, databin, wave/item_effect_pic/82B4]
+    - [0xF617E0, databin, wave/item_effect_pic/82B5]
+    - [0xF61BE0, databin, wave/item_effect_pic/82B6]
+    - [0xF61D40, databin, wave/item_effect_pic/82B7]
+    - [0xF61F30, databin, wave/item_effect_pic/82B8]
+    - [0xF621C0, databin, wave/item_effect_pic/82B9]
+    - [0xF62400, databin, wave/item_effect_pic/82BA]
 
   - name: file_387
     type: code

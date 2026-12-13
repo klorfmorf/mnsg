@@ -4,7 +4,8 @@
 
 void func_80007EA0(unsigned short idx);
 void func_80008068(unsigned char bank, unsigned char entry, unsigned char slot);
-void func_80008330(unsigned char moji, unsigned char bank, unsigned char entry, unsigned char row, unsigned char range);
+void func_80008330(unsigned char moji, unsigned char bank, unsigned char entry, unsigned char row,
+                   unsigned char range);
 
 extern unsigned short *D_80167860[16];
 extern unsigned short *D_801678A0[16];
@@ -89,9 +90,9 @@ int func_80007970(unsigned short *src, unsigned short *dst, unsigned short n)
 
 int func_800079C0(ObjSprite *sprite, unsigned short *data)
 {
-    short           i;
+    short i;
     unsigned short *pal;
-    ObjSpriteTex   *tex;
+    ObjSpriteTex *tex;
 
     pal = g_sys_real.tlut_buffer;
     tex = sprite->textures;
@@ -101,27 +102,28 @@ int func_800079C0(ObjSprite *sprite, unsigned short *data)
     switch (tex->fmt & SPRITE_FMT_SIZE_MASK) {
         case SPRITE_FMT_4B:
             for (i = 0; i < 15; i++, pal += 16) {
-                if (g_sys_real.palette_slot_refs[i] == 0 || data == g_sys_real.palette_slot_srcs[i]) {
+                if (g_sys_real.palette_slot_refs[i] == 0
+                    || data == g_sys_real.palette_slot_srcs[i]) {
                     if (data != g_sys_real.palette_slot_srcs[i]) {
                         func_80007970(data, pal, 16);
                     }
                     g_sys_real.palette_slot_refs[i]++;
                     g_sys_real.palette_slot_srcs[i] = data;
-                    sprite->palette_slot            = i;
-                    sprite->palette                 = data;
+                    sprite->palette_slot = i;
+                    sprite->palette = data;
                     sprite->attr |= SPRITE_ATTR_PALETTE;
                     return 1;
                 }
             }
             g_sys_real.palette_slot_refs[15]++;
             g_sys_real.palette_slot_srcs[15] = data;
-            sprite->palette_slot             = 15;
-            sprite->palette                  = data;
+            sprite->palette_slot = 15;
+            sprite->palette = data;
             return 1;
         case SPRITE_FMT_8B:
             PRINTF(("pal: autoLoadPalW 256 set.\n"));
             sprite->palette_slot = 0;
-            sprite->palette      = data;
+            sprite->palette = data;
             sprite->attr |= SPRITE_ATTR_PALETTE;
             return 1;
     }
@@ -157,7 +159,7 @@ int func_80007B84(ObjSprite *src, ObjSprite *dst)
                 return 1;
             case SPRITE_FMT_8B:
                 dst->palette_slot = src->palette_slot;
-                dst->palette      = src->palette;
+                dst->palette = src->palette;
                 dst->attr |= SPRITE_ATTR_PALETTE;
                 return 1;
         }
@@ -199,7 +201,7 @@ int func_80007C90(ObjSprite *sprite)
 void func_80007D40(unsigned short *src)
 {
     unsigned short *base;
-    short           i;
+    short i;
 
     base = src;
     for (i = 0; i < 16; i++, src += 16) {
@@ -251,7 +253,7 @@ void func_80007ED8(unsigned char bank, unsigned char entry, unsigned char slot, 
 
     PRINTF(("tblPalDefBG(%x,%x,%x,%x);\n", bank, entry, slot, range));
     first = range & 0xF;
-    last  = (range & 0xF0) >> 4;
+    last = (range & 0xF0) >> 4;
     switch (entry) {
         case PAL_ENTRY_CLEAR:
             for (i = first; i <= last; i++) {
@@ -261,11 +263,12 @@ void func_80007ED8(unsigned char bank, unsigned char entry, unsigned char slot, 
         case PAL_ENTRY_KEEP:
             break;
         default:
-            table  = (entry & 0xF0) >> 4;
+            table = (entry & 0xF0) >> 4;
             offset = (entry & 0xF) * 16;
             PRINTF(("(%x, %x);\n", table, offset));
             for (i = first; i <= last; i++) {
-                func_80007970(D_8005B6B0[bank][table] + offset + i, &(&g_sys_real.tlut_buffer[slot * 16])[i], 1);
+                func_80007970(D_8005B6B0[bank][table] + offset + i,
+                              &(&g_sys_real.tlut_buffer[slot * 16])[i], 1);
             }
             break;
     }
@@ -285,7 +288,9 @@ void func_80008068(unsigned char bank, unsigned char entry, unsigned char slot)
         case PAL_ENTRY_KEEP:
             break;
         default:
-            func_80007DA8(&D_8005B6B0[bank][(unsigned char) ((entry & 0xF0) >> 4)][(unsigned char) ((entry & 0xF) * 16)], slot);
+            func_80007DA8(&D_8005B6B0[bank][(unsigned char)((entry & 0xF0) >> 4)]
+                                     [(unsigned char)((entry & 0xF) * 16)],
+                          slot);
             break;
     }
 }
@@ -312,7 +317,8 @@ void func_800081AC(ObjSprite *sprite, unsigned char bank, unsigned char entry)
         case PAL_ENTRY_KEEP:
             break;
         default:
-            func_800079C0(sprite, &D_8005B6B0[bank][(unsigned char) ((entry & 0xF0) >> 4)][(unsigned char) ((entry & 0xF) * 16)]);
+            func_800079C0(sprite, &D_8005B6B0[bank][(unsigned char)((entry & 0xF0) >> 4)]
+                                             [(unsigned char)((entry & 0xF) * 16)]);
             break;
     }
 }
@@ -320,7 +326,8 @@ void func_800081AC(ObjSprite *sprite, unsigned char bank, unsigned char entry)
 void func_80008258(ObjSprite *sprite, unsigned char bank, unsigned char entry)
 {
     sprite->palette_slot = 0;
-    sprite->palette      = &D_8005B6B0[bank][(unsigned char) ((entry & 0xF0) >> 4)][(unsigned char) ((entry & 0xF) * 16)];
+    sprite->palette = &D_8005B6B0[bank][(unsigned char)((entry & 0xF0) >> 4)]
+                                 [(unsigned char)((entry & 0xF) * 16)];
     sprite->attr |= SPRITE_ATTR_PALETTE;
 }
 
@@ -330,14 +337,15 @@ void func_800082B4(unsigned char idx, unsigned short *src, unsigned short n)
     g_sys_real.mojis[idx].palette_src = src;
 }
 
-void func_80008330(unsigned char moji, unsigned char bank, unsigned char entry, unsigned char row, unsigned char range)
+void func_80008330(unsigned char moji, unsigned char bank, unsigned char entry, unsigned char row,
+                   unsigned char range)
 {
     unsigned char i;
     unsigned char first;
     unsigned char last;
 
     first = range & 0xF;
-    last  = (range & 0xF0) >> 4;
+    last = (range & 0xF0) >> 4;
     switch (entry) {
         case PAL_ENTRY_CLEAR:
             for (i = first; i <= last; i++) {
@@ -347,9 +355,12 @@ void func_80008330(unsigned char moji, unsigned char bank, unsigned char entry, 
         case PAL_ENTRY_KEEP:
             break;
         default:
-            g_sys_real.mojis[moji].palette_src = &D_8005B6B0[bank][(unsigned char) ((entry & 0xF0) >> 4)][(unsigned char) ((entry & 0xF) * 16)];
+            g_sys_real.mojis[moji].palette_src =
+                &D_8005B6B0[bank][(unsigned char)((entry & 0xF0) >> 4)]
+                           [(unsigned char)((entry & 0xF) * 16)];
             for (i = first; i <= last; i++) {
-                func_80007970(&g_sys_real.mojis[moji].palette_src[i], &(&g_sys_real.mojis[moji].palette[row * 16])[i], 1);
+                func_80007970(&g_sys_real.mojis[moji].palette_src[i],
+                              &(&g_sys_real.mojis[moji].palette[row * 16])[i], 1);
             }
             break;
     }

@@ -16,7 +16,7 @@
 #include "sys/obj.h"
 #include "sys/string.h"
 #include "sys/gfx_data.h"
-#include "sys/profiler.h"
+#include "sys/gfxstack.h"
 #include "unk.h"
 
 void func_800004AC(void *arg);
@@ -29,7 +29,8 @@ void func_800012FC(void);
 void func_80001328(void);
 void func_80001498(void);
 void func_80001614(void);
-void func_800016E4(OSScTask *task, OSScMsg *msg, unsigned long long *ucode, unsigned long long *ucode_data, int done);
+void func_800016E4(OSScTask *task, OSScMsg *msg, unsigned long long *ucode,
+                   unsigned long long *ucode_data, int done);
 
 // clang-format off
 
@@ -100,12 +101,12 @@ void func_800004AC(void *arg)
 
 void func_80000580(void *arg)
 {
-    OSScClient     client;
-    OSScMsg       *msg   = NULL;
-    unsigned int   delay = 0x300000;
-    int            i;
+    OSScClient client;
+    OSScMsg *msg = NULL;
+    unsigned int delay = 0x300000;
+    int i;
     unsigned char *p;
-    int            retraces;
+    int retraces;
 
     func_80004170();
     PRINTF(("SYSDW = %0x\n", g_sys));
@@ -123,22 +124,25 @@ void func_80000580(void *arg)
     PRINTF(("DEBUG code[%p]-[%p]\n", g_frame_buffers, D_80304000));
 
     if (osTvType == OS_TV_MPAL) {
-        osCreateScheduler(&D_8008A9F0, D_8008ACB0 + 0x2000 / sizeof(unsigned long long), 13, OS_VI_MPAL_LAN1, 1);
+        osCreateScheduler(&D_8008A9F0, D_8008ACB0 + 0x2000 / sizeof(unsigned long long), 13,
+                          OS_VI_MPAL_LAN1, 1);
     } else {
-        osCreateScheduler(&D_8008A9F0, D_8008ACB0 + 0x2000 / sizeof(unsigned long long), 13, OS_VI_NTSC_LAN1, 1);
+        osCreateScheduler(&D_8008A9F0, D_8008ACB0 + 0x2000 / sizeof(unsigned long long), 13,
+                          OS_VI_NTSC_LAN1, 1);
     }
 
-    g_sys->clear_depth_buffer     = 1;
+    g_sys->clear_depth_buffer = 1;
     g_sys->retraces_per_game_step = 2;
-    g_sys->current_graphics_pool  = 0;
-    g_sys->frames_elapsed         = 0;
-    g_sys->current_frame_buffer   = 1;
+    g_sys->current_graphics_pool = 0;
+    g_sys->frames_elapsed = 0;
+    g_sys->current_frame_buffer = 1;
     g_sys->disable_graphics_tasks = 0;
 
     osScAddClient(&D_8008A9F0, &client, &D_8008A888);
     D_8008CCB0 = osScGetCmdQ(&D_8008A9F0);
 
-    osViSetSpecialFeatures(OS_VI_GAMMA_OFF | OS_VI_GAMMA_DITHER_OFF | OS_VI_DIVOT_ON | OS_VI_DITHER_FILTER_ON);
+    osViSetSpecialFeatures(OS_VI_GAMMA_OFF | OS_VI_GAMMA_DITHER_OFF | OS_VI_DIVOT_ON
+                           | OS_VI_DITHER_FILTER_ON);
 
     func_800049D0();
 
@@ -158,18 +162,18 @@ wait:
     PRINTF(("SOUND 2\n"));
 
     g_sys_real.is_controller_pak_connected = func_800231E0();
-    if (g_sys_real.is_controller_pak_connected != 0 || func_800232EC() != 0 || func_80023410() != 0 ||
-        func_80023480() != 0 || func_80023560(D_8015CC18) != 0) {
+    if (g_sys_real.is_controller_pak_connected != 0 || func_800232EC() != 0 || func_80023410() != 0
+        || func_80023480() != 0 || func_80023560(D_8015CC18) != 0) {
         p = D_8015CC18;
         i = 0;
-        while (i < (int) sizeof(ContPakHeader)) {
+        while (i < (int)sizeof(ContPakHeader)) {
             *p++ = 0;
             i++;
         }
     }
 
     while (1) {
-        osRecvMesg(&D_8008A888, (OSMesg *) &msg, OS_MESG_BLOCK);
+        osRecvMesg(&D_8008A888, (OSMesg *)&msg, OS_MESG_BLOCK);
 
         switch (msg->type) {
             case 0:
@@ -178,7 +182,7 @@ wait:
             case OS_SC_RETRACE_MSG:
                 g_sys_real.retrace_count++;
 
-                retraces   = D_800548DC;
+                retraces = D_800548DC;
                 D_800548DC = retraces + 1;
 
                 if (D_800548EC == 0) {
@@ -213,11 +217,11 @@ void func_8000098C(void)
     OSScTask *task;
 
     if (g_sys->disable_graphics_tasks == 0 && D_800548E4 != 0) {
-        task               = &D_8008A920[g_sys->current_graphics_pool];
+        task = &D_8008A920[g_sys->current_graphics_pool];
         task->frame_buffer = g_frame_buffers[g_sys->current_frame_buffer];
-        D_800548D8         = 1;
-        D_800548E4         = 0;
-        D_800548DC         = 0;
+        D_800548D8 = 1;
+        D_800548E4 = 0;
+        D_800548DC = 0;
         g_sys->current_graphics_pool ^= 1;
         g_sys->frames_elapsed++;
         g_sys->current_frame_buffer++;
@@ -237,7 +241,7 @@ void func_80000AD8(void *arg)
         D_800548E8 = 1;
         D_800548E0 = 1;
         osContStartReadData(&D_80167170);
-        g_sys_glistp = (Gfx *) &g_sys->graphics_buffer[g_sys->current_graphics_pool];
+        g_sys_glistp = (Gfx *)&g_sys->graphics_buffer[g_sys->current_graphics_pool];
         func_800011A0();
         func_800012FC();
         if (g_sys->clear_depth_buffer != 0) {
@@ -283,29 +287,37 @@ void func_80000D00(void)
             if (D_800548F4 == 0) {
                 switch (g_sys->current_frame_buffer) {
                     case 0:
-                        func_80004208(g_frame_buffers[0], g_frame_buffers[1], sizeof(g_frame_buffers[0]));
-                        func_80004208(g_frame_buffers[0], g_frame_buffers[2], sizeof(g_frame_buffers[0]));
+                        func_80004208(g_frame_buffers[0], g_frame_buffers[1],
+                                      sizeof(g_frame_buffers[0]));
+                        func_80004208(g_frame_buffers[0], g_frame_buffers[2],
+                                      sizeof(g_frame_buffers[0]));
                         break;
                     case 1:
-                        func_80004208(g_frame_buffers[1], g_frame_buffers[0], sizeof(g_frame_buffers[0]));
-                        func_80004208(g_frame_buffers[1], g_frame_buffers[2], sizeof(g_frame_buffers[0]));
+                        func_80004208(g_frame_buffers[1], g_frame_buffers[0],
+                                      sizeof(g_frame_buffers[0]));
+                        func_80004208(g_frame_buffers[1], g_frame_buffers[2],
+                                      sizeof(g_frame_buffers[0]));
                         break;
                     case 2:
-                        func_80004208(g_frame_buffers[2], g_frame_buffers[0], sizeof(g_frame_buffers[0]));
-                        func_80004208(g_frame_buffers[2], g_frame_buffers[1], sizeof(g_frame_buffers[0]));
+                        func_80004208(g_frame_buffers[2], g_frame_buffers[0],
+                                      sizeof(g_frame_buffers[0]));
+                        func_80004208(g_frame_buffers[2], g_frame_buffers[1],
+                                      sizeof(g_frame_buffers[0]));
                         break;
                 }
             }
             D_800548F4++;
-            g_sys_glistp = (Gfx *) &g_sys->graphics_buffer[g_sys->current_graphics_pool];
+            g_sys_glistp = (Gfx *)&g_sys->graphics_buffer[g_sys->current_graphics_pool];
             func_800011A0();
             func_800012FC();
             gDPSetScissor(g_sys_glistp++, G_SC_NON_INTERLACE, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
             gDPPipeSync(g_sys_glistp++);
             gDPSetCycleType(g_sys_glistp++, G_CYC_FILL);
-            gDPSetColorImage(g_sys_glistp++, G_IM_FMT_RGBA, g_sys->frame_buffer_bits_per_pixel, SCREEN_WIDTH,
-                OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->current_frame_buffer]));
-            gDPSetFillColor(g_sys_glistp++, GPACK_RGBA5551(0, 0, 0, 1) << 16 | GPACK_RGBA5551(0, 0, 0, 1));
+            gDPSetColorImage(g_sys_glistp++, G_IM_FMT_RGBA, g_sys->frame_buffer_bits_per_pixel,
+                             SCREEN_WIDTH,
+                             OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->current_frame_buffer]));
+            gDPSetFillColor(g_sys_glistp++,
+                            GPACK_RGBA5551(0, 0, 0, 1) << 16 | GPACK_RGBA5551(0, 0, 0, 1));
             x = D_800548F4 * 10;
             if (x >= SCREEN_WIDTH / 2) {
                 x = SCREEN_WIDTH / 2;
@@ -340,9 +352,9 @@ void func_80000D00(void)
         if (D_800548F4 == 17) {
             osViSetYScale(1.0f);
             func_80038BC8(1);
-            g_sys->fill_color_red   = 0;
+            g_sys->fill_color_red = 0;
             g_sys->fill_color_green = 0;
-            g_sys->fill_color_blue  = 0;
+            g_sys->fill_color_blue = 0;
             if (func_80037B10(0) == 0) {
                 func_80037C20(0, 2, 0);
             }
@@ -355,7 +367,8 @@ void func_800011A0(void)
     gSPSegment(g_sys_glistp++, 0, 0);
     gSPSegment(g_sys_glistp++, 1, D_2D1800);
     gSPSegment(g_sys_glistp++, 2, OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->current_frame_buffer]));
-    gSPSegment(g_sys_glistp++, 4, OS_K0_TO_PHYSICAL(&g_sys->graphics_buffer[g_sys->current_graphics_pool]));
+    gSPSegment(g_sys_glistp++, 4,
+               OS_K0_TO_PHYSICAL(&g_sys->graphics_buffer[g_sys->current_graphics_pool]));
     gSPSegment(g_sys_glistp++, 5, D_301000);
     gSPSegment(g_sys_glistp++, 6, 0x325800);
     gSPSegment(g_sys_glistp++, 9, 0x325800);
@@ -372,14 +385,16 @@ void func_80001328(void)
 
     gDPFullSync(g_sys_glistp++);
     gSPEndDisplayList(g_sys_glistp++);
-    osWritebackDCache(&g_sys->graphics_buffer[g_sys->current_graphics_pool], sizeof(GraphBuf));
-    task                          = &D_8008A920[g_sys->current_graphics_pool];
-    task->list.t.data_ptr         = (unsigned long long *) &g_sys->graphics_buffer[g_sys->current_graphics_pool];
-    task->list.t.data_size        = (g_sys_glistp - (Gfx *) &g_sys->graphics_buffer[g_sys->current_graphics_pool]) * sizeof(Gfx);
-    task->list.t.ucode_boot_size  = (unsigned int) D_80052680 - (unsigned int) D_800525B0;
-    task->list.t.output_buff      = D_8015DDF0;
-    task->list.t.output_buff_size = (unsigned long long *) ((unsigned int) D_8015DDF0 + 0x2380);
-    task->flags                   = OS_SC_NEEDS_RDP | OS_SC_NEEDS_RSP | OS_SC_LAST_TASK | OS_SC_SWAPBUFFER;
+    osWritebackDCache(&g_sys->graphics_buffer[g_sys->current_graphics_pool], sizeof(Dynamic));
+    task = &D_8008A920[g_sys->current_graphics_pool];
+    task->list.t.data_ptr =
+        (unsigned long long *)&g_sys->graphics_buffer[g_sys->current_graphics_pool];
+    task->list.t.data_size =
+        (g_sys_glistp - (Gfx *)&g_sys->graphics_buffer[g_sys->current_graphics_pool]) * sizeof(Gfx);
+    task->list.t.ucode_boot_size = (unsigned int)D_80052680 - (unsigned int)D_800525B0;
+    task->list.t.output_buff = D_8015DDF0;
+    task->list.t.output_buff_size = (unsigned long long *)((unsigned int)D_8015DDF0 + 0x2380);
+    task->flags = OS_SC_NEEDS_RDP | OS_SC_NEEDS_RSP | OS_SC_LAST_TASK | OS_SC_SWAPBUFFER;
     D_800548E4++;
     if (D_800548D8 == 0) {
         func_8000098C();
@@ -390,11 +405,14 @@ void func_80001498(void)
 {
     gDPPipeSync(g_sys_glistp++);
     gDPSetCycleType(g_sys_glistp++, G_CYC_FILL);
-    gDPSetColorImage(g_sys_glistp++, G_IM_FMT_RGBA, g_sys->frame_buffer_bits_per_pixel, SCREEN_WIDTH,
-        OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->current_frame_buffer]));
+    gDPSetColorImage(g_sys_glistp++, G_IM_FMT_RGBA, g_sys->frame_buffer_bits_per_pixel,
+                     SCREEN_WIDTH, OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->current_frame_buffer]));
     gDPSetFillColor(g_sys_glistp++,
-        GPACK_RGBA5551(g_sys->fill_color_red, g_sys->fill_color_green, g_sys->fill_color_blue, g_sys->fill_color_alpha) << 16 |
-            GPACK_RGBA5551(g_sys->fill_color_red, g_sys->fill_color_green, g_sys->fill_color_blue, g_sys->fill_color_alpha));
+                    GPACK_RGBA5551(g_sys->fill_color_red, g_sys->fill_color_green,
+                                   g_sys->fill_color_blue, g_sys->fill_color_alpha)
+                            << 16
+                        | GPACK_RGBA5551(g_sys->fill_color_red, g_sys->fill_color_green,
+                                         g_sys->fill_color_blue, g_sys->fill_color_alpha));
     gDPFillRectangle(g_sys_glistp++, 0, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
     gDPPipeSync(g_sys_glistp++);
     gDPSetCycleType(g_sys_glistp++, G_CYC_1CYCLE);
@@ -408,8 +426,8 @@ void func_80001614(void)
 void func_80001640(unsigned int rom, void *dst, int size)
 {
     unsigned short i = 0x1000;
-    OSIoMesg       io;
-    OSMesg         msg = NULL;
+    OSIoMesg io;
+    OSMesg msg = NULL;
 
     osInvalDCache(dst, size);
     osInvalICache(dst, size);
@@ -419,33 +437,34 @@ void func_80001640(unsigned int rom, void *dst, int size)
     }
 }
 
-void func_800016E4(OSScTask *task, OSScMsg *msg, unsigned long long *ucode, unsigned long long *ucode_data, int done)
+void func_800016E4(OSScTask *task, OSScMsg *msg, unsigned long long *ucode,
+                   unsigned long long *ucode_data, int done)
 {
     int i;
 
     for (i = 0; i != 2; i++) {
-        task->frame_buffer            = g_frame_buffers[i];
-        task->next                    = NULL;
-        task->state                   = 0;
-        task->flags                   = 0;
-        task->list.t.type             = M_GFXTASK;
-        task->list.t.flags            = OS_TASK_DP_WAIT;
-        task->list.t.ucode_boot       = D_800525B0;
-        task->list.t.ucode_boot_size  = 0;
-        task->list.t.ucode            = ucode;
-        task->list.t.ucode_size       = SP_UCODE_SIZE;
-        task->list.t.ucode_data       = ucode_data;
-        task->list.t.ucode_data_size  = SP_UCODE_DATA_SIZE;
-        task->list.t.dram_stack       = D_80167450;
-        task->list.t.dram_stack_size  = SP_DRAM_STACK_SIZE8;
-        task->list.t.output_buff      = D_8015DDF0;
+        task->frame_buffer = g_frame_buffers[i];
+        task->next = NULL;
+        task->state = 0;
+        task->flags = 0;
+        task->list.t.type = M_GFXTASK;
+        task->list.t.flags = OS_TASK_DP_WAIT;
+        task->list.t.ucode_boot = D_800525B0;
+        task->list.t.ucode_boot_size = 0;
+        task->list.t.ucode = ucode;
+        task->list.t.ucode_size = SP_UCODE_SIZE;
+        task->list.t.ucode_data = ucode_data;
+        task->list.t.ucode_data_size = SP_UCODE_DATA_SIZE;
+        task->list.t.dram_stack = D_80167450;
+        task->list.t.dram_stack_size = SP_DRAM_STACK_SIZE8;
+        task->list.t.output_buff = D_8015DDF0;
         task->list.t.output_buff_size = NULL;
-        task->list.t.data_ptr         = NULL;
-        task->list.t.data_size        = 0;
-        task->list.t.yield_data_ptr   = D_8015CDF0;
-        task->list.t.yield_data_size  = OS_YIELD_DATA_SIZE;
-        task->msgQ                    = &D_8008A888;
-        task->msg                     = &msg[i];
+        task->list.t.data_ptr = NULL;
+        task->list.t.data_size = 0;
+        task->list.t.yield_data_ptr = D_8015CDF0;
+        task->list.t.yield_data_size = OS_YIELD_DATA_SIZE;
+        task->msgQ = &D_8008A888;
+        task->msg = &msg[i];
         task++;
     }
     if (done) {

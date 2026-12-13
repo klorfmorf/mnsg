@@ -1,0 +1,4 @@
+// Wave 198 (0xC6)
+g_stage_douchu_36_dl = 0x08002960; // type:dl
+g_stage_douchu_36_planes = 0x08003280; // type:planes
+g_stage_douchu_36_tree = 0x080047D4; // type:tree

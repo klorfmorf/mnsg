@@ -9,4 +9,4 @@ void bitInit(unsigned char *arg0);
 int bitRead(int n);
 #endif
 
-#endif // BIT_H
+#endif  // BIT_H

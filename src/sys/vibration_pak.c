@@ -16,8 +16,8 @@ VibrationPak D_8016DAF0[4];
 void func_800379D0(void)
 {
     VibrationPak *pak;
-    int           i;
-    int           state;
+    int i;
+    int state;
 
     if (g_sys_real.demo_mode == 0) {
         pak = D_8016DAF0;
@@ -56,9 +56,9 @@ int func_80037B10(int arg)
 {
     VibrationPak *pak = &D_8016DAF0[arg];
 
-    pak->status   = func_80037B78(arg);
+    pak->status = func_80037B78(arg);
     pak->duration = 30;
-    pak->state    = 0;
+    pak->state = 0;
     return pak->status;
 }
 
@@ -71,7 +71,7 @@ int func_80037B78(int arg0)
 {
     VibrationPak *pak;
 
-    pak         = &D_8016DAF0[arg0];
+    pak = &D_8016DAF0[arg0];
     pak->status = osMotorInit(&D_80167170, &D_801671F0[arg0], arg0);
     if (pak->status != 0) {
         pak->active = 0;
@@ -93,11 +93,11 @@ int func_80037C20(int a, int b, int c)
 
     switch (b) {
         case 1:
-            p          = &D_8016DAF0[a];
-            p->timer   = p->duration;
-            p->state   = 1;
+            p = &D_8016DAF0[a];
+            p->timer = p->duration;
+            p->state = 1;
             p->pattern = c;
-            p->bit     = 31;
+            p->bit = 31;
             break;
         case 0:
         case 2:
@@ -121,10 +121,10 @@ int func_80037CB0(int port, int on)
     VibrationPak *pak;
 
     if (on) {
-        pak         = &D_8016DAF0[port];
+        pak = &D_8016DAF0[port];
         pak->status = osMotorStart(&D_801671F0[port]);
     } else {
-        pak         = &D_8016DAF0[port];
+        pak = &D_8016DAF0[port];
         pak->status = osMotorStop(&D_801671F0[port]);
     }
     if (pak->status == 0) {

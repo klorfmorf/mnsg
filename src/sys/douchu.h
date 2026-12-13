@@ -10,4 +10,4 @@ void func_800206D4(void);
 void func_800206FC(void);
 void func_80020724(Task *task, Obj *obj);
 
-#endif // DOUCHU_H
+#endif  // DOUCHU_H

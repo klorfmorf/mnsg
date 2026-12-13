@@ -6,4 +6,4 @@
 
 unsigned char *func_80005394(unsigned int rom, unsigned char *dst, int size);
 
-#endif // ROM_DECODE_H
+#endif  // ROM_DECODE_H

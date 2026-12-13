@@ -7,4 +7,4 @@
 void func_80020730(void);
 void func_800214E4(void);
 
-#endif // STAGE_SELECT_H
+#endif  // STAGE_SELECT_H

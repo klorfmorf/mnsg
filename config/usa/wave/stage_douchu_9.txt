@@ -1,0 +1,4 @@
+// Wave 171 (0xAB)
+g_stage_douchu_9_dl = 0x08000420; // type:dl
+g_stage_douchu_9_planes = 0x080006B0; // type:planes
+g_stage_douchu_9_tree = 0x08000C28; // type:tree

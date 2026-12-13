@@ -1,0 +1,4 @@
+// Wave 144 (0x90)
+g_stage_siro_73_dl = 0x08002528; // type:dl
+g_stage_siro_73_planes = 0x080030C0; // type:planes
+g_stage_siro_73_tree = 0x080049FC; // type:tree

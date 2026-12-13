@@ -19,6 +19,17 @@ extern Gfx D_8006D898[];
 extern Gfx D_8006D920[];
 extern Gfx D_8006D9F0[];
 extern Gfx D_8006DA80[];
+extern Gfx D_8006DB10[];
+extern Gfx D_8006DB30[];
+extern Gfx D_8006DB50[];
+extern Gfx D_8006DB90[];
+extern Gfx D_8006DBB0[];
+extern Gfx D_8006DBD0[];
+extern Gfx D_8006DBF0[];
+extern Gfx D_8006DC10[];
+extern Gfx D_8006DC30[];
+extern Gfx D_8006DC50[];
+extern Gfx D_8006DC70[];
 extern Gfx D_8006DDE8[];
 extern Gfx D_8006DEE0[];
 extern Gfx D_8006DF28[];
@@ -36,7 +47,8 @@ extern Gfx D_8006E028[];
 extern Gfx D_8006E030[];
 extern Gfx D_8006E0F0[];
 extern Gfx D_8006E0F8[];
+extern Gfx D_8006E110[];
 extern Gfx D_8006E170[];
 extern Gfx D_8006E1C8[];
 
-#endif // GFX_DATA_H
+#endif  // GFX_DATA_H

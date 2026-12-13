@@ -1,0 +1,4 @@
+// Wave 237 (0xED)
+g_stage_machi_29_dl = 0x08003630; // type:dl
+g_stage_machi_29_planes = 0x08004790; // type:planes
+g_stage_machi_29_tree = 0x080064DC; // type:tree

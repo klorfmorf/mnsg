@@ -1,0 +1,10 @@
+// Wave 284 (0x11C)
+g_stage_siro_184_dl = 0x08003D68; // type:dl
+g_stage_siro_185_dl = 0x08007220; // type:dl
+g_stage_siro_186_dl = 0x0800AD20; // type:dl
+g_stage_siro_184_planes = 0x0800BA30; // type:planes
+g_stage_siro_184_tree = 0x0800D3F8; // type:tree
+g_stage_siro_185_planes = 0x0800FED0; // type:planes
+g_stage_siro_185_tree = 0x08011014; // type:tree
+g_stage_siro_186_planes = 0x08012D50; // type:planes
+g_stage_siro_186_tree = 0x08013D18; // type:tree

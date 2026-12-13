@@ -1,0 +1,4 @@
+// Wave 265 (0x109)
+g_stage_siro_113_dl = 0x08001750; // type:dl
+g_stage_siro_113_planes = 0x08002000; // type:planes
+g_stage_siro_113_tree = 0x0800307C; // type:tree

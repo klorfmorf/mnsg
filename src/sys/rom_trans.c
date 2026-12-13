@@ -159,7 +159,7 @@ int D_80054ACC[(LOAD_FILE_MAX - 1) * 2] = {
     0x0A000000, 0x0A025A00,
     0x0A000000, 0x0A025A00,
     0x0A000000, 0x0A025A00,
-    0x0A000000, 0x0A016000,
+    FILE_BSS_START(file_127), FILE_BSS_END(file_127),
     FILE_RAM_START(file_128), FILE_RAM_END(file_128),
     FILE_RAM_START(file_129), FILE_RAM_END(file_129),
     FILE_RAM_START(file_130), FILE_RAM_END(file_130),
@@ -1686,13 +1686,13 @@ LoadRomTable D_800573C8 = {
 
 int func_80001C00(unsigned int id, int addr)
 {
-    char         busy;
-    int          rom;
+    char busy;
+    int rom;
     unsigned int size;
-    char        *p;
-    int          end;
+    char *p;
+    int end;
 
-    p = (char *) addr;
+    p = (char *)addr;
 
     if (id >= LOAD_FILE_MAX) {
         PRINTF(("can't Read romUnpress NO [%d] over _ENDSIZESegmentRomNo\n", id));
@@ -1700,29 +1700,29 @@ int func_80001C00(unsigned int id, int addr)
     }
 
     if (id != 0) {
-        rom  = LOAD_ROM_START(id);
+        rom = LOAD_ROM_START(id);
         size = LOAD_ROM_END(id) - rom;
-        end  = LOAD_VRAM_END(id) - LOAD_VRAM_START(id) + addr;
+        end = LOAD_VRAM_END(id) - LOAD_VRAM_START(id) + addr;
 
-        busy       = D_8015C5D4;
+        busy = D_8015C5D4;
         D_8015C5D4 = 1;
 
         if (size != 0) {
             if (!(D_800573C8.offsets[id - 1] & LOAD_ROM_COMPRESSED)) {
                 func_80001640(D_800573C8.offsets[id - 1], addr, (size + 1) & ~1);
-                p = (char *) addr + ((size + 1) & ~1);
+                p = (char *)addr + ((size + 1) & ~1);
             } else {
-                p = (char *) func_80005394(rom, addr, LOAD_ROM_END(id) - rom);
+                p = (char *)func_80005394(rom, addr, LOAD_ROM_END(id) - rom);
             }
         }
 
         D_8015C5D4 = busy;
 
-        while ((unsigned int) p < (unsigned int) end) {
+        while ((unsigned int)p < (unsigned int)end) {
             *p++ = 0;
         }
 
-        osWritebackDCache((void *) addr, end - addr);
+        osWritebackDCache((void *)addr, end - addr);
 
         return end;
     }
@@ -1730,9 +1730,12 @@ int func_80001C00(unsigned int id, int addr)
     return 0;
 }
 
+// clang-format off
 int func_80001D68(unsigned short id) { return D_800573C8.offsets[id - 1] & LOAD_ROM_MASK; }
 
 int func_80001D94(unsigned short id) { return D_800573C8.offsets[id] & LOAD_ROM_MASK & LOAD_ROM_MASK; }
+
+// clang-format on
 
 int func_80001DC0(unsigned int id)
 {
@@ -1780,29 +1783,26 @@ int func_80001EB0(unsigned int id, int addr)
     int offset;
     int page_index;
 
-    offset     = 0;
+    offset = 0;
     page_index = 0;
     addr &= 0x3FFFFFFF;
 
     if (func_80001DF4(id) != 0) {
         if (id != 0) {
-            vaddr      = LOAD_VRAM_START(id);
+            vaddr = LOAD_VRAM_START(id);
             page_count = LOAD_VRAM_END(id) - vaddr;
-            page_count = (unsigned int) page_count >> 13;
+            page_count = (unsigned int)page_count >> 13;
         } else {
             page_count = 31;
-            vaddr      = 0x07000000;
+            vaddr = 0x07000000;
         }
 
         while (page_index <= page_count) {
-            if ((unsigned int) (addr + offset) != g_sys->tlb_physical_addresses[page_index]) {
+            if ((unsigned int)(addr + offset) != g_sys->tlb_physical_addresses[page_index]) {
                 g_sys->tlb_physical_addresses[page_index] = addr + offset;
-                osMapTLB(page_index,
-                    OS_PM_4K,
-                    (void *) (vaddr + offset),
-                    g_sys->tlb_physical_addresses[page_index],
-                    g_sys->tlb_physical_addresses[page_index] + 0x1000,
-                    -1);
+                osMapTLB(page_index, OS_PM_4K, (void *)(vaddr + offset),
+                         g_sys->tlb_physical_addresses[page_index],
+                         g_sys->tlb_physical_addresses[page_index] + 0x1000, -1);
             }
 
             offset += 0x2000;

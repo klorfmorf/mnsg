@@ -1,0 +1,4 @@
+// Wave 187 (0xBB)
+g_stage_douchu_25_dl = 0x08005728; // type:dl
+g_stage_douchu_25_planes = 0x080069F0; // type:planes
+g_stage_douchu_25_tree = 0x080093F8; // type:tree

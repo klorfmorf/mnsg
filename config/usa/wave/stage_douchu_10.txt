@@ -1,0 +1,5 @@
+// Wave 172 (0xAC)
+g_stage_douchu_10_dl = 0x08001908; // type:dl
+g_stage_douchu_10_extra_dl = 0x080021F0; // type:dl
+g_stage_douchu_10_planes = 0x08002200; // type:planes
+g_stage_douchu_10_tree = 0x08003FB0; // type:tree

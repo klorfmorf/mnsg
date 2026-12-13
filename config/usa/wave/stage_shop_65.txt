@@ -1,0 +1,13 @@
+// Wave 253 (0xFD)
+g_stage_shop_65_dl = 0x08001CB8; // type:dl
+g_stage_shop_66_dl = 0x080045B0; // type:dl
+g_stage_shop_67_dl = 0x08007618; // type:dl
+g_stage_shop_68_dl = 0x08009F28; // type:dl
+g_stage_shop_65_planes = 0x0800AAC0; // type:planes
+g_stage_shop_65_tree = 0x0800B2B8; // type:tree
+g_stage_shop_66_planes = 0x0800BCA0; // type:planes
+g_stage_shop_66_tree = 0x0800C358; // type:tree
+g_stage_shop_67_planes = 0x0800CBE0; // type:planes
+g_stage_shop_67_tree = 0x0800D694; // type:tree
+g_stage_shop_68_planes = 0x0800E4C0; // type:planes
+g_stage_shop_68_tree = 0x0800EC68; // type:tree

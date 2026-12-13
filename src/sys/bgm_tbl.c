@@ -5,7 +5,6 @@
 
 // <<<<< data >>>>>
 
-// The count of sequences belong to a group
 unsigned char D_8006F130[8] = {
     0x02, // Group 1
     0x03, // Group 2
@@ -17,7 +16,6 @@ unsigned char D_8006F130[8] = {
     0x00, // Group 8
 };
 
-// The sequences belonging to a group
 unsigned char D_8006F138[5][4] = {
     0x1A, 0x1B, 0x00, 0x00, // Group 1
     0x40, 0x41, 0x42, 0x00, // Group 2

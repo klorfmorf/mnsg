@@ -3,8 +3,8 @@
 #include "sys/stage.h"
 #include "sys/step.h"
 #include "sys/sys.h"
-#include "douchu/5B6060.h"
-#include "douchu/587B50.h"
+#include "douchu/stage_sub.h"
+#include "douchu/pl_init.h"
 #include "unk.h"
 
 // clang-format off
@@ -69,20 +69,20 @@ void func_800370B0(void)
 
 void func_800370E8(void)
 {
-    g_sys->entry.x      = D_801FC60C_5B851C->tx;
-    g_sys->entry.y      = D_801FC60C_5B851C->ty;
-    g_sys->entry.z      = D_801FC60C_5B851C->tz;
-    g_sys->entry.facing = PLAYER_WORK(D_801FC604_5B8514)->angle;
-    func_801FA4FC_5B640C(0x1E0, 0, 25, 0, 0, 1);
+    g_sys->entry.x = g_pl_init_player_head->tx;
+    g_sys->entry.y = g_pl_init_player_head->ty;
+    g_sys->entry.z = g_pl_init_player_head->tz;
+    g_sys->entry.facing = g_pl_init_player->Pangle;
+    stage_sub_set_start_position(0x1E0, 0, 25, 0, 0, 1);
 }
 
 void func_800371B4(void)
 {
-    g_sys->entry.x      = D_801FC60C_5B851C->tx;
-    g_sys->entry.y      = D_801FC60C_5B851C->ty;
-    g_sys->entry.z      = D_801FC60C_5B851C->tz;
-    g_sys->entry.facing = PLAYER_WORK(D_801FC604_5B8514)->angle;
-    func_801FA4FC_5B640C(0x1E2, -213, 0, -357, 0x60, 1);
+    g_sys->entry.x = g_pl_init_player_head->tx;
+    g_sys->entry.y = g_pl_init_player_head->ty;
+    g_sys->entry.z = g_pl_init_player_head->tz;
+    g_sys->entry.facing = g_pl_init_player->Pangle;
+    stage_sub_set_start_position(0x1E2, -213, 0, -357, 0x60, 1);
 }
 
 int func_80037284(void)
@@ -91,25 +91,25 @@ int func_80037284(void)
         return 0;
     }
     g_sys->stage_change_flags = 0x80;
-    g_sys->next_stage_id      = 0x226;
+    g_sys->next_stage_id = 0x226;
     return 1;
 }
 
 void func_800372E8(void)
 {
     g_sys->stage_change_flags = 0x80;
-    g_sys->next_stage_id      = 0x226;
+    g_sys->next_stage_id = 0x226;
 }
 
 void func_8003731C(unsigned char index)
 {
     EntryPoint *params = &D_8006D410[index];
 
-    g_sys->next_stage_id              = params->stage_id;
-    g_sys->next_entry.x               = params->x;
-    g_sys->next_entry.y               = params->y;
-    g_sys->next_entry.z               = params->z;
-    g_sys->next_entry.facing          = params->player_yaw;
+    g_sys->next_stage_id = params->stage_id;
+    g_sys->next_entry.x = params->x;
+    g_sys->next_entry.y = params->y;
+    g_sys->next_entry.z = params->z;
+    g_sys->next_entry.facing = params->player_yaw;
     g_sys->next_entry.camera_yaw_step = params->camera_yaw;
     func_80003728(GAME_STEP_WARP_NEXT);
 }
@@ -123,7 +123,7 @@ void func_800373DC(void)
 void func_80037414(void)
 {
     g_sys->stage_change_flags = 0x80;
-    g_sys->next_stage_id      = 0x221;
+    g_sys->next_stage_id = 0x221;
 }
 
 void func_80037448(void)
@@ -135,7 +135,7 @@ void func_80037448(void)
 void func_80037470(unsigned char index)
 {
     g_sys->stage_change_flags = 0x80;
-    g_sys->next_stage_id      = index + 0x239;
+    g_sys->next_stage_id = index + 0x239;
 }
 
 void func_800374AC(unsigned char index)
@@ -159,28 +159,28 @@ void func_80037548(void)
     func_80003728(GAME_STEP_WARP_NEXT);
     if (g_sys->intended_stage_group == 4) {
         D_8015C608.bomber_reached[g_sys->intended_stage_group_index] = 1;
-        g_sys->next_stage_id                                         = g_sys->intended_stage_group_index + 0x221;
+        g_sys->next_stage_id = g_sys->intended_stage_group_index + 0x221;
     } else {
         D_8015C608.stage_reached[g_sys->intended_stage_group_index] = 1;
         switch (g_sys->intended_stage_group_index) {
             case 0:
                 break;
             case 1:
-                g_sys_real.next_stage_id              = 0x132;
+                g_sys_real.next_stage_id = 0x132;
                 g_sys_real.next_entry.camera_yaw_step = 0;
-                g_sys_real.next_entry.x               = 0x6C4;
-                g_sys_real.next_entry.y               = 0x1B2;
-                g_sys_real.next_entry.z               = 5;
-                g_sys_real.next_entry.facing          = ANGLE_HALF;
+                g_sys_real.next_entry.x = 0x6C4;
+                g_sys_real.next_entry.y = 0x1B2;
+                g_sys_real.next_entry.z = 5;
+                g_sys_real.next_entry.facing = ANGLE_HALF;
                 break;
             case 2:
-                g_sys_real.bgm                        = 0x49;
-                g_sys_real.next_stage_id              = 0x14D;
+                g_sys_real.bgm = 0x49;
+                g_sys_real.next_stage_id = 0x14D;
                 g_sys_real.next_entry.camera_yaw_step = 0;
-                g_sys_real.next_entry.x               = 0xE1;
-                g_sys_real.next_entry.y               = 0x202;
-                g_sys_real.next_entry.z               = -0x1F3;
-                g_sys_real.next_entry.facing          = ANGLE_HALF;
+                g_sys_real.next_entry.x = 0xE1;
+                g_sys_real.next_entry.y = 0x202;
+                g_sys_real.next_entry.z = -0x1F3;
+                g_sys_real.next_entry.facing = ANGLE_HALF;
                 break;
             case 3:
                 break;

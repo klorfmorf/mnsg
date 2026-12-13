@@ -9,4 +9,4 @@ void func_8000AA00(ObjLayer *layer);
 void func_8000AAE8(ObjLayer *layer);
 void func_8000AB74(void);
 
-#endif // OBJ_SORT_H
+#endif  // OBJ_SORT_H

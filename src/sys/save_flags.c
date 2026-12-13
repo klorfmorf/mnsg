@@ -19,7 +19,7 @@ void func_80023DF0(int index)
     unsigned char mask;
 
     byte = index / 8;
-    bit  = index % 8;
+    bit = index % 8;
     mask = 1 << bit;
     D_80168E90[byte] |= mask;
 }
@@ -31,7 +31,7 @@ void func_80023E40(int index)
     unsigned char mask;
 
     byte = index / 8;
-    bit  = index % 8;
+    bit = index % 8;
     mask = 1 << bit;
     D_80168E90[byte] &= ~mask;
 }
@@ -43,7 +43,7 @@ unsigned char func_80023E94(int index)
     unsigned char mask;
 
     byte = index / 8;
-    bit  = index % 8;
+    bit = index % 8;
     mask = 1 << bit;
     return D_80168E90[byte] & mask;
 }
@@ -64,7 +64,7 @@ void func_80023F14(int index)
     unsigned char mask;
 
     byte = index / 8;
-    bit  = index % 8;
+    bit = index % 8;
     mask = 1 << bit;
     D_80168EF8[byte] |= mask;
 }
@@ -76,7 +76,7 @@ void func_80023F64(int index)
     unsigned char mask;
 
     byte = index / 8;
-    bit  = index % 8;
+    bit = index % 8;
     mask = 1 << bit;
     D_80168EF8[byte] &= ~mask;
 }
@@ -88,7 +88,7 @@ unsigned char func_80023FB8(int index)
     unsigned char mask;
 
     byte = index / 8;
-    bit  = index % 8;
+    bit = index % 8;
     mask = 1 << bit;
     return D_80168EF8[byte] & mask;
 }
@@ -109,7 +109,7 @@ void func_80024038(int index)
     unsigned char mask;
 
     byte = index / 8;
-    bit  = index % 8;
+    bit = index % 8;
     mask = 1 << bit;
     D_8015C608.flags[byte] |= mask;
 }
@@ -121,7 +121,7 @@ void func_80024088(int index)
     unsigned char mask;
 
     byte = index / 8;
-    bit  = index % 8;
+    bit = index % 8;
     mask = 1 << bit;
     D_8015C608.flags[byte] &= ~mask;
 }
@@ -133,7 +133,7 @@ unsigned char func_800240DC(int index)
     unsigned char mask;
 
     byte = index / 8;
-    bit  = index % 8;
+    bit = index % 8;
     mask = 1 << bit;
     return D_8015C608.flags[byte] & mask;
 }

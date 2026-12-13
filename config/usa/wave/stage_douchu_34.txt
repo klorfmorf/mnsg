@@ -1,0 +1,4 @@
+// Wave 196 (0xC4)
+g_stage_douchu_34_dl = 0x08004208; // type:dl
+g_stage_douchu_34_planes = 0x08004D50; // type:planes
+g_stage_douchu_34_tree = 0x08009850; // type:tree

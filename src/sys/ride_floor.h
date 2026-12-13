@@ -6,4 +6,4 @@
 
 ColHit func_80032850(float x, float y, float z);
 
-#endif // RIDE_FLOOR_H
+#endif  // RIDE_FLOOR_H

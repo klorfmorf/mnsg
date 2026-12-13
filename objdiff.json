@@ -10,251 +10,251 @@
   ],
   "units": [
     {
-      "name": "douchu/587B50",
-      "target_path": "expected/targets/douchu/587B50.o",
-      "base_path": "build/usa/src/douchu/587B50.c.o",
+      "name": "douchu/atk_main",
+      "target_path": "expected/targets/douchu/atk_main.o",
+      "base_path": "build/usa/src/douchu/atk_main.c.o",
       "metadata": {
-        "source_path": "src/douchu/587B50.c"
+        "source_path": "src/douchu/atk_main.c"
       }
     },
     {
-      "name": "douchu/5883D0",
-      "target_path": "expected/targets/douchu/5883D0.o",
-      "base_path": "build/usa/src/douchu/5883D0.c.o",
+      "name": "douchu/atk_shot",
+      "target_path": "expected/targets/douchu/atk_shot.o",
+      "base_path": "build/usa/src/douchu/atk_shot.c.o",
       "metadata": {
-        "source_path": "src/douchu/5883D0.c"
+        "source_path": "src/douchu/atk_shot.c"
       }
     },
     {
-      "name": "douchu/58B870",
-      "target_path": "expected/targets/douchu/58B870.o",
-      "base_path": "build/usa/src/douchu/58B870.c.o",
+      "name": "douchu/atk_sub",
+      "target_path": "expected/targets/douchu/atk_sub.o",
+      "base_path": "build/usa/src/douchu/atk_sub.c.o",
       "metadata": {
-        "source_path": "src/douchu/58B870.c"
+        "source_path": "src/douchu/atk_sub.c"
       }
     },
     {
-      "name": "douchu/58E2D0",
-      "target_path": "expected/targets/douchu/58E2D0.o",
-      "base_path": "build/usa/src/douchu/58E2D0.c.o",
+      "name": "douchu/cam_look",
+      "target_path": "expected/targets/douchu/cam_look.o",
+      "base_path": "build/usa/src/douchu/cam_look.c.o",
       "metadata": {
-        "source_path": "src/douchu/58E2D0.c"
+        "source_path": "src/douchu/cam_look.c"
       }
     },
     {
-      "name": "douchu/5907F0",
-      "target_path": "expected/targets/douchu/5907F0.o",
-      "base_path": "build/usa/src/douchu/5907F0.c.o",
+      "name": "douchu/cam_main",
+      "target_path": "expected/targets/douchu/cam_main.o",
+      "base_path": "build/usa/src/douchu/cam_main.c.o",
       "metadata": {
-        "source_path": "src/douchu/5907F0.c"
+        "source_path": "src/douchu/cam_main.c"
       }
     },
     {
-      "name": "douchu/5913D0",
-      "target_path": "expected/targets/douchu/5913D0.o",
-      "base_path": "build/usa/src/douchu/5913D0.c.o",
+      "name": "douchu/cam_mode",
+      "target_path": "expected/targets/douchu/cam_mode.o",
+      "base_path": "build/usa/src/douchu/cam_mode.c.o",
       "metadata": {
-        "source_path": "src/douchu/5913D0.c"
+        "source_path": "src/douchu/cam_mode.c"
       }
     },
     {
-      "name": "douchu/5944C0",
-      "target_path": "expected/targets/douchu/5944C0.o",
-      "base_path": "build/usa/src/douchu/5944C0.c.o",
+      "name": "douchu/cam_update",
+      "target_path": "expected/targets/douchu/cam_update.o",
+      "base_path": "build/usa/src/douchu/cam_update.c.o",
       "metadata": {
-        "source_path": "src/douchu/5944C0.c"
+        "source_path": "src/douchu/cam_update.c"
       }
     },
     {
-      "name": "douchu/5959C0",
-      "target_path": "expected/targets/douchu/5959C0.o",
-      "base_path": "build/usa/src/douchu/5959C0.c.o",
+      "name": "douchu/effect_afterline",
+      "target_path": "expected/targets/douchu/effect_afterline.o",
+      "base_path": "build/usa/src/douchu/effect_afterline.c.o",
       "metadata": {
-        "source_path": "src/douchu/5959C0.c"
+        "source_path": "src/douchu/effect_afterline.c"
       }
     },
     {
-      "name": "douchu/598540",
-      "target_path": "expected/targets/douchu/598540.o",
-      "base_path": "build/usa/src/douchu/598540.c.o",
+      "name": "douchu/effect_crown",
+      "target_path": "expected/targets/douchu/effect_crown.o",
+      "base_path": "build/usa/src/douchu/effect_crown.c.o",
       "metadata": {
-        "source_path": "src/douchu/598540.c"
+        "source_path": "src/douchu/effect_crown.c"
       }
     },
     {
-      "name": "douchu/5995F0",
-      "target_path": "expected/targets/douchu/5995F0.o",
-      "base_path": "build/usa/src/douchu/5995F0.c.o",
+      "name": "douchu/effect_smoke",
+      "target_path": "expected/targets/douchu/effect_smoke.o",
+      "base_path": "build/usa/src/douchu/effect_smoke.c.o",
       "metadata": {
-        "source_path": "src/douchu/5995F0.c"
+        "source_path": "src/douchu/effect_smoke.c"
       }
     },
     {
-      "name": "douchu/5997A0",
-      "target_path": "expected/targets/douchu/5997A0.o",
-      "base_path": "build/usa/src/douchu/5997A0.c.o",
+      "name": "douchu/hud",
+      "target_path": "expected/targets/douchu/hud.o",
+      "base_path": "build/usa/src/douchu/hud.c.o",
       "metadata": {
-        "source_path": "src/douchu/5997A0.c"
+        "source_path": "src/douchu/hud.c"
       }
     },
     {
-      "name": "douchu/59D4E0",
-      "target_path": "expected/targets/douchu/59D4E0.o",
-      "base_path": "build/usa/src/douchu/59D4E0.c.o",
+      "name": "douchu/pl_action",
+      "target_path": "expected/targets/douchu/pl_action.o",
+      "base_path": "build/usa/src/douchu/pl_action.c.o",
       "metadata": {
-        "source_path": "src/douchu/59D4E0.c"
+        "source_path": "src/douchu/pl_action.c"
       }
     },
     {
-      "name": "douchu/5A12F0",
-      "target_path": "expected/targets/douchu/5A12F0.o",
-      "base_path": "build/usa/src/douchu/5A12F0.c.o",
+      "name": "douchu/pl_change",
+      "target_path": "expected/targets/douchu/pl_change.o",
+      "base_path": "build/usa/src/douchu/pl_change.c.o",
       "metadata": {
-        "source_path": "src/douchu/5A12F0.c"
+        "source_path": "src/douchu/pl_change.c"
       }
     },
     {
-      "name": "douchu/5A4730",
-      "target_path": "expected/targets/douchu/5A4730.o",
-      "base_path": "build/usa/src/douchu/5A4730.c.o",
+      "name": "douchu/pl_collision",
+      "target_path": "expected/targets/douchu/pl_collision.o",
+      "base_path": "build/usa/src/douchu/pl_collision.c.o",
       "metadata": {
-        "source_path": "src/douchu/5A4730.c"
+        "source_path": "src/douchu/pl_collision.c"
       }
     },
     {
-      "name": "douchu/5A6F30",
-      "target_path": "expected/targets/douchu/5A6F30.o",
-      "base_path": "build/usa/src/douchu/5A6F30.c.o",
+      "name": "douchu/pl_ebisumaru",
+      "target_path": "expected/targets/douchu/pl_ebisumaru.o",
+      "base_path": "build/usa/src/douchu/pl_ebisumaru.c.o",
       "metadata": {
-        "source_path": "src/douchu/5A6F30.c"
+        "source_path": "src/douchu/pl_ebisumaru.c"
       }
     },
     {
-      "name": "douchu/5AA6B0",
-      "target_path": "expected/targets/douchu/5AA6B0.o",
-      "base_path": "build/usa/src/douchu/5AA6B0.c.o",
+      "name": "douchu/pl_ebisumaru_data",
+      "target_path": "expected/targets/douchu/pl_ebisumaru_data.o",
+      "base_path": "build/usa/src/douchu/pl_ebisumaru_data.c.o",
       "metadata": {
-        "source_path": "src/douchu/5AA6B0.c"
+        "source_path": "src/douchu/pl_ebisumaru_data.c"
       }
     },
     {
-      "name": "douchu/5AE300",
-      "target_path": "expected/targets/douchu/5AE300.o",
-      "base_path": "build/usa/src/douchu/5AE300.c.o",
+      "name": "douchu/pl_goemon",
+      "target_path": "expected/targets/douchu/pl_goemon.o",
+      "base_path": "build/usa/src/douchu/pl_goemon.c.o",
       "metadata": {
-        "source_path": "src/douchu/5AE300.c"
+        "source_path": "src/douchu/pl_goemon.c"
       }
     },
     {
-      "name": "douchu/5AEBE0",
-      "target_path": "expected/targets/douchu/5AEBE0.o",
-      "base_path": "build/usa/src/douchu/5AEBE0.c.o",
+      "name": "douchu/pl_goemon_data",
+      "target_path": "expected/targets/douchu/pl_goemon_data.o",
+      "base_path": "build/usa/src/douchu/pl_goemon_data.c.o",
       "metadata": {
-        "source_path": "src/douchu/5AEBE0.c"
+        "source_path": "src/douchu/pl_goemon_data.c"
       }
     },
     {
-      "name": "douchu/5AFA40",
-      "target_path": "expected/targets/douchu/5AFA40.o",
-      "base_path": "build/usa/src/douchu/5AFA40.c.o",
+      "name": "douchu/pl_init",
+      "target_path": "expected/targets/douchu/pl_init.o",
+      "base_path": "build/usa/src/douchu/pl_init.c.o",
       "metadata": {
-        "source_path": "src/douchu/5AFA40.c"
+        "source_path": "src/douchu/pl_init.c"
       }
     },
     {
-      "name": "douchu/5B03F0",
-      "target_path": "expected/targets/douchu/5B03F0.o",
-      "base_path": "build/usa/src/douchu/5B03F0.c.o",
+      "name": "douchu/pl_input",
+      "target_path": "expected/targets/douchu/pl_input.o",
+      "base_path": "build/usa/src/douchu/pl_input.c.o",
       "metadata": {
-        "source_path": "src/douchu/5B03F0.c"
+        "source_path": "src/douchu/pl_input.c"
       }
     },
     {
-      "name": "douchu/5B13D0",
-      "target_path": "expected/targets/douchu/5B13D0.o",
-      "base_path": "build/usa/src/douchu/5B13D0.c.o",
+      "name": "douchu/pl_interact",
+      "target_path": "expected/targets/douchu/pl_interact.o",
+      "base_path": "build/usa/src/douchu/pl_interact.c.o",
       "metadata": {
-        "source_path": "src/douchu/5B13D0.c"
+        "source_path": "src/douchu/pl_interact.c"
       }
     },
     {
-      "name": "douchu/5B17D0",
-      "target_path": "expected/targets/douchu/5B17D0.o",
-      "base_path": "build/usa/src/douchu/5B17D0.c.o",
+      "name": "douchu/pl_main",
+      "target_path": "expected/targets/douchu/pl_main.o",
+      "base_path": "build/usa/src/douchu/pl_main.c.o",
       "metadata": {
-        "source_path": "src/douchu/5B17D0.c"
+        "source_path": "src/douchu/pl_main.c"
       }
     },
     {
-      "name": "douchu/5B20B0",
-      "target_path": "expected/targets/douchu/5B20B0.o",
-      "base_path": "build/usa/src/douchu/5B20B0.c.o",
+      "name": "douchu/pl_move",
+      "target_path": "expected/targets/douchu/pl_move.o",
+      "base_path": "build/usa/src/douchu/pl_move.c.o",
       "metadata": {
-        "source_path": "src/douchu/5B20B0.c"
+        "source_path": "src/douchu/pl_move.c"
       }
     },
     {
-      "name": "douchu/5B30E0",
-      "target_path": "expected/targets/douchu/5B30E0.o",
-      "base_path": "build/usa/src/douchu/5B30E0.c.o",
+      "name": "douchu/pl_sasuke",
+      "target_path": "expected/targets/douchu/pl_sasuke.o",
+      "base_path": "build/usa/src/douchu/pl_sasuke.c.o",
       "metadata": {
-        "source_path": "src/douchu/5B30E0.c"
+        "source_path": "src/douchu/pl_sasuke.c"
       }
     },
     {
-      "name": "douchu/5B6060",
-      "target_path": "expected/targets/douchu/5B6060.o",
-      "base_path": "build/usa/src/douchu/5B6060.c.o",
+      "name": "douchu/pl_sasuke_data",
+      "target_path": "expected/targets/douchu/pl_sasuke_data.o",
+      "base_path": "build/usa/src/douchu/pl_sasuke_data.c.o",
       "metadata": {
-        "source_path": "src/douchu/5B6060.c"
+        "source_path": "src/douchu/pl_sasuke_data.c"
       }
     },
     {
-      "name": "douchu/5B7A40",
-      "target_path": "expected/targets/douchu/5B7A40.o",
-      "base_path": "build/usa/src/douchu/5B7A40.c.o",
+      "name": "douchu/pl_se",
+      "target_path": "expected/targets/douchu/pl_se.o",
+      "base_path": "build/usa/src/douchu/pl_se.c.o",
       "metadata": {
-        "source_path": "src/douchu/5B7A40.c"
+        "source_path": "src/douchu/pl_se.c"
       }
     },
     {
-      "name": "douchu/file_11",
-      "target_path": "expected/targets/douchu/file_11.o",
-      "base_path": "build/usa/src/douchu/file_11.c.o",
+      "name": "douchu/pl_state",
+      "target_path": "expected/targets/douchu/pl_state.o",
+      "base_path": "build/usa/src/douchu/pl_state.c.o",
       "metadata": {
-        "source_path": "src/douchu/file_11.c"
+        "source_path": "src/douchu/pl_state.c"
       }
     },
     {
-      "name": "enemy/5C8B40",
-      "target_path": "expected/targets/enemy/5C8B40.o",
-      "base_path": "build/usa/src/enemy/5C8B40.c.o",
+      "name": "douchu/pl_yae",
+      "target_path": "expected/targets/douchu/pl_yae.o",
+      "base_path": "build/usa/src/douchu/pl_yae.c.o",
       "metadata": {
-        "source_path": "src/enemy/5C8B40.c"
+        "source_path": "src/douchu/pl_yae.c"
       }
     },
     {
-      "name": "enemy/5D1B10",
-      "target_path": "expected/targets/enemy/5D1B10.o",
-      "base_path": "build/usa/src/enemy/5D1B10.c.o",
+      "name": "douchu/pl_yae_data",
+      "target_path": "expected/targets/douchu/pl_yae_data.o",
+      "base_path": "build/usa/src/douchu/pl_yae_data.c.o",
       "metadata": {
-        "source_path": "src/enemy/5D1B10.c"
+        "source_path": "src/douchu/pl_yae_data.c"
       }
     },
     {
-      "name": "enemy/file_12",
-      "target_path": "expected/targets/enemy/file_12.o",
-      "base_path": "build/usa/src/enemy/file_12.c.o",
+      "name": "douchu/stage_main",
+      "target_path": "expected/targets/douchu/stage_main.o",
+      "base_path": "build/usa/src/douchu/stage_main.c.o",
       "metadata": {
-        "source_path": "src/enemy/file_12.c"
+        "source_path": "src/douchu/stage_main.c"
       }
     },
     {
-      "name": "file_28",
-      "target_path": "expected/targets/file_28.o",
-      "base_path": "build/usa/src/file_28.c.o",
+      "name": "douchu/stage_sub",
+      "target_path": "expected/targets/douchu/stage_sub.o",
+      "base_path": "build/usa/src/douchu/stage_sub.c.o",
       "metadata": {
-        "source_path": "src/file_28.c"
+        "source_path": "src/douchu/stage_sub.c"
       }
     },
     {
@@ -367,6 +367,14 @@
       "base_path": "build/usa/src/sys/gfx_util.c.o",
       "metadata": {
         "source_path": "src/sys/gfx_util.c"
+      }
+    },
+    {
+      "name": "sys/gfxstack",
+      "target_path": "expected/targets/sys/gfxstack.o",
+      "base_path": "build/usa/src/sys/gfxstack.c.o",
+      "metadata": {
+        "source_path": "src/sys/gfxstack.c"
       }
     },
     {

@@ -1,0 +1,4 @@
+// Wave 247 (0xF7)
+g_stage_shop_29_dl = 0x080023D8; // type:dl
+g_stage_shop_29_planes = 0x08002F80; // type:planes
+g_stage_shop_29_tree = 0x080036EC; // type:tree

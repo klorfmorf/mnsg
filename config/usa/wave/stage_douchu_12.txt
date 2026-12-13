@@ -1,0 +1,4 @@
+// Wave 174 (0xAE)
+g_stage_douchu_12_dl = 0x08003560; // type:dl
+g_stage_douchu_12_planes = 0x08004A80; // type:planes
+g_stage_douchu_12_tree = 0x080086A8; // type:tree

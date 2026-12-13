@@ -1,0 +1,4 @@
+// Wave 239 (0xEF)
+g_stage_machi_31_dl = 0x08001550; // type:dl
+g_stage_machi_31_planes = 0x08001E70; // type:planes
+g_stage_machi_31_tree = 0x08003234; // type:tree

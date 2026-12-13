@@ -1,34 +1,28 @@
 #ifndef SEGMENTS_H
 #define SEGMENTS_H
 
-// Linker-generated ROM segment symbols.
-
 #include "common.h"
 
-// Declares the ROM and RAM symbols the linker script defines for splat segment `name`.
 #define DECLARE_SEGMENT(name)                \
     extern unsigned char name##_ROM_START[]; \
     extern unsigned char name##_ROM_END[];   \
     extern unsigned char name##_VRAM[];      \
     extern unsigned char name##_VRAM_END[]
 
-// Declares the RAM symbols the linker script defines for splat segment `name` that only has bss.
 #define DECLARE_BSS_SEGMENT(name)           \
     extern unsigned char name##_bss_VRAM[]; \
     extern unsigned char name##_VRAM_END[]
 
-// ROM start and end offsets of splat segment `name`, as declared by DECLARE_SEGMENT.
-#define FILE_ROM_START(name) ((unsigned int) name##_ROM_START)
-#define FILE_ROM_END(name)   ((unsigned int) name##_ROM_END)
+#define FILE_ROM_START(name) ((unsigned int)name##_ROM_START)
+#define FILE_ROM_END(name)   ((unsigned int)name##_ROM_END)
 
-// RAM start and end addresses of splat segment `name`, as declared by DECLARE_SEGMENT.
-#define FILE_RAM_START(name) ((unsigned int) name##_VRAM)
-#define FILE_RAM_END(name)   ((unsigned int) name##_VRAM_END)
+#define FILE_RAM_START(name) ((unsigned int)name##_VRAM)
+#define FILE_RAM_END(name)   ((unsigned int)name##_VRAM_END)
 
-// RAM start and end addresses of splat segment `name` that only has bss and is not in the ROM, as
-// declared by DECLARE_BSS_SEGMENT.
-#define FILE_BSS_START(name) ((unsigned int) name##_bss_VRAM)
-#define FILE_BSS_END(name)   ((unsigned int) name##_VRAM_END)
+#define FILE_RAM_SIZE(name)  (name##_VRAM_END - name##_VRAM)
+
+#define FILE_BSS_START(name) ((unsigned int)name##_bss_VRAM)
+#define FILE_BSS_END(name)   ((unsigned int)name##_VRAM_END)
 
 // clang-format off
 DECLARE_SEGMENT(file_1);
@@ -148,6 +142,7 @@ DECLARE_SEGMENT(file_119);
 DECLARE_SEGMENT(file_120);
 DECLARE_SEGMENT(file_121);
 DECLARE_SEGMENT(file_122);
+DECLARE_BSS_SEGMENT(file_127);
 DECLARE_SEGMENT(file_128);
 DECLARE_SEGMENT(file_129);
 DECLARE_SEGMENT(file_130);
@@ -1118,4 +1113,4 @@ DECLARE_SEGMENT(file_1310);
 DECLARE_SEGMENT(file_1311);
 // clang-format on
 
-#endif // SEGMENTS_H
+#endif  // SEGMENTS_H

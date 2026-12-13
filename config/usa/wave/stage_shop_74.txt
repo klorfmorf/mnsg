@@ -1,0 +1,4 @@
+// Wave 254 (0xFE)
+g_stage_shop_74_dl = 0x08002CA8; // type:dl
+g_stage_shop_75_dl = 0x08004B58; // type:dl
+g_stage_shop_76_dl = 0x08006150; // type:dl

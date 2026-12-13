@@ -43,7 +43,7 @@ void func_80035B88(void)
     for (i = 0; i < 24; i++) {
         g_sys_real.sprites[i].header.next = &g_sys_real.sprites[i + 1].header;
     }
-    D_8016DAD8[1]                      = 0;
+    D_8016DAD8[1] = 0;
     g_sys_real.sprites[23].header.next = NULL;
 }
 
@@ -55,7 +55,7 @@ void func_80035BF8(void)
     for (i = 0; i < 192; i++) {
         g_sys_real.solids[i].header.next = &g_sys_real.solids[i + 1].header;
     }
-    D_8016DAD8[OBJ_KIND_SOLID]         = 0;
+    D_8016DAD8[OBJ_KIND_SOLID] = 0;
     g_sys_real.solids[191].header.next = NULL;
 }
 
@@ -67,7 +67,7 @@ void func_80035C7C(void)
     for (i = 0; i < 2; i++) {
         g_sys_real.mojis[i].header.next = &g_sys_real.mojis[i + 1].header;
     }
-    D_8016DAD8[3]                   = 0;
+    D_8016DAD8[3] = 0;
     g_sys_real.mojis[1].header.next = NULL;
 }
 
@@ -80,22 +80,19 @@ void func_80035D00(void)
         g_sys_real.gbgs[i].header.next = &g_sys_real.gbgs[i + 1].header;
     }
     D_8016DAD8[5] = 0;
-    // The original clears the last moji link here, not the last gbg link.
     g_sys_real.mojis[1].header.next = NULL;
 }
 
-void func_80035D84(void)
-{
-}
+void func_80035D84(void) {}
 
 Obj *func_80035D8C(short type)
 {
     Obj **head = &D_8016DAC0[type];
-    Obj  *node;
+    Obj *node;
 
     if (*head != NULL) {
-        node       = *head;
-        *head      = node->next;
+        node = *head;
+        *head = node->next;
         node->next = NULL;
         node->kind &= OBJ_KIND_MASK;
         D_8016DAD8[type]++;
@@ -106,9 +103,9 @@ Obj *func_80035D8C(short type)
 
 void *func_80035DFC(Task *task, short kind, unsigned char count)
 {
-    Obj           *first = NULL;
-    Obj           *obj;
-    Obj           *head;
+    Obj *first = NULL;
+    Obj *obj;
+    Obj *head;
     unsigned short i;
 
     if (D_8006D350[kind] - D_8016DAD8[kind] < count) {
@@ -128,7 +125,7 @@ void *func_80035DFC(Task *task, short kind, unsigned char count)
             task->obj_head = obj;
         } else {
             task->obj_head = obj;
-            obj->next      = head;
+            obj->next = head;
         }
     }
     return first;
@@ -136,8 +133,8 @@ void *func_80035DFC(Task *task, short kind, unsigned char count)
 
 void *func_80035EEC(Task *task, short kind, unsigned char count)
 {
-    Obj           *first = NULL;
-    Obj           *obj;
+    Obj *first = NULL;
+    Obj *obj;
     unsigned short i;
 
     if (D_8006D350[kind] - D_8016DAD8[kind] < count) {
@@ -163,22 +160,22 @@ void *func_80035EEC(Task *task, short kind, unsigned char count)
 
 Obj *func_80035FDC(Obj *obj)
 {
-    Obj  *old;
+    Obj *old;
     short kind = obj->kind & OBJ_KIND_MASK;
 
-    old              = obj->next;
-    obj->next        = D_8016DAC0[kind];
+    old = obj->next;
+    obj->next = D_8016DAC0[kind];
     D_8016DAC0[kind] = obj;
     D_8016DAD8[kind]--;
     if (kind == OBJ_KIND_SOLID) {
-        func_800364FC((ObjSolid *) obj);
+        func_800364FC((ObjSolid *)obj);
     }
     return old;
 }
 
 Obj *func_80036058(Task *task, unsigned char count)
 {
-    Obj           *node;
+    Obj *node;
     unsigned short i;
 
     if (task->obj_head == NULL) {
@@ -281,14 +278,14 @@ void func_80036308(Obj *obj)
     if (obj != NULL) {
         switch (obj->kind & OBJ_KIND_MASK) {
             case OBJ_KIND_2D:
-                func_80007C90((ObjSprite *) obj);
-                func_8000A228((ObjSprite *) obj);
+                func_80007C90((ObjSprite *)obj);
+                func_8000A228((ObjSprite *)obj);
                 break;
             case OBJ_KIND_SOLID:
-                func_8000A5C4((ObjSolid *) obj);
+                func_8000A5C4((ObjSolid *)obj);
                 break;
             case OBJ_KIND_MOJI:
-                func_8000A394((ObjMoji *) obj);
+                func_8000A394((ObjMoji *)obj);
                 break;
             case OBJ_KIND_BG:
                 break;
@@ -305,17 +302,17 @@ int func_80036388(ObjSolid *solid, ObjSolid *node)
         return 0;
     }
     prev = cur = solid->child;
-    cur        = cur->sibling;
+    cur = cur->sibling;
     while (cur != node) {
         prev = cur;
-        cur  = cur->sibling;
+        cur = cur->sibling;
     }
     if (cur == NULL) {
         return 0;
     }
     prev->sibling = node->sibling;
     node->sibling = solid->child;
-    solid->child  = node;
+    solid->child = node;
     return 1;
 }
 
@@ -330,10 +327,10 @@ int func_800363F4(ObjSolid *solid, ObjSolid *node)
     prev = cur = solid->sibling;
     while (cur != node) {
         prev = cur;
-        cur  = cur->sibling;
+        cur = cur->sibling;
     }
-    prev->sibling  = node->sibling;
-    node->sibling  = solid->sibling;
+    prev->sibling = node->sibling;
+    node->sibling = solid->sibling;
     solid->sibling = node;
     return 1;
 }
@@ -354,7 +351,7 @@ ObjSolid *func_80036448(ObjSolid *solid)
         PRINTF(("JCHR_tcb[%x] Net_sld_req OVER!!\n", solid));
         return NULL;
     }
-    obj = (ObjSolid *) func_80035D8C(OBJ_KIND_SOLID);
+    obj = (ObjSolid *)func_80035D8C(OBJ_KIND_SOLID);
     if (obj != NULL) {
         return obj;
     }
@@ -363,19 +360,22 @@ ObjSolid *func_80036448(ObjSolid *solid)
 
 int func_800364FC(ObjSolid *obj)
 {
-    ObjSolid      *node;
-    ObjSolid      *prev;
-    int            i;
-    ObjSolid      *stack[32];
+    ObjSolid *node;
+    ObjSolid *prev;
+    int i;
+    ObjSolid *stack[32];
     unsigned short depth;
 
-    node  = obj;
+    node = obj;
     depth = 0;
     if (obj == NULL) {
         return 0;
     }
 
+    // clang-format off
     for (i = 0; i < 32; i++) { stack[i] = NULL; }
+    // clang-format on
+
     while (node != NULL) {
         if (depth < 0 || depth >= 32) {
             return 0;
@@ -395,13 +395,13 @@ int func_800364FC(ObjSolid *obj)
             }
         } else if (node->sibling == NULL) {
             stack[depth++] = node;
-            node           = node->child;
+            node = node->child;
         } else if (node->child == NULL) {
             stack[depth++] = node;
-            node           = node->sibling;
+            node = node->sibling;
         } else {
             stack[depth++] = node;
-            node           = node->child;
+            node = node->child;
         }
     }
     return 1;
@@ -409,21 +409,21 @@ int func_800364FC(ObjSolid *obj)
 
 void func_80036660(ObjSolid *solid)
 {
-    Obj  *obj = solid->header.next;
+    Obj *obj = solid->header.next;
     short kind;
 
     while (obj != NULL) {
         solid->header.next = obj->next;
-        kind               = obj->kind & OBJ_KIND_MASK;
-        obj->next          = D_8016DAC0[kind];
-        D_8016DAC0[kind]   = obj;
+        kind = obj->kind & OBJ_KIND_MASK;
+        obj->next = D_8016DAC0[kind];
+        D_8016DAC0[kind] = obj;
         D_8016DAD8[kind]--;
         func_80036308(obj);
         obj = solid->header.next;
     }
-    kind               = solid->header.kind & OBJ_KIND_MASK;
+    kind = solid->header.kind & OBJ_KIND_MASK;
     solid->header.next = D_8016DAC0[kind];
-    D_8016DAC0[kind]   = &solid->header;
+    D_8016DAC0[kind] = &solid->header;
     D_8016DAD8[OBJ_KIND_SOLID]--;
     func_80036308(&solid->header);
 }

@@ -1,0 +1,10 @@
+// Wave 255 (0xFF)
+g_stage_shop_80_dl = 0x08000A58; // type:dl
+g_stage_shop_81_dl = 0x08002C38; // type:dl
+g_stage_shop_82_dl = 0x080071A8; // type:dl
+g_stage_shop_80_planes = 0x08007E90; // type:planes
+g_stage_shop_80_tree = 0x080098E4; // type:tree
+g_stage_shop_81_planes = 0x0800BAB0; // type:planes
+g_stage_shop_81_tree = 0x0800D108; // type:tree
+g_stage_shop_82_planes = 0x0800ECA0; // type:planes
+g_stage_shop_82_tree = 0x08010848; // type:tree

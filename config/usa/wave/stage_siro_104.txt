@@ -1,0 +1,22 @@
+// Wave 263 (0x107)
+g_stage_siro_104_dl = 0x080017F8; // type:dl
+g_stage_siro_105_dl = 0x08003958; // type:dl
+g_stage_siro_106_dl = 0x08005348; // type:dl
+g_stage_siro_107_dl = 0x08006A78; // type:dl
+g_stage_siro_108_dl = 0x08009528; // type:dl
+g_stage_siro_109_dl = 0x0800B8A8; // type:dl
+g_stage_siro_110_dl = 0x0800E768; // type:dl
+g_stage_siro_104_planes = 0x0800F640; // type:planes
+g_stage_siro_104_tree = 0x08011A1C; // type:tree
+g_stage_siro_105_planes = 0x08013E10; // type:planes
+g_stage_siro_105_tree = 0x080161D8; // type:tree
+g_stage_siro_106_planes = 0x08018400; // type:planes
+g_stage_siro_106_tree = 0x08019210; // type:tree
+g_stage_siro_107_planes = 0x0801A4E0; // type:planes
+g_stage_siro_107_tree = 0x0801AFE4; // type:tree
+g_stage_siro_108_planes = 0x0801BDF0; // type:planes
+g_stage_siro_108_tree = 0x0801DDF8; // type:tree
+g_stage_siro_109_planes = 0x08020510; // type:planes
+g_stage_siro_109_tree = 0x08021C1C; // type:tree
+g_stage_siro_110_planes = 0x08023500; // type:planes
+g_stage_siro_110_tree = 0x080255BC; // type:tree

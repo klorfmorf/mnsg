@@ -1,0 +1,4 @@
+// Wave 243 (0xF3)
+g_stage_shop_0_dl = 0x08001738; // type:dl
+g_stage_shop_0_planes = 0x08002080; // type:planes
+g_stage_shop_0_tree = 0x08002670; // type:tree

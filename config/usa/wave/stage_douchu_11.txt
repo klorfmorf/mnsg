@@ -1,0 +1,4 @@
+// Wave 173 (0xAD)
+g_stage_douchu_11_dl = 0x08001D68; // type:dl
+g_stage_douchu_11_planes = 0x080028D0; // type:planes
+g_stage_douchu_11_tree = 0x08004EDC; // type:tree
